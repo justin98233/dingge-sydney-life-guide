@@ -62,7 +62,7 @@ function directory() {
   const oldAreas = {'epping-carlingford':'ryde-eastwood'}; // 第 6 版早期的地区，现并入 Ryde·伊士活
   function readArea() {
     try {
-      let saved = localStorage.getItem(areaKey);
+      let saved = new URL(location.href).searchParams.get('area') || localStorage.getItem(areaKey);
       if (oldAreas[saved]) saved = oldAreas[saved];
       return areaButtons.some(button => button.dataset.area === saved) ? saved : 'all';
     } catch { return 'all'; }
@@ -242,7 +242,7 @@ if (one('.detail')) entry(one('.detail'));
 
 // ---------- 手机桌面 App（PWA）：离线缓存、没网提醒、安装按钮、加到日历 ----------
 const inWeChatApp = /MicroMessenger/i.test(navigator.userAgent);
-if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localhost','127.0.0.1'].includes(location.hostname))) {
   window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
 }
 (function offlineNotice() {
@@ -367,7 +367,9 @@ if (one('#addcal')) {
 (function autoTranslate() {
   const key = 'dingge-translate-v1';
   const skipHosts = ['translate.goog','myagedcare.gov.au','ndis.gov.au','service.nsw.gov.au','beyondblue.org.au',
-    'chatgpt.com','commons.wikimedia.org','mygov.gov.au','my.gov.au','gcaahealth.com','csfa.au','gwtp168.com','austacare.com.au','hawapurecare.com.au'];
+    'chatgpt.com','commons.wikimedia.org','mygov.gov.au','my.gov.au','gcaahealth.com','csfa.au','gwtp168.com','austacare.com.au','hawapurecare.com.au',
+    // 我们自己的中文登记表（2026-11-29 代报名试点），经翻译代理打开可能交不上
+    'forms.gle','docs.google.com'];
   const skipPath = /zh-hans|zh-hant|chinese|中文|\.pdf($|\?)|translated-resources|\/languages/i;
   let on = true;
   try { on = localStorage.getItem(key) !== 'off'; } catch {}
