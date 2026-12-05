@@ -11,6 +11,9 @@ function showSchedule(container) {
   for (const slot of container.querySelectorAll('.slot')) slot.hidden = ended(slot.dataset.until);
   const expired = ended(container.dataset.expires);
   container.querySelector('.expired').hidden = !expired;
+  for (const booking of container.querySelectorAll('[data-event-booking]')) booking.hidden = expired;
+  const facts = container.querySelector('.facts');
+  if (facts && container.matches('.detail[data-expires]:not([data-expires=""])')) facts.hidden = expired;
   const cal = container.querySelector('#addcal'); // “加到手机日历”：所有场次都结束后藏起来
   if (cal) cal.hidden = expired || Array.from(container.querySelectorAll('.slot')).every(slot => slot.hidden);
   return expired;
@@ -103,6 +106,8 @@ function directory() {
     if (legacy) { location.replace(legacy.querySelector('a').href); return; }
     const view = views.includes(route) ? route : 'events';
     if (views.includes(route)) one('.guide-results').open = true;
+    const notice = one('#ryde-hours-notice');
+    if (notice) notice.hidden = ended(notice.dataset.expires) || guideArea() !== 'ryde-eastwood' || view !== 'events';
     const query = normalize(search.value);
     const all = Boolean(query && view !== 'saved');
     const saved = readSaved();
@@ -293,7 +298,12 @@ function entry(detail) {
     } catch { status.textContent = say('浏览器未能保存。可以点“发给朋友”留存链接。','瀏覽器未能儲存。可以點「發給朋友」留存連結。'); }
     updateSaved();
   };
-  watchDeadlines(() => showSchedule(detail));
+  const eventReminder = one('#activity-notifications[data-event]');
+  watchDeadlines(() => {
+    const expired = showSchedule(detail);
+    // A published page can outlive its last listed session.
+    if (eventReminder) eventReminder.hidden = expired || Array.from(detail.querySelectorAll('.slot')).every(slot => slot.hidden);
+  });
   updateSaved();
   window.addEventListener('storage',updateSaved);
   window.addEventListener('pageshow',updateSaved);

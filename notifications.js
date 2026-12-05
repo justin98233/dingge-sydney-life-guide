@@ -91,6 +91,7 @@
     form.hidden=false;
     form.addEventListener('submit', async event=>{
       event.preventDefault();
+      if (eventId && panel.hidden) return;
       const next={...prefs,lang,events:[...prefs.events]};
       if (eventId) {
         next.events=next.events.includes(eventId) ? next.events.filter(id=>id!==eventId) : [...next.events,eventId];
