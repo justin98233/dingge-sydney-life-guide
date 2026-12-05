@@ -54,9 +54,12 @@ size.onclick = () => {
 function directory() {
   const cards = Array.from(document.querySelectorAll('.card'));
   const tabs = Array.from(document.querySelectorAll('[data-view]'));
-  const areaButtons = Array.from(document.querySelectorAll('[data-area]'));
+  const places = Array.from(document.querySelectorAll('[data-place]'));
   const topicButtons = Array.from(document.querySelectorAll('[data-topic]'));
   const search = one('#search');
+  const finderEngine = one('.tile-finder').dataset.engine;
+  const answer = one('#finder-answer');
+  let currentQuery;
   // 地区：选择记在本浏览器；条目的 data-areas 含 all 的（全国／全州通用）在任何地区都显示
   const areaKey = 'dingge-area-v1';
   const oldAreas = {'epping-carlingford':'ryde-eastwood'}; // 第 6 版早期的地区，现并入 Ryde·伊士活
@@ -64,8 +67,8 @@ function directory() {
     try {
       let saved = new URL(location.href).searchParams.get('area') || localStorage.getItem(areaKey);
       if (oldAreas[saved]) saved = oldAreas[saved];
-      return areaButtons.some(button => button.dataset.area === saved) ? saved : 'all';
-    } catch { return 'all'; }
+      return (places.some(button => button.dataset.place === saved) || saved === 'all') ? saved : '';
+    } catch { return ''; }
   }
   let area = readArea();
   // 功能：只用在“查服务”里；选择记在本浏览器；搜索时不受功能限制
@@ -79,28 +82,37 @@ function directory() {
   let topic = readTopic();
   const inTopic = card => topic === 'all' || (card.dataset.topics || '').split(' ').includes(topic);
   const topicName = () => topic === 'all' ? '' : one('[data-topic="' + topic + '"]').textContent;
-  const inArea = card => area === 'all' || card.dataset.areas.split(' ').some(a => a === 'all' || a === area);
-  const areaName = () => area === 'all' ? '' : one('[data-area="' + area + '"]').dataset.name;
+  const selectedPlace = () => places.find(button => button.dataset.place === area);
+  const morePlaces = one('#more-places');
+  const guideArea = () => selectedPlace()?.dataset.guideArea;
+  const inArea = card => !guideArea() || card.dataset.areas.split(' ').some(a => a === 'all' || a === guideArea());
+  const areaName = () => places.find(button => button.dataset.place === guideArea())?.dataset.guideName || '';
   function heading(view) {
     const name = areaName();
     if (view === 'events') return name ? name + say('的活动','的活動') : say('悉尼活动','悉尼活動');
+    if (['health','care','travel'].includes(view)) return {health:say('看病健康','看病健康'),care:say('养老居家','養老居家'),travel:say('办事出行','辦事出行')}[view];
+    if (view === 'benefits') return say('福利优惠','福利優惠');
     if (view === 'contacts') return name ? name + say('：找谁用中文问','：找誰用中文問') : say('找谁用中文问','找誰用中文問');
     if (view === 'services' && topic !== 'all') return say('查服务：','查服務：') + topicName();
     return {services:say('生活服务与健康资料','生活服務與健康資料'),saved:say('我的收藏','我的收藏'),faq:say('最常见的问题','最常見的問題')}[view];
   }
-  const views = ['events','services','contacts','faq','saved'];
+  const views = ['events','benefits','health','care','travel','services','contacts','faq','saved'];
   function render() {
     const route = location.hash.slice(1);
     const legacy = cards.find(card => card.dataset.id === route && card.querySelector('a'));
     if (legacy) { location.replace(legacy.querySelector('a').href); return; }
     const view = views.includes(route) ? route : 'events';
+    if (views.includes(route)) one('.guide-results').open = true;
     const query = normalize(search.value);
     const all = Boolean(query && view !== 'saved');
     const saved = readSaved();
     let count = 0;
     for (const card of cards) {
       const expired = showSchedule(card);
-      const eligible = view === 'saved' ? saved.has(card.dataset.id) && !(query && expired) : !expired && inArea(card) && (all || (card.dataset.group === view && (view !== 'services' || inTopic(card))));
+      const inView = ['benefits','health','care','travel'].includes(view)
+        ? card.dataset.group === 'services' && (card.dataset.topics || '').split(' ').includes(view)
+        : card.dataset.group === view && (view !== 'services' || inTopic(card));
+      const eligible = view === 'saved' ? saved.has(card.dataset.id) && !(query && expired) : !expired && inArea(card) && (all || inView);
       const when = card.querySelector('.when');
       const slots = Array.from(when.querySelectorAll('.slot'));
       const dates = slots.length ? slots.filter(slot => !slot.hidden).map(slot => slot.textContent).join(' ') : when.textContent;
@@ -112,46 +124,149 @@ function directory() {
       if (tab.dataset.view === view && !all) tab.setAttribute('aria-current','page');
       else tab.removeAttribute('aria-current');
     }
-    for (const button of areaButtons) button.setAttribute('aria-pressed', String(button.dataset.area === area));
     for (const button of topicButtons) button.setAttribute('aria-pressed', String(button.dataset.topic === topic));
-    const faqMode = view === 'faq';
+    const faqMode = view === 'faq' && !query;
     one('#faq').hidden = !faqMode; // “常见问题”页：问题和答案直接摆出来，隐藏搜索框和卡片列表
     one('.directory').classList.toggle('faq-mode', faqMode);
-    one('.areas').hidden = view === 'saved' || faqMode || (view === 'services' && !all); // 服务都是全国／全州通用，地区按钮在“查服务”里没作用，藏起来
-    one('.topics').hidden = view !== 'services' || all;
+    for (const button of places) button.setAttribute('aria-pressed', String(button.dataset.place === area));
+    const selected = selectedPlace();
+    one('#extra-place-label').textContent = selected && morePlaces.contains(selected) ? ' · ' + selected.querySelector('span').textContent : '';
     one('#heading').textContent = all ? say('搜索结果','搜尋結果') : heading(view);
     one('#count').textContent = view === 'saved' ? say('收藏保存在当前浏览器。','收藏保存在目前的瀏覽器。') : count + say(' 条',' 條');
+    one('#search-feedback').textContent = '';
     one('#empty').hidden = count !== 0 || faqMode;
-    one('#empty').textContent = query ? say('没有找到，可以换个词试试。','沒有找到，可以換個詞試試。')
+    one('#empty').textContent = query ? say('指南暂未收录相关内容。找商家或地点，可以用下面的地图搜索。','指南暫未收錄相關內容。找商家或地點，可以用下面的地圖搜尋。')
       : view === 'saved' ? say('还没有收藏。打开一条内容，点“收藏这条”，下次就能在这里找到。','還沒有收藏。打開一條內容，點「收藏這條」，下次就能在這裏找到。')
-      : say('这个地区暂时没有内容。可以点上面的“全部”看看。','這個地區暫時沒有內容。可以點上面的「全部」看看。');
+      : say('这个地区暂时没有内容。可以点其他地点看看。','這個地區暫時沒有內容。可以點其他地點看看。');
     const language = one('#language');
-    language.hash = view;
+    language.search = area ? '?area=' + encodeURIComponent(area) : '';
+    language.hash = route === 'ai-help' || views.includes(route) ? route : '';
   }
-  for (const tab of tabs) tab.addEventListener('click',() => { search.value = ''; render(); });
-  for (const button of areaButtons) button.addEventListener('click',() => {
-    area = button.dataset.area;
-    try { localStorage.setItem(areaKey,area); } catch {}
+  for (const tab of tabs) tab.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    search.value = '';
+    if (tab.dataset.view === 'faq') return;
+    const focusResults = () => { render(); one('#heading').focus(); };
+    if (location.hash === tab.hash) focusResults();
+    else window.addEventListener('hashchange', focusResults, {once:true});
+  });
+  for (const button of places) button.addEventListener('click', () => {
+    area = button.dataset.place;
+    try { localStorage.setItem(areaKey, area); } catch {}
+    const url = new URL(location.href);
+    if (url.searchParams.has('area')) {
+      if (area) url.searchParams.set('area', area);
+      else url.searchParams.delete('area');
+      history.replaceState(null, '', url);
+    }
+    one('#area-message').textContent = '';
+    currentQuery = undefined;
+    if (answer) answer.hidden = true;
+    if (morePlaces.open) {
+      morePlaces.open = false;
+      if (morePlaces.contains(button)) morePlaces.querySelector('summary').focus();
+    }
     render();
   });
+  const topicKeywords = {
+    food: /中餐[馆館]|中式餐[厅廳]/,
+    bakery: /麵包店|面包店|bakery/,
+    groceries: /[华華]人超市|[亚亞]洲超市/,
+    pharmacy: /[药藥]房|pharmacy/,
+    toilet: /公共[厕廁]所|public toilet/,
+    parking: /公共停[车車][场場]|public car park/,
+    english: /英[语語][会會][话話]|英[语語]班/,
+    digital: /[数數][码碼]班|[学學]用手[机機]|手[机機].{0,12}[协協]助|[电電][脑腦][课課]/,
+    meals: /送餐|meals on wheels/,
+    optical: /[验驗]光|配眼[镜鏡]|optometrist/,
+    parks: /公[园園]|park walk/
+  };
+  function matchesTask(card, {key, text}) {
+    if (!key) return normalize(text).split(' ').every(word => normalize(card.dataset.search).includes(word));
+    if (key === 'events') return card.dataset.group === 'events';
+    if (key === 'library') return card.dataset.group === 'contacts' && /[图圖][书書][馆館]|library|the learning space/i.test(card.querySelector('h3').textContent);
+    if (key === 'interpreter') return card.dataset.id === 'interpreter';
+    if (topicKeywords[key]) return topicKeywords[key].test(normalize(card.querySelector('h3').textContent));
+    return (card.dataset.topics || '').split(' ').includes(key);
+  }
+  function showFinderAnswer(query) {
+    const place = selectedPlace();
+    const names = place ? [place.dataset.mapPlace, place.querySelector('span').textContent].map(normalize) : [];
+    const broadArea = !place || ['city', 'west'].includes(place.dataset.place);
+    const matches = cards.filter(card => {
+      if (!card.dataset.finderSource || ended(card.dataset.expires) || !inArea(card) || !matchesTask(card, query)) return false;
+      if (broadArea || card.dataset.areas.split(' ').includes('all')) return true;
+      return names.some(name => normalize(card.dataset.finderLocal).includes(name));
+    });
+    if (!matches.length) {
+      answer.hidden = true;
+      return null;
+    }
+    const heading = one('#answer-heading');
+    heading.textContent = (place?.querySelector('span').textContent || '悉尼') + ' · ' + query.label;
+    one('#answer-list').replaceChildren(...matches.map(card => {
+      const item = document.createElement('li');
+      const title = document.createElement('h3');
+      title.textContent = card.querySelector('h3').textContent;
+      const description = document.createElement('p');
+      const when = card.querySelector('.when');
+      const slots = Array.from(when.querySelectorAll('.slot'));
+      const schedule = slots.length ? slots.filter(slot => !ended(slot.dataset.until)).map(slot => slot.textContent).join('、') : when.textContent;
+      description.textContent = [card.querySelector('h3 + p').textContent, schedule].filter(Boolean).join(' · ');
+      const source = document.createElement('a');
+      source.href = card.dataset.finderSource;
+      source.rel = 'noreferrer';
+      source.textContent = say('查看来源', '查看來源') + ' · ' + new URL(source.href).hostname;
+      item.append(title, description, source);
+      return item;
+    }));
+    answer.hidden = false;
+    return heading;
+  }
+  function openFinder(task, key, label = task) {
+    if (!area) {
+      one('#area-message').textContent = say('请先点一个地点。','請先點一個地點。');
+      places[0].focus();
+      return;
+    }
+    const place = selectedPlace()?.dataset.mapPlace || 'Sydney';
+    const brave = finderEngine !== 'chatgpt';
+    const url = new URL(brave ? 'https://search.brave.com/ask' : 'https://chatgpt.com/');
+    const instructions = say('请用简单中文回答，提供可核实的来源链接；地点类结果如支持请显示地图。不要编造，不确定请说明。',
+      '請用淺白繁體中文回答，提供可核實的來源連結；地點類結果如支援請顯示地圖。不確定請説明。');
+    url.searchParams.set('q', say('请联网搜索澳洲悉尼 ', '請聯網搜尋澳洲悉尼 ') + place + ' 的' + task + '。' + instructions);
+    if (!brave) url.searchParams.set('hints', 'search');
+    if (answer) {
+      currentQuery = {key, text: task, label};
+      const result = showFinderAnswer(currentQuery);
+      if (result) {
+        result.focus();
+        return;
+      }
+      currentQuery = undefined;
+    }
+    location.assign(url.href);
+  }
+  for (const button of document.querySelectorAll('[data-ai-task]')) {
+    button.addEventListener('click', () => openFinder(button.dataset.query, button.dataset.aiTask, button.textContent));
+  }
   for (const button of topicButtons) button.addEventListener('click',() => {
     topic = button.dataset.topic;
     try { localStorage.setItem(topicKey,topic); } catch {}
     render();
   });
-  one('#copy-prompt').onclick = async () => {
-    const text = one('#ai-prompt').textContent;
-    let copied = false;
-    try { await navigator.clipboard.writeText(text); copied = true; } catch {
-      const range = document.createRange(); range.selectNodeContents(one('#ai-prompt'));
-      const selection = getSelection(); selection.removeAllRanges(); selection.addRange(range);
-      try { copied = document.execCommand('copy'); } catch {}
-    }
-    one('#ai-message').textContent = copied ? say('已复制，可以粘贴了。','已複製，可以貼上了。') : say('请长按上面的文字，选择复制。','請長按上面的文字，選擇複製。');
-  };
+  one('#guide-search').addEventListener('submit', event => {
+    event.preventDefault();
+    const question = search.value.trim();
+    if (question) openFinder(question);
+    else one('#search-feedback').textContent = say('请先输入想找的内容。','請先輸入想找的內容。');
+  });
   search.addEventListener('input',render);
   window.addEventListener('hashchange',() => { search.value = ''; render(); });
-  watchDeadlines(render);
+  watchDeadlines(() => {
+    render();
+    if (currentQuery) showFinderAnswer(currentQuery);
+  });
   window.addEventListener('storage',render);
 }
 
@@ -367,7 +482,7 @@ if (one('#addcal')) {
 (function autoTranslate() {
   const key = 'dingge-translate-v1';
   const skipHosts = ['translate.goog','myagedcare.gov.au','ndis.gov.au','service.nsw.gov.au','beyondblue.org.au',
-    'chatgpt.com','commons.wikimedia.org','mygov.gov.au','my.gov.au','gcaahealth.com','csfa.au','gwtp168.com','austacare.com.au','hawapurecare.com.au',
+    'chatgpt.com','doubao.com','deepseek.com','duck.ai','search.brave.com','commons.wikimedia.org','mygov.gov.au','my.gov.au','gcaahealth.com','csfa.au','gwtp168.com','austacare.com.au','hawapurecare.com.au',
     // 我们自己的中文登记表（2026-11-29 代报名试点），经翻译代理打开可能交不上
     'forms.gle','docs.google.com'];
   const skipPath = /zh-hans|zh-hant|chinese|中文|\.pdf($|\?)|translated-resources|\/languages/i;
