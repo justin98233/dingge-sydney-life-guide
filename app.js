@@ -199,7 +199,7 @@ function directory() {
     const names = place ? [place.dataset.mapPlace, place.querySelector('span').textContent].map(normalize) : [];
     const broadArea = !place || ['city', 'west'].includes(place.dataset.place);
     const matches = cards.filter(card => {
-      if (!card.dataset.finderSource || ended(card.dataset.expires) || !inArea(card) || !matchesTask(card, query)) return false;
+      if ((!card.dataset.finderSource && !card.querySelector('h3 a[href]')) || ended(card.dataset.expires) || !inArea(card) || !matchesTask(card, query)) return false;
       if (broadArea || card.dataset.areas.split(' ').includes('all')) return true;
       return names.some(name => normalize(card.dataset.finderLocal).includes(name));
     });
@@ -218,19 +218,23 @@ function directory() {
       const slots = Array.from(when.querySelectorAll('.slot'));
       const schedule = slots.length ? slots.filter(slot => !ended(slot.dataset.until)).map(slot => slot.textContent).join('、') : when.textContent;
       description.textContent = [card.querySelector('h3 + p').textContent, schedule].filter(Boolean).join(' · ');
-      const source = document.createElement('a');
-      source.href = card.dataset.finderSource;
-      source.rel = 'noreferrer';
-      source.textContent = say('查看来源', '查看來源') + ' · ' + new URL(source.href).hostname;
+      item.append(title, description);
       const cardLink = card.querySelector('h3 a[href]');
       if (cardLink) {
         const detail = document.createElement('a');
         detail.href = cardLink.getAttribute('href');
-        detail.textContent = say('查看中文详情', '查看中文詳情');
+        detail.textContent = card.dataset.group === 'events'
+          ? say('查看活动详情', '查看活動詳情')
+          : say('查看中文详情', '查看中文詳情');
         detail.className = 'guide-finder-detail';
-        item.append(title, description, detail, source);
-        source.textContent = say('主办方原文', '主辦方原文') + ' · ' + new URL(source.href).hostname;
-      } else item.append(title, description, source);
+        item.append(detail);
+      } else {
+        const source = document.createElement('a');
+        source.href = card.dataset.finderSource;
+        source.rel = 'noreferrer';
+        source.textContent = say('查看来源', '查看來源') + ' · ' + new URL(source.href).hostname;
+        item.append(source);
+      }
       return item;
     }));
     answer.hidden = false;
@@ -307,7 +311,7 @@ function entry(detail) {
     updateSaved();
   };
   const eventReminder = one('#activity-notifications[data-event]');
-  if (eventReminder) {
+  if (one('main > .back a[href$="#events"]')) {
     const info = detail.querySelector('section');
     const tools = detail.querySelector('.tools');
     const facts = detail.querySelector('.facts');
@@ -329,10 +333,10 @@ function entry(detail) {
     };
     const bookingLinks = Array.from(detail.querySelectorAll('a[data-event-booking]'));
     // At most one primary self-booking control; a help form is not a booking confirmation.
-    const book = bookingLinks.find(link => link.protocol === 'tel:') ||
-      bookingLinks.find(link => /^https:\/\//.test(link.href) &&
-        !['forms.gle','docs.google.com'].includes(link.hostname) &&
-        /[报報]名|[预預][约約]/.test(link.textContent));
+    const officialBooking = bookingLinks.find(link => link.protocol === 'https:' &&
+      !['forms.gle','docs.google.com'].includes(link.hostname) &&
+      /[报報]名|[预預][约約]/.test(link.textContent));
+    const book = bookingLinks.find(link => link.protocol === 'tel:') || officialBooking;
     const noBooking = /[不无無免][用需]?[预預][约約]/.test(facts?.textContent || '');
     if (info) info.id = 'event-practical-info';
     let primary;
@@ -352,31 +356,33 @@ function entry(detail) {
       primary.dataset.noTranslate = '';
     }
     if (primary) actions.append(primary);
-    const reminderLink = go(say('订阅活动提醒','訂閱活動提醒'), '#activity-notifications');
-    reminderLink.dataset.eventBooking = '';
-    actions.append(reminderLink, button);
+    const reminderLink = eventReminder
+      ? go(say('订阅活动提醒','訂閱活動提醒'), '#activity-notifications')
+      : null;
+    if (reminderLink) actions.append(reminderLink);
+    actions.append(button);
     row.append(actions, help);
     detail.insertBefore(row, tools);
     status.classList.add('event-quick-status');
     row.append(status);
-    // Official registration must use the original provider URL. Leave source links usable in both formats.
-    for (const link of bookingLinks) link.dataset.noTranslate = '';
-    for (const link of info?.querySelectorAll('.actions a[href^="https://"]') || []) {
-      if (link.dataset.noTranslate !== undefined || !/原文/.test(link.textContent)) continue;
-      link.dataset.noTranslate = '';
-      const original = new URL(link.href);
-      if (!/\.pdf$/i.test(original.pathname) && !/\.translate\.goog$/.test(original.hostname)) {
-        const translation = go(say('中文机译参考','中文機譯參考'), link.href);
-        translation.dataset.explicitTranslation = '';
-        link.after(translation);
-      }
+    const external = Array.from(detail.querySelectorAll('section .actions a[href^="https://"]'));
+    for (const link of external) link.dataset.noTranslate = '';
+    const official = external.find(link => /原文|主[办辦]方|官方|[网網][站页頁]/.test(link.textContent) &&
+      !['forms.gle','docs.google.com'].includes(link.hostname) && !link.hostname.endsWith('.translate.goog')) || officialBooking;
+    if (official) {
+      const original = bookingLinks.includes(official) ? go('', official.href) : official;
+      original.textContent = say('查看主办方原文', '查看主辦方原文');
+      original.dataset.noTranslate = '';
+      actions.append(original);
     }
     watchDeadlines(() => {
-      const over = ended(detail.dataset.expires) || !Array.from(detail.querySelectorAll('.slot')).some(slot => !ended(slot.dataset.until));
+      const slots = Array.from(detail.querySelectorAll('.slot'));
+      const over = ended(detail.dataset.expires) || (slots.length > 0 && slots.every(slot => ended(slot.dataset.until)));
       if (primary) primary.hidden = over;
-      reminderLink.hidden = over;
+      if (reminderLink) reminderLink.hidden = over;
       help.hidden = over || !help.textContent;
-      heading.textContent = over ? say('收藏活动','收藏活動') : say('报名、提醒和收藏', '報名、提醒和收藏');
+      heading.textContent = over ? say('收藏活动','收藏活動')
+        : reminderLink ? say('报名、提醒和收藏', '報名、提醒和收藏') : say('参加和收藏', '參加和收藏');
     });
   }
   watchDeadlines(() => {
@@ -593,12 +599,6 @@ if (one('#addcal')) {
   }
   function apply() {
     for (const a of links) {
-      if (a.hasAttribute('data-explicit-translation')) {
-        const target = translated(a.dataset.orig);
-        a.hidden = !target;
-        if (target) a.href = target;
-        continue;
-      }
       const t = on ? translated(a.dataset.orig) : null;
       a.href = t || a.dataset.orig;
       let o = a.nextElementSibling;
