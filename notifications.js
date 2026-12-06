@@ -14,6 +14,9 @@
   const area=panel.querySelector('select');
   const weekly=panel.querySelector('[name="weekly"]');
   const key='dingge-notifications-v1';
+  const deadline=(ms)=>AbortSignal.timeout(ms);
+  // Keep load failures at the top; place interaction feedback next to the button.
+  const feedback=(sc,hk)=>{status.textContent=text(sc,hk);};
   let prefs={weekly:false,area:'',events:[],lang}, token, api, config;
   try {
     const cached=JSON.parse(localStorage.getItem(key)||'null');
@@ -21,7 +24,7 @@
     if (!/^[a-f0-9]{64}$/.test(token||'')) token=Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');
     // Ensure management credentials can be kept before accepting a subscription.
     localStorage.setItem(key,JSON.stringify({token,preferences:prefs}));
-    const settings=await fetch('push-config.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json();});
+    const settings=await fetch('push-config.json',{cache:'no-store',signal:deadline(12000)}).then(r=>{if(!r.ok)throw Error();return r.json();});
     if (!settings.apiBase) {
       status.textContent=text('自动通知尚未启用。现在可用活动页的“加到手机日历”提醒。','自動通知尚未啟用。現在可用活動頁的「加到手機日曆」提醒。');
       return;
@@ -29,7 +32,7 @@
     const url=new URL(settings.apiBase);
     if (url.protocol!=='https:' && !['localhost','127.0.0.1'].includes(url.hostname)) throw Error();
     api=url.href.replace(/\/$/,'');
-    config=await fetch(api+'/config',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json();});
+    config=await fetch(api+'/config',{cache:'no-store',signal:deadline(12000)}).then(r=>{if(!r.ok)throw Error();return r.json();});
     if (!config.ready) throw Error();
     const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
     const standalone=matchMedia('(display-mode: standalone)').matches || navigator.standalone;
@@ -66,7 +69,7 @@
     }
     async function post(path,payload) {
       const r=await fetch(api+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(15000)});
-      if (!r.ok) throw Error();
+      if (!r.ok) throw Object.assign(Error('Reminder request rejected'),{status:r.status});
     }
     function publicKey(value) {
       const raw=atob(value.replace(/-/g,'+').replace(/_/g,'/'));
@@ -82,7 +85,7 @@
         const created=!subscription;
         subscription=subscription || await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:publicKey(config.publicKey)});
         try { await post('/subscribe',{subscription:subscription.toJSON(),token,preferences:next}); }
-        catch(error) { if (created) {await subscription.unsubscribe();subscription=null;} throw error; }
+        catch(error) { if (created) {try {await subscription.unsubscribe();} catch {} subscription=null;} throw error; }
       }
       prefs=next;
       localStorage.setItem(key,JSON.stringify({token,preferences:prefs}));
@@ -98,16 +101,28 @@
         if (next.events.length>20) {status.textContent=text('最多关注 20 项活动，请先取消一项。','最多關注 20 項活動，請先取消一項。');return;}
       } else {next.weekly=weekly.checked;next.area=area.value;}
       if (next.weekly && !next.area) {status.textContent=text('请先选择你所在的地区。','請先選擇你所在的地區。');return;}
+      form.after(status);
       save.disabled=true; stop.disabled=true;
+      form.setAttribute('aria-busy','true');
       try {
         if ((next.weekly || next.events.length) && Notification.permission!=='granted') {
+          if (Notification.permission==='denied') {
+            feedback('浏览器已禁止这个网站发通知。请到网站权限里允许通知，或用「加到手机日历」。','瀏覽器已禁止這個網站發通知。請到網站權限裏允許通知，或用「加到手機日曆」。');
+            return;
+          }
+          feedback('请在浏览器的通知提示中选「允许」。如果没看到提示，请检查地址栏旁的通知图标。','請在瀏覽器的通知提示中選「允許」。如果沒看到提示，請檢查網址列旁的通知圖示。');
           const permission=await Notification.requestPermission();
-          if (permission!=='granted') {status.textContent=text('尚未允许通知，本次没有开启提醒。','尚未允許通知，本次沒有開啟提醒。');return;}
+          if (permission!=='granted') {feedback('尚未允许通知，本次没有开启提醒。也可用「加到手机日历」。','尚未允許通知，本次沒有開啟提醒。也可用「加到手機日曆」。');return;}
         }
+        feedback('正在保存提醒设置，请稍候…','正在儲存提醒設定，請稍候…');
         await persist(next);
         status.textContent=eventId ? (next.events.includes(eventId) ? text('已开启这项活动的提醒。','已開啟這項活動的提醒。') : text('已取消这项活动的提醒。','已取消這項活動的提醒。')) : (next.weekly ? text('已开启本区每周活动提醒。','已開啟本區每週活動提醒。') : text('已关闭每周提醒；单项活动提醒保留。','已關閉每週提醒；單項活動提醒保留。'));
-      } catch {status.textContent=text('设置未能保存，请联网后重试。本次没有确认开启。','設定未能儲存，請連網後重試。本次沒有確認開啟。');}
-      finally {save.disabled=false;stop.disabled=false;}
+      } catch (error) {
+        if (error.status===503) feedback('提醒服务暂时无法接受订阅，本次没有开启。请用「加到手机日历」。','提醒服務暫時無法接受訂閱，本次沒有開啟。請用「加到手機日曆」。');
+        else if (error.name==='NotAllowedError' || error.name==='NotSupportedError') feedback('浏览器未能开启自动通知。请检查网站通知权限，或用「加到手机日历」。','瀏覽器未能開啟自動通知。請檢查網站通知權限，或用「加到手機日曆」。');
+        else feedback('未能确认保存提醒。请联网后重试，也可用「加到手机日历」。','未能確認儲存提醒。請連網後重試，也可用「加到手機日曆」。');
+      }
+      finally {form.removeAttribute('aria-busy');save.disabled=false;stop.disabled=false;}
     });
     stop.addEventListener('click',async()=>{
       save.disabled=true;stop.disabled=true;
