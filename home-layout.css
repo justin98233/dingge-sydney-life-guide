@@ -1,0 +1,32 @@
+/* Preserve directory and installation links that open a specific view. */
+.guide-home > .guide-results:not([open]),
+.guide-home > #faq:not(:target),
+.guide-home > .home-utilities:not(:has(#install-guide:not([hidden]))),
+.guide-home ~ footer { display:none }
+main{padding-bottom:14px}
+.art-banner img{max-height:48px;object-fit:cover}
+.tile-finder{background:#e4edf2;color:#173b49;padding:12px 14px}
+.tile-finder h1{font-size:1.45rem;margin:0}
+.tile-finder>p{margin:.15rem 0}
+.tile-finder h2{margin:.4rem 0 .25rem}
+.place-tiles,.task-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tile-finder button{color:#193c49;border-color:#839ba5;background:#fffdf8}
+.place-tiles button{min-height:49px;padding:3px 0;line-height:1.22}
+.place-tiles small{font-size:.76rem}
+.task-tiles button{min-height:44px;padding:4px 0}
+.tile-finder summary{color:#284f60}
+.place-tiles [aria-pressed=true],.task-tiles [aria-current]{background:#21516a;color:white}
+.finder-more-choices,.other-search{margin:.3rem 0 0}
+.compact{display:block;box-sizing:border-box;margin:8px 0 0;border-radius:14px;background:#31594f;color:#fff;padding:10px 17px;text-decoration:none}
+.compact summary{color:white;cursor:pointer;list-style:none}
+.compact summary::-webkit-details-marker{display:none}
+.compact strong,.compact small{display:block}.compact strong{font-size:1.04rem}
+.compact small{font-size:.82rem;line-height:1.5}.compact i{float:right;font-style:normal}
+details.compact{background:#594538}details.compact a{display:block;color:white;padding:8px 0}
+@media(max-width:680px){
+header{padding-block:5px}.art-banner img{height:34px}
+.tile-finder details>summary{padding-block:4px;min-height:36px}
+.tile-finder .other-search{padding-top:0}
+.tile-finder .place-tiles small{font-size:max(13px,.68rem)}
+.compact{padding-block:8px}.compact strong{line-height:1.35}
+}
