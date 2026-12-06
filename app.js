@@ -294,8 +294,6 @@ function entry(detail) {
   const shareUrl = new URL(location.href);
   shareUrl.hash = '';
   shareUrl.search = '';
-  const field = one('#share-url');
-  field.value = shareUrl.href;
   function updateSaved() {
     const on = readSaved().has(id);
     button.textContent = on ? say('已收藏 · 取消','已收藏 · 取消') : say('收藏这条','收藏這條');
@@ -393,58 +391,57 @@ function entry(detail) {
   updateSaved();
   window.addEventListener('storage',updateSaved);
   window.addEventListener('pageshow',updateSaved);
+  setupGuideShare(one('#share'), shareUrl.href);
+}
+function setupGuideShare(button, url) {
+  const panel = one('#share-options');
+  const field = one('#share-url');
+  const tip = one('#share-tip');
+  const copy = one('#copy');
+  if (!button || !panel || !field || !tip || !copy) return;
   const inWeChat = /MicroMessenger/i.test(navigator.userAgent);
-  one('#share').onclick = async () => {
-    if (!inWeChat && navigator.share) {
-      try { await navigator.share({title:document.title,url:shareUrl.href}); return; }
-      catch (error) { if (error.name === 'AbortError') return; }
-    }
-    one('#share-options').hidden = false;
-    one('#share-tip').textContent = inWeChat ? say('点微信右上角「···」，选择「发送给朋友」。也可以复制下方链接。','點微信右上角「···」，選擇「傳送給朋友」。也可以複製下方連結。') : say('复制这条链接，再粘贴到聊天窗口。','複製這條連結，再貼到聊天視窗。');
-    one('#copy').focus();
+  const how = () => inWeChat
+    ? say('在微信里，点右上角「···」→「发送给朋友」，选择好友。也可以复制链接。','在微信內，點右上角「···」→「傳送給朋友」，選擇好友。也可以複製連結。')
+    : say('点下方按钮复制链接，再打开微信，在好友聊天里粘贴发送。','點下方按鈕複製連結，再開啟微信，在好友對話內貼上傳送。');
+  field.value = url;
+  tip.setAttribute('role','status');
+  copy.textContent = say('复制链接发微信','複製連結發微信');
+  button.setAttribute('aria-controls',panel.id);
+  button.setAttribute('aria-expanded','false');
+  button.onclick = () => {
+    const opening = panel.hidden;
+    panel.hidden = !opening;
+    button.setAttribute('aria-expanded',String(opening));
+    if (!opening) return;
+    tip.textContent = how();
+    copy.focus();
   };
-  one('#copy').onclick = async () => {
+  copy.onclick = async () => {
     let copied = false;
     try { await navigator.clipboard.writeText(field.value); copied = true; } catch {
       field.focus(); field.select();
       try { copied = document.execCommand('copy'); } catch {}
     }
-    const message = copied ? say('链接已复制，可以粘贴给朋友。','連結已複製，可以貼給朋友。') : say('请长按链接，选择复制。','請長按連結，選擇複製。');
-    one('#share-tip').textContent = message;
-    status.textContent = message;
+    tip.textContent = copied
+      ? say('链接已复制。请打开微信好友聊天，粘贴后发送。','連結已複製。請開啟微信好友對話，貼上後傳送。')
+      : say('无法自动复制。请选中链接，复制后粘贴到微信。','無法自動複製。請選取連結，複製後貼到微信。');
   };
+  if (!inWeChat && typeof navigator.share === 'function') {
+    const system = document.createElement('button');
+    system.type = 'button';
+    system.className = 'system-share';
+    system.textContent = say('系统分享','系統分享');
+    system.onclick = async () => {
+      try { await navigator.share({title:document.title,url}); }
+      catch (error) { if (error.name !== 'AbortError') tip.textContent = how(); }
+    };
+    copy.after(' ',system);
+  }
 }
 function sharePage(button) {
-  const status = one('#message');
-  const field = one('#share-url');
   const url = new URL(button.dataset.url || location.href);
   url.hash = ''; url.search = '';
-  field.value = url.href;
-  const inWeChat = /MicroMessenger/i.test(navigator.userAgent);
-  button.onclick = async () => {
-    if (inWeChat && button.id === 'share-home' && /^https?:$/.test(location.protocol)) {
-      // 微信菜单转发当前地址。去掉安装标记和当前栏目，让收件人进入普通首页。
-      history.replaceState(history.state, '', location.pathname);
-      window.dispatchEvent(new Event('hashchange'));
-    }
-    if (!inWeChat && navigator.share) {
-      try { await navigator.share({title:document.title,url:url.href}); return; }
-      catch (error) { if (error.name === 'AbortError') return; }
-    }
-    one('#share-options').hidden = false;
-    one('#share-tip').textContent = inWeChat ? say('点微信右上角「···」，选择「发送给朋友」。也可以复制下方链接。','點微信右上角「···」，選擇「傳送給朋友」。也可以複製下方連結。') : say('复制这一页的链接，再粘贴到聊天窗口。','複製這一頁的連結，再貼到聊天視窗。');
-    one('#copy').focus();
-  };
-  one('#copy').onclick = async () => {
-    let copied = false;
-    try { await navigator.clipboard.writeText(field.value); copied = true; } catch {
-      field.focus(); field.select();
-      try { copied = document.execCommand('copy'); } catch {}
-    }
-    const message = copied ? say('链接已复制，可以粘贴给朋友。','連結已複製，可以貼給朋友。') : say('请长按链接，选择复制。','請長按連結，選擇複製。');
-    one('#share-tip').textContent = message;
-    status.textContent = message;
-  };
+  setupGuideShare(button,url.href);
 }
 const pageShare = one('#share-home, #share-about');
 if (pageShare) sharePage(pageShare);
@@ -497,6 +494,7 @@ function setupHomeInstall(link) {
   }
   function reveal() {
     one('#share-options').hidden = true;
+    one('#share-home')?.setAttribute('aria-expanded','false');
     link.setAttribute('aria-expanded','true');
     panel.hidden = false;
     refresh();
