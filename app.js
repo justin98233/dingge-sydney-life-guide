@@ -486,15 +486,15 @@ if (one('#addcal')) {
   });
 }
 
-// 外部官方网页自动翻译成中文（Justin 2026-11-24 要求）：用 Google 网页翻译（translate.goog）打开。
-// 已实测：Services Australia、healthdirect、卫生部、Dementia Australia 能翻；My Aged Care、NDIS、Service NSW、Beyond Blue 翻不动，
-// 它们（以及已经是中文、要登录办理或不是网页的链接）直接打开原网址。读者可在页脚关掉。
+// 外部网页默认翻成中文看（Justin 2026-11-24 要求，2026-12-06 加“原文”）：用 Google 网页翻译（translate.goog）打开，
+// 每个翻译链接旁边带一个“原文”，点它直接打开机构自己的网址。页脚开关可整体关掉。
+// 2026-12-06 在真实 Chrome 复测：Services Australia、新州政府、My Aged Care、NDIS、Service NSW、Beyond Blue、
+// Legal Aid NSW、死亡通知服务都能翻（之前“翻不动”是在内置浏览器里测的，那里不运行翻译脚本）。
 (function autoTranslate() {
   const key = 'dingge-translate-v1';
-  const skipHosts = ['translate.goog','myagedcare.gov.au','ndis.gov.au','service.nsw.gov.au','beyondblue.org.au',
-    'chatgpt.com','doubao.com','deepseek.com','duck.ai','search.brave.com','commons.wikimedia.org','mygov.gov.au','my.gov.au','gcaahealth.com','csfa.au','gwtp168.com','austacare.com.au','hawapurecare.com.au',
-    // 我们自己的中文登记表（2026-11-29 代报名试点），经翻译代理打开可能交不上
-    'forms.gle','docs.google.com'];
+  // 不翻译的：AI 工具和搜索、需要登录办理的 myGov、我们自己的登记表、已经是中文的平台、图片来源页
+  const skipHosts = ['translate.goog','chatgpt.com','doubao.com','deepseek.com','duck.ai','search.brave.com',
+    'commons.wikimedia.org','creativecommons.org','mygov.gov.au','my.gov.au','gwtp168.com','forms.gle','docs.google.com'];
   const skipPath = /zh-hans|zh-hant|chinese|中文|\.pdf($|\?)|translated-resources|\/languages/i;
   let on = true;
   try { on = localStorage.getItem(key) !== 'off'; } catch {}
@@ -515,6 +515,20 @@ if (one('#addcal')) {
     for (const a of links) {
       const t = on ? translated(a.dataset.orig) : null;
       a.href = t || a.dataset.orig;
+      let o = a.nextElementSibling;
+      const hasOrig = o && o.classList && o.classList.contains('orig-link');
+      if (t && !hasOrig && !a.closest('footer')) {
+        o = document.createElement('a');
+        o.className = 'orig-link';
+        o.textContent = '看原文';
+        o.title = hk ? '開啟機構自己的原網頁（英文）' : '打开机构自己的原网页（英文）';
+        o.setAttribute('rel', 'noreferrer');
+        a.after(o);
+      }
+      if (hasOrig || (o && o.classList && o.classList.contains('orig-link'))) {
+        o.href = a.dataset.orig;
+        o.hidden = !t;
+      }
     }
     const box = document.querySelector('#auto-translate');
     if (box) box.checked = on;

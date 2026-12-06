@@ -151,3 +151,6 @@ summary:focus-visible { outline: 3px solid #b24b1d; outline-offset: 3px; }
 #answer-list li { padding: .75rem 0; border-top: 1px solid var(--line); }
 #answer-list p { margin: 0; }
 #answer-list a { display: inline-flex; align-items: center; min-height: 48px; overflow-wrap: anywhere; }
+
+.orig-link{display:inline-flex;align-items:center;min-height:48px;padding:.2rem .5rem;font-size:.9rem;color:var(--mid);text-decoration:underline}.orig-link[hidden]{display:none}
+.family-entry{margin:1.2rem 0;padding:.9rem 1rem;background:#eff4ec;border-radius:.6rem}.family-entry h2{margin:.1rem 0 .4rem;font-size:1.15rem}.family-entry p{margin:.2rem 0 .6rem}
