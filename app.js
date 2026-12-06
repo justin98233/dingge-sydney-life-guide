@@ -400,43 +400,57 @@ function setupGuideShare(button, url) {
   const copy = one('#copy');
   if (!button || !panel || !field || !tip || !copy) return;
   const inWeChat = /MicroMessenger/i.test(navigator.userAgent);
-  const how = () => inWeChat
-    ? say('在微信里，点右上角「···」→「发送给朋友」，选择好友。也可以复制链接。','在微信內，點右上角「···」→「傳送給朋友」，選擇好友。也可以複製連結。')
-    : say('点下方按钮复制链接，再打开微信，在好友聊天里粘贴发送。','點下方按鈕複製連結，再開啟微信，在好友對話內貼上傳送。');
+  const direct = one('#direct-copy');
+  if (!direct) return; // A cached pre-upgrade page must not wire the new controls incorrectly.
   field.value = url;
   tip.setAttribute('role','status');
-  copy.textContent = say('复制链接发微信','複製連結發微信');
+  copy.hidden = true;
+  const email = document.createElement('a');
+  email.href = 'mailto:?subject=' + encodeURIComponent(document.title) + '&body=' + encodeURIComponent(url);
+  email.className = 'action';
+  email.textContent = say('用邮件转发','用電郵轉發');
+  email.hidden = true;
+  panel.append(email);
+  function show(message, {manual=false, alternate=false}={}) {
+    panel.hidden = false;
+    button.setAttribute('aria-expanded','true');
+    tip.textContent = message;
+    field.hidden = !manual;
+    const label = panel.querySelector('label[for="share-url"]');
+    if (label) label.hidden = !manual;
+    email.hidden = !alternate;
+  }
   button.setAttribute('aria-controls',panel.id);
   button.setAttribute('aria-expanded','false');
-  button.onclick = () => {
-    const opening = panel.hidden;
-    panel.hidden = !opening;
-    button.setAttribute('aria-expanded',String(opening));
-    if (!opening) return;
-    tip.textContent = how();
-    copy.focus();
+  button.onclick = async () => {
+    if (inWeChat) {
+      show(say('请点微信右上角「···」→「发送给朋友」。','請點微信右上角「···」→「傳送給朋友」。'));
+      return;
+    }
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share({title:document.title,url});
+        return;
+      } catch (error) {
+        if (error.name === 'AbortError') {
+          show(say('想发微信？只有设备的分享菜单提供微信时才能直接选。也可以在微信里打开此页，用右上角转发。','想發微信？只有裝置的分享選單提供微信時才能直接選。也可以在微信內開啟此頁，用右上角轉發。'));
+          return;
+        }
+      }
+    }
+    show(say('此浏览器不能打开系统分享。仍可用邮件，或在微信里打开此页后用右上角转发。','此瀏覽器不能開啟系統分享。仍可用電郵，或在微信內開啟此頁後用右上角轉發。'),{alternate:true});
   };
-  copy.onclick = async () => {
+  direct.onclick = async () => {
     let copied = false;
     try { await navigator.clipboard.writeText(field.value); copied = true; } catch {
+      show(say('请选择并复制下方链接。','請選取並複製下方連結。'),{manual:true});
       field.focus(); field.select();
       try { copied = document.execCommand('copy'); } catch {}
     }
-    tip.textContent = copied
-      ? say('链接已复制。请打开微信好友聊天，粘贴后发送。','連結已複製。請開啟微信好友對話，貼上後傳送。')
-      : say('无法自动复制。请选中链接，复制后粘贴到微信。','無法自動複製。請選取連結，複製後貼到微信。');
+    if (copied) show(say('链接已复制。','連結已複製。'));
   };
-  if (!inWeChat && typeof navigator.share === 'function') {
-    const system = document.createElement('button');
-    system.type = 'button';
-    system.className = 'system-share';
-    system.textContent = say('系统分享','系統分享');
-    system.onclick = async () => {
-      try { await navigator.share({title:document.title,url}); }
-      catch (error) { if (error.name !== 'AbortError') tip.textContent = how(); }
-    };
-    copy.after(' ',system);
-  }
+  button.disabled = false;
+  direct.disabled = false;
 }
 function sharePage(button) {
   const url = new URL(button.dataset.url || location.href);
