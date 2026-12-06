@@ -154,3 +154,15 @@ summary:focus-visible { outline: 3px solid #b24b1d; outline-offset: 3px; }
 
 .orig-link{display:inline-flex;align-items:center;min-height:48px;padding:.2rem .5rem;font-size:.9rem;color:var(--mid);text-decoration:underline}.orig-link[hidden]{display:none}
 .family-entry{margin:1.2rem 0;padding:.9rem 1rem;background:#eff4ec;border-radius:.6rem}.family-entry h2{margin:.1rem 0 .4rem;font-size:1.15rem}.family-entry p{margin:.2rem 0 .6rem}
+
+/* Mobile-first event actions: retain native links, large tap targets, and original booking URLs. */
+.event-quick-actions { margin: 1em 0; padding: .85em; border: 1px solid #b6cbbf; border-radius: .8em; background: #f2f8f4; }
+.event-quick-actions h2 { margin: 0 0 .45em; }
+.event-quick-actions .actions { display: flex; flex-wrap: wrap; gap: .45em; align-items: stretch; }
+.event-quick-actions .actions > :not([hidden]) { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+.event-quick-actions .event-book-primary { background: #194c3e; color: #fff; }
+.event-quick-actions .event-no-booking { font-weight: 600; padding-inline: .4em; }
+.event-quick-actions .meta { margin: .45em 0 0; }
+.event-quick-status:empty { display: none; }
+.guide-finder-detail { font-weight: 700; margin-inline-end: .8em; }
+@media (max-width: 470px) { .event-quick-actions .actions > :not([hidden]) { flex: 1 1 100%; } }
