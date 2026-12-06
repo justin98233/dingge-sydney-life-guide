@@ -1,0 +1,61 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//叮哥長者生活指南//悉尼長者生活指南//ZH
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-TIMEZONE:Australia/Sydney
+BEGIN:VEVENT
+UID:tea-chat-ultimo-20261207@dingge-sydney-life-guide
+DTSTAMP:20261206T051631Z
+DTSTART:20261207T230000Z
+DTEND:20261208T010000Z
+SUMMARY:華語長者社交茶聚（Ultimo，粵語、普通話）
+LOCATION:Ultimo Community Centre\, 40 William Henry Street\, Ultimo（Semi
+ nar Room 2）
+DESCRIPTION:每週二喝茶聊天交朋友，有志願者用粵語和普
+ 通話帶。出發前請先打電話向主辦方確認時間，主辦方
+ 可能臨時改期或取消。詳情和電話見：https://justin98233.gi
+ thub.io/dingge-sydney-life-guide/guide-tea-chat-ultimo-hk.html
+URL:https://justin98233.github.io/dingge-sydney-life-guide/guide-tea-chat-
+ ultimo-hk.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:華語長者社交茶聚（Ultimo，粵語、普通話）（
+ 明天）
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:華語長者社交茶聚（Ultimo，粵語、普通話）（1 
+ 小時後開始）
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tea-chat-ultimo-20261214@dingge-sydney-life-guide
+DTSTAMP:20261206T051631Z
+DTSTART:20261214T230000Z
+DTEND:20261215T010000Z
+SUMMARY:華語長者社交茶聚（Ultimo，粵語、普通話）
+LOCATION:Ultimo Community Centre\, 40 William Henry Street\, Ultimo（Semi
+ nar Room 2）
+DESCRIPTION:每週二喝茶聊天交朋友，有志願者用粵語和普
+ 通話帶。出發前請先打電話向主辦方確認時間，主辦方
+ 可能臨時改期或取消。詳情和電話見：https://justin98233.gi
+ thub.io/dingge-sydney-life-guide/guide-tea-chat-ultimo-hk.html
+URL:https://justin98233.github.io/dingge-sydney-life-guide/guide-tea-chat-
+ ultimo-hk.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:華語長者社交茶聚（Ultimo，粵語、普通話）（
+ 明天）
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:華語長者社交茶聚（Ultimo，粵語、普通話）（1 
+ 小時後開始）
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,175 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//叮哥長者生活指南//悉尼長者生活指南//ZH
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-TIMEZONE:Australia/Sydney
+BEGIN:VEVENT
+UID:aged-care-advice-burwood-20261207@dingge-sydney-life-guide
+DTSTAMP:20261206T051631Z
+DTSTART:20261207T230000Z
+DTEND:20261208T020000Z
+SUMMARY:一對一養老諮詢（寶活圖書館，澳華養老）
+LOCATION:Burwood Library and Community Hub\, 2 Conder Street\, Burwood NSW
+  2134
+DESCRIPTION:有人幫你看懂 My Aged Care，講清申請流程和輪候
+ ，也幫忙看英文來信。出發前請先打電話向主辦方確認
+ 時間，主辦方可能臨時改期或取消。詳情和電話見：http
+ s://justin98233.github.io/dingge-sydney-life-guide/guide-aged-care-advice
+ -burwood-hk.html
+URL:https://justin98233.github.io/dingge-sydney-life-guide/guide-aged-care
+ -advice-burwood-hk.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:一對一養老諮詢（寶活圖書館，澳華養老）（
+ 明天）
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:一對一養老諮詢（寶活圖書館，澳華養老）（1 
+ 小時後開始）
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:aged-care-advice-burwood-20270208@dingge-sydney-life-guide
+DTSTAMP:20261206T051631Z
+DTSTART:20270208T230000Z
+DTEND:20270209T020000Z
+SUMMARY:一對一養老諮詢（寶活圖書館，澳華養老）
+LOCATION:Burwood Library and Community Hub\, 2 Conder Street\, Burwood NSW
+  2134
+DESCRIPTION:有人幫你看懂 My Aged Care，講清申請流程和輪候
+ ，也幫忙看英文來信。出發前請先打電話向主辦方確認
+ 時間，主辦方可能臨時改期或取消。詳情和電話見：http
+ s://justin98233.github.io/dingge-sydney-life-guide/guide-aged-care-advice
+ -burwood-hk.html
+URL:https://justin98233.github.io/dingge-sydney-life-guide/guide-aged-care
+ -advice-burwood-hk.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:一對一養老諮詢（寶活圖書館，澳華養老）（
+ 明天）
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:一對一養老諮詢（寶活圖書館，澳華養老）（1 
+ 小時後開始）
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:aged-care-advice-burwood-20270308@dingge-sydney-life-guide
+DTSTAMP:20261206T051631Z
+DTSTART:20270308T230000Z
+DTEND:20270309T020000Z
+SUMMARY:一對一養老諮詢（寶活圖書館，澳華養老）
+LOCATION:Burwood Library and Community Hub\, 2 Conder Street\, Burwood NSW
+  2134
+DESCRIPTION:有人幫你看懂 My Aged Care，講清申請流程和輪候
+ ，也幫忙看英文來信。出發前請先打電話向主辦方確認
+ 時間，主辦方可能臨時改期或取消。詳情和電話見：http
+ s://justin98233.github.io/dingge-sydney-life-guide/guide-aged-care-advice
+ -burwood-hk.html
+URL:https://justin98233.github.io/dingge-sydney-life-guide/guide-aged-care
+ -advice-burwood-hk.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:一對一養老諮詢（寶活圖書館，澳華養老）（
+ 明天）
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:一對一養老諮詢（寶活圖書館，澳華養老）（1 
+ 小時後開始）
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:aged-care-advice-burwood-20270413@dingge-sydney-life-guide
+DTSTAMP:20261206T051631Z
+DTSTART:20270413T000000Z
+DTEND:20270413T030000Z
+SUMMARY:一對一養老諮詢（寶活圖書館，澳華養老）
+LOCATION:Burwood Library and Community Hub\, 2 Conder Street\, Burwood NSW
+  2134
+DESCRIPTION:有人幫你看懂 My Aged Care，講清申請流程和輪候
+ ，也幫忙看英文來信。出發前請先打電話向主辦方確認
+ 時間，主辦方可能臨時改期或取消。詳情和電話見：http
+ s://justin98233.github.io/dingge-sydney-life-guide/guide-aged-care-advice
+ -burwood-hk.html
+URL:https://justin98233.github.io/dingge-sydney-life-guide/guide-aged-care
+ -advice-burwood-hk.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:一對一養老諮詢（寶活圖書館，澳華養老）（
+ 明天）
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:一對一養老諮詢（寶活圖書館，澳華養老）（1 
+ 小時後開始）
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:aged-care-advice-burwood-20270511@dingge-sydney-life-guide
+DTSTAMP:20261206T051631Z
+DTSTART:20270511T000000Z
+DTEND:20270511T030000Z
+SUMMARY:一對一養老諮詢（寶活圖書館，澳華養老）
+LOCATION:Burwood Library and Community Hub\, 2 Conder Street\, Burwood NSW
+  2134
+DESCRIPTION:有人幫你看懂 My Aged Care，講清申請流程和輪候
+ ，也幫忙看英文來信。出發前請先打電話向主辦方確認
+ 時間，主辦方可能臨時改期或取消。詳情和電話見：http
+ s://justin98233.github.io/dingge-sydney-life-guide/guide-aged-care-advice
+ -burwood-hk.html
+URL:https://justin98233.github.io/dingge-sydney-life-guide/guide-aged-care
+ -advice-burwood-hk.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:一對一養老諮詢（寶活圖書館，澳華養老）（
+ 明天）
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:一對一養老諮詢（寶活圖書館，澳華養老）（1 
+ 小時後開始）
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:aged-care-advice-burwood-20270608@dingge-sydney-life-guide
+DTSTAMP:20261206T051631Z
+DTSTART:20270608T000000Z
+DTEND:20270608T030000Z
+SUMMARY:一對一養老諮詢（寶活圖書館，澳華養老）
+LOCATION:Burwood Library and Community Hub\, 2 Conder Street\, Burwood NSW
+  2134
+DESCRIPTION:有人幫你看懂 My Aged Care，講清申請流程和輪候
+ ，也幫忙看英文來信。出發前請先打電話向主辦方確認
+ 時間，主辦方可能臨時改期或取消。詳情和電話見：http
+ s://justin98233.github.io/dingge-sydney-life-guide/guide-aged-care-advice
+ -burwood-hk.html
+URL:https://justin98233.github.io/dingge-sydney-life-guide/guide-aged-care
+ -advice-burwood-hk.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:一對一養老諮詢（寶活圖書館，澳華養老）（
+ 明天）
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:一對一養老諮詢（寶活圖書館，澳華養老）（1 
+ 小時後開始）
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

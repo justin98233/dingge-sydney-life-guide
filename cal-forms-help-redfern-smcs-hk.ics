@@ -1,0 +1,61 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//叮哥長者生活指南//悉尼長者生活指南//ZH
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-TIMEZONE:Australia/Sydney
+BEGIN:VEVENT
+UID:forms-help-redfern-smcs-20261208@dingge-sydney-life-guide
+DTSTAMP:20261206T051631Z
+DTSTART:20261208T223000Z
+DTEND:20261209T020000Z
+SUMMARY:SMCS 填表和個案協助（粵語、普通話，Redfern）
+LOCATION:Ron Williams Community Centre\, 5–11 Kepos Street\, Redfern
+DESCRIPTION:Sydney Multicultural Community Services 的社工幫你填表
+ 和做個案諮詢。出發前請先打電話向主辦方確認時間，
+ 主辦方可能臨時改期或取消。詳情和電話見：https://justi
+ n98233.github.io/dingge-sydney-life-guide/guide-forms-help-redfern-smcs-h
+ k.html
+URL:https://justin98233.github.io/dingge-sydney-life-guide/guide-forms-hel
+ p-redfern-smcs-hk.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:SMCS 填表和個案協助（粵語、普通話，Redfern）
+ （明天）
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:SMCS 填表和個案協助（粵語、普通話，Redfern）
+ （1 小時後開始）
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:forms-help-redfern-smcs-20261215@dingge-sydney-life-guide
+DTSTAMP:20261206T051631Z
+DTSTART:20261215T223000Z
+DTEND:20261216T020000Z
+SUMMARY:SMCS 填表和個案協助（粵語、普通話，Redfern）
+LOCATION:Ron Williams Community Centre\, 5–11 Kepos Street\, Redfern
+DESCRIPTION:Sydney Multicultural Community Services 的社工幫你填表
+ 和做個案諮詢。出發前請先打電話向主辦方確認時間，
+ 主辦方可能臨時改期或取消。詳情和電話見：https://justi
+ n98233.github.io/dingge-sydney-life-guide/guide-forms-help-redfern-smcs-h
+ k.html
+URL:https://justin98233.github.io/dingge-sydney-life-guide/guide-forms-hel
+ p-redfern-smcs-hk.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:SMCS 填表和個案協助（粵語、普通話，Redfern）
+ （明天）
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:SMCS 填表和個案協助（粵語、普通話，Redfern）
+ （1 小時後開始）
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

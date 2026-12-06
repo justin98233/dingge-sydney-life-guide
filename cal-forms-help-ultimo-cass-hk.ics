@@ -1,0 +1,91 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//叮哥長者生活指南//悉尼長者生活指南//ZH
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-TIMEZONE:Australia/Sydney
+BEGIN:VEVENT
+UID:forms-help-ultimo-cass-20261206@dingge-sydney-life-guide
+DTSTAMP:20261206T051631Z
+DTSTART:20261206T230000Z
+DTEND:20261207T020000Z
+SUMMARY:CASS 填表和個案協助（普通話、福建話，Ultimo）
+LOCATION:Ultimo Community Centre\, 40 William Henry Street\, Ultimo（1 
+ 樓 Seminar Room 2）
+DESCRIPTION:幫你填 Centrelink、Service NSW、養老金、長者卡、O
+ pal、Medicare、護照等表格，也可以做個案諮詢。出發前
+ 請先打電話向主辦方確認時間，主辦方可能臨時改期或
+ 取消。詳情和電話見：https://justin98233.github.io/dingge-sydney
+ -life-guide/guide-forms-help-ultimo-cass-hk.html
+URL:https://justin98233.github.io/dingge-sydney-life-guide/guide-forms-hel
+ p-ultimo-cass-hk.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASS 填表和個案協助（普通話、福建話，Ultimo）
+ （明天）
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASS 填表和個案協助（普通話、福建話，Ultimo）
+ （1 小時後開始）
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:forms-help-ultimo-cass-20261213@dingge-sydney-life-guide
+DTSTAMP:20261206T051631Z
+DTSTART:20261213T230000Z
+DTEND:20261214T020000Z
+SUMMARY:CASS 填表和個案協助（普通話、福建話，Ultimo）
+LOCATION:Ultimo Community Centre\, 40 William Henry Street\, Ultimo（1 
+ 樓 Seminar Room 2）
+DESCRIPTION:幫你填 Centrelink、Service NSW、養老金、長者卡、O
+ pal、Medicare、護照等表格，也可以做個案諮詢。出發前
+ 請先打電話向主辦方確認時間，主辦方可能臨時改期或
+ 取消。詳情和電話見：https://justin98233.github.io/dingge-sydney
+ -life-guide/guide-forms-help-ultimo-cass-hk.html
+URL:https://justin98233.github.io/dingge-sydney-life-guide/guide-forms-hel
+ p-ultimo-cass-hk.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASS 填表和個案協助（普通話、福建話，Ultimo）
+ （明天）
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASS 填表和個案協助（普通話、福建話，Ultimo）
+ （1 小時後開始）
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:forms-help-ultimo-cass-20261220@dingge-sydney-life-guide
+DTSTAMP:20261206T051631Z
+DTSTART:20261220T230000Z
+DTEND:20261221T020000Z
+SUMMARY:CASS 填表和個案協助（普通話、福建話，Ultimo）
+LOCATION:Ultimo Community Centre\, 40 William Henry Street\, Ultimo（1 
+ 樓 Seminar Room 2）
+DESCRIPTION:幫你填 Centrelink、Service NSW、養老金、長者卡、O
+ pal、Medicare、護照等表格，也可以做個案諮詢。出發前
+ 請先打電話向主辦方確認時間，主辦方可能臨時改期或
+ 取消。詳情和電話見：https://justin98233.github.io/dingge-sydney
+ -life-guide/guide-forms-help-ultimo-cass-hk.html
+URL:https://justin98233.github.io/dingge-sydney-life-guide/guide-forms-hel
+ p-ultimo-cass-hk.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASS 填表和個案協助（普通話、福建話，Ultimo）
+ （明天）
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASS 填表和個案協助（普通話、福建話，Ultimo）
+ （1 小時後開始）
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
