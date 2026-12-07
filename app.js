@@ -218,7 +218,8 @@ function directory() {
     }
     const heading = one('#answer-heading');
     heading.textContent = (place?.querySelector('span').textContent || '悉尼') + ' · ' + query.label;
-    const rows = matches.map(card => {
+    const replacements = new Set(local.map(row => row.replaces).filter(Boolean));
+    const rows = matches.filter(card => !replacements.has(card.dataset.id)).map(card => {
       const item = document.createElement('li');
       const title = document.createElement('h3');
       title.textContent = card.querySelector('h3').textContent;
@@ -252,7 +253,7 @@ function directory() {
       const title = document.createElement('h3');
       title.textContent = row.title;
       const info = document.createElement('p');
-      info.textContent = row.summary + ' · ' + row.address;
+      info.textContent = (row.confidence === 'needs-check' ? say('营业待确认 · ', '營業待確認 · ') : row.scope === 'nearby' ? say('附近选项 · ', '附近選項 · ') : '') + row.summary + ' · ' + row.address;
       const link = document.createElement('a');
       link.href = row.url;
       link.dataset.noTranslate = '';
@@ -263,6 +264,12 @@ function directory() {
         call.href = 'tel:' + row.phone.replace(/[^0-9+]/g,'');
         call.textContent = say('打电话 ','打電話 ') + row.phone;
         item.append(call,document.createTextNode('　'));
+      }
+      if (row.details) {
+        const detail = document.createElement('a');
+        detail.href = row.details;
+        detail.textContent = say('查看中文详情', '查看中文詳情');
+        item.append(detail, document.createTextNode('　'));
       }
       item.append(link);
       rows.push({id:row.id,shared:false,item});
@@ -288,8 +295,23 @@ function directory() {
     }
     if (!rows.length) {
       const missing = document.createElement('p');
-      missing.textContent = say('本站暂未收录这一项。','本站暫未收錄這一項。');
+      missing.textContent = query.key ? say('这个地点暂未收录这类中文资料，可以试试附近地点。','這個地點暫未收錄這類中文資料，可以試試附近地點。') : say('本站暂未收录这一项。','本站暫未收錄這一項。');
       rest.append(missing);
+    }
+    if (query.key && rows.length < 5) {
+      const reliable = {
+        pharmacy: ['https://www.healthdirect.gov.au/healthcare-and-services', say('用政府支持的 Healthdirect 按邮编查药房','用政府支持的 Healthdirect 按郵編查藥房')],
+        toilet: ['https://toiletmap.gov.au/', say('用澳洲公共厕所地图查附近设施','用澳洲公共洗手間地圖查附近設施')]
+      }[query.key];
+      if (reliable) {
+        const p = document.createElement('p');
+        const a = document.createElement('a');
+        a.href = reliable[0];
+        a.dataset.noTranslate = '';
+        a.textContent = reliable[1];
+        p.append(document.createTextNode(say('官方查询（不计入以上卡片）：','官方查詢（不計入以上卡片）：')), a);
+        rest.append(p);
+      }
     }
     if (query.external) {
       const web = document.createElement('a');
@@ -305,6 +327,12 @@ function directory() {
     if (!area) {
       one('#area-message').textContent = say('请先点一个地点。','請先點一個地點。');
       places[0].focus();
+      return;
+    }
+    // Preset tasks always stay inside the Guide; external search is a separate opt-in.
+    if (answer && key) {
+      currentQuery = {key, text: task, label};
+      showFinderAnswer(currentQuery)?.focus();
       return;
     }
     const place = selectedPlace()?.dataset.mapPlace || 'Sydney';
@@ -582,6 +610,12 @@ const pageShare = one('#share-home, #share-about');
 if (pageShare) sharePage(pageShare);
 if (one('.cards')) directory();
 if (one('.detail')) entry(one('.detail'));
+const coverageDetail = one('[data-finder-detail-until]');
+if (coverageDetail && ended(coverageDetail.dataset.finderDetailUntil)) {
+  coverageDetail.querySelector('[data-finder-detail-expired]').hidden = false;
+  coverageDetail.querySelector('[data-finder-detail-current]').hidden = true;
+}
+
 
 // ---------- 手机桌面 App（PWA）：离线缓存、没网提醒、安装按钮、加到日历 ----------
 const inWeChatApp = /MicroMessenger/i.test(navigator.userAgent);
