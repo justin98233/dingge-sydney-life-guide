@@ -20,6 +20,8 @@
   const status = local('#bulletin-status');
   const play = local('#bulletin-play');
   const audio = local('#bulletin-audio');
+  const fold = local('#bulletin-fold');
+  fold.addEventListener('toggle', () => { if (!fold.open && !audio.paused) audio.pause(); });
   const city = local('#bulletin-city');
   const cityStatus = local('#bulletin-city-status');
   const cityList = local('#bulletin-city-list');
@@ -77,13 +79,13 @@
       item.append(outer);
       list.append(item);
     });
-    if (typeof data.audio === 'string' && /^bulletin-\d{8}\.mp3$/.test(data.audio)) {
-      audio.src = data.audio;
+    if (typeof data.audio === 'string' && /^bulletin-\d{8}(?:-voice\d+)?\.mp3$/.test(data.audio)) {
       play.hidden = false;
       const label = data.date === dateStr ? tr('▶ 听今天的新闻','▶ 聽今天的新聞') : tr('▶ 听本期新闻','▶ 聽本期新聞');
       play.textContent = label;
       play.addEventListener('click', () => {
         audio.hidden = false;
+        if (!audio.getAttribute('src')) audio.src = data.audio;
         if (!audio.paused) { audio.pause(); return; }
         audio.play().catch(() => { local('#bulletin-audio-status').textContent = tr('没有开始播放，可以试一下下面的播放键。','沒有開始播放，可以試試下面的播放鍵。'); });
       });

@@ -27,5 +27,9 @@
 .bulletin-note{padding:.1rem 1rem;color:#355447;font-size:.88rem;margin:.6rem 0}
 .bulletin .bulletin-brand{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:center;gap:.58rem;max-width:100%}
 .bulletin .bulletin-symbol{width:36px}
-.bulletin .bulletin-brand h2{font-size:1.35rem;letter-spacing:.025em}
-.bulletin .bulletin-regions{font-size:.9rem;font-weight:400;letter-spacing:.015em;margin:.22rem 0 0;color:#355447;line-height:1.4}
+.bulletin .bulletin-heading{display:block;font-size:1.22rem;font-weight:700;line-height:1.25;letter-spacing:.025em;color:#1b4837}
+.bulletin .bulletin-regions{display:block;font-size:.9rem;font-weight:400;letter-spacing:.015em;margin:.22rem 0 0;color:#355447;line-height:1.4}
+.bulletin .bulletin-toggle{display:grid;grid-template-columns:minmax(0,1fr) 30px;align-items:center;gap:.65rem;min-height:54px;padding:.48rem .72rem;list-style:none;cursor:pointer;background:#f4f8f2}
+.bulletin .bulletin-toggle::-webkit-details-marker{display:none}
+.bulletin .bulletin-fold[open] > summary{border-bottom:1px solid #c9d5c9}
+.bulletin header{padding:.68rem 1.02rem;background:#f8faf5}
