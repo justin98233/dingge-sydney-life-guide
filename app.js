@@ -63,7 +63,7 @@ function directory() {
   const finderEngine = one('.tile-finder').dataset.engine;
   const answer = one('#finder-answer');
   const selfSearch = search.closest('details.other-search');
-  let currentQuery, presetSearch;
+  let currentQuery, presetSearch, continuedQuery, continueForm;
   let featured = {cards:[],order:{},lookups:{}};
   try { featured = JSON.parse(one('#finder-editorial')?.textContent || 'null') || featured; } catch {}
   // 地区：选择记在本浏览器；条目的 data-areas 含 all 的（全国／全州通用）在任何地区都显示
@@ -220,7 +220,7 @@ function directory() {
         normalize([row.title,row.summary,row.address].join(' ')).includes(word))));
     const ranked = featured.order[(place?.dataset.place || '') + ':' + query.key] || [];
     const heading = one('#answer-heading');
-    heading.textContent = (place?.querySelector('span').textContent || '悉尼') + ' · ' + query.label;
+    heading.textContent = query.manual ? query.label : (place?.querySelector('span').textContent || '悉尼') + ' · ' + query.label;
     const replacements = new Set(local.map(row => row.replaces).filter(Boolean));
     const rows = [...matches.filter(card => !replacements.has(card.dataset.id)), ...nearby].map(card => {
       const item = document.createElement('li');
@@ -296,48 +296,47 @@ function directory() {
       details.append(summary,list);
       rest.append(details);
     }
-    if (!rows.length || featured.lookups?.[query.key]) {
-      const lookup = document.createElement('section');
-      lookup.className = 'finder-lookup';
-      lookup.dataset.resultKind = 'lookup';
-      const title = document.createElement('h3');
-      title.textContent = rows.length ? say('继续查当前资料', '繼續查目前資料') : say('到这里继续查', '到這裏繼續查');
-      const info = document.createElement('p');
-      const locationName = place?.dataset.mapPlace || 'Sydney';
-      const config = featured.lookups?.[query.key];
-      info.textContent = config ? config.steps.replaceAll('{place}', locationName) :
-        say('这里还没有核实过的具体项目。下面的查询会带上地点和事情；营业、名额和服务语言请再向机构确认。',
-          '這裏還沒有核實過的具體項目。下面的查詢會帶上地點和事情；營業、名額和服務語言請再向機構確認。');
-      lookup.append(title, info);
-      if (config) {
-        const source = document.createElement('a');
-        source.href = config.url; source.dataset.noTranslate = ''; source.textContent = config.title;
-        lookup.append(source, document.createTextNode('　'));
-      }
-      const map = document.createElement('a');
-      const taskName = query.key ? document.querySelector('[data-ai-task="' + query.key + '"]')?.textContent || query.label : query.label;
-      map.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(locationName + ' NSW ' + taskName);
-      map.dataset.noTranslate = ''; map.textContent = say('带着地点到地图查询', '帶著地點到地圖查詢');
-      lookup.append(map); rest.append(lookup);
+    // Always leave one editable, opt-in search at the end; no filler card on misses.
+    one('#answer-list').hidden = !rows.length;
+    if (!continueForm || continuedQuery !== query) {
+      continuedQuery = query;
+      continueForm = document.createElement('form');
+      continueForm.className = 'continue-search';
+      continueForm.action = 'https://search.brave.com/ask';
+      continueForm.method = 'get';
+      continueForm.setAttribute('role', 'search');
+      continueForm.setAttribute('aria-label', say('继续查找 · AI搜索','繼續查找 · AI搜尋'));
+      const input = document.createElement('input');
+      input.type = 'search';
+      input.name = 'q';
+      input.required = true;
+      input.maxLength = 180;
+      input.autocomplete = 'off';
+      input.setAttribute('aria-label', say('继续查找的关键词','繼續查找的關鍵詞'));
+      input.value = query.manual ? query.label : [(place?.dataset.mapPlace || 'Sydney'), query.label || query.text].join(' ');
+      const button = document.createElement('button');
+      button.type = 'submit';
+      button.className = 'continue-submit';
+      button.innerHTML = '<span class="entry-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></span>';
+      const caption = document.createElement('span');
+      caption.className = 'continue-caption';
+      const label = document.createElement('strong');
+      label.textContent = say('继续查找','繼續查找');
+      const provider = document.createElement('small');
+      provider.textContent = say('AI搜索','AI搜尋');
+      caption.append(label, provider);
+      button.append(caption);
+      continueForm.append(input, button);
+      continueForm.addEventListener('submit', event => {
+        event.preventDefault();
+        const value = input.value.trim();
+        if (!value) return input.focus();
+        const destination = new URL(continueForm.action);
+        destination.searchParams.set('q', value);
+        location.assign(destination.href);
+      });
     }
-    // Stay in the guide until the reader explicitly chooses the external link.
-    const web = document.createElement('a');
-    const continueURL = new URL('https://search.brave.com/ask');
-    const searchWords = query.manual
-      ? [(place ? place.dataset.mapPlace + ' NSW' : 'Sydney NSW'), query.label].join(' ')
-      : [(place?.dataset.mapPlace || 'Sydney') + ' NSW', query.label || query.text].join(' ');
-    continueURL.searchParams.set('q', searchWords);
-    web.className = 'continue-search entry-line';
-    web.href = continueURL.href;
-    web.rel = 'noreferrer';
-    web.dataset.noTranslate = '';
-    web.innerHTML = '<span class="entry-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></span>';
-    const webLabel = document.createElement('strong');
-    webLabel.textContent = say('继续查询', '繼續查詢');
-    const provider = document.createElement('small');
-    provider.textContent = say('AI搜索', 'AI搜尋');
-    web.append(webLabel, provider);
-    rest.append(web);
+    rest.append(continueForm);
     answer.hidden = false;
     return heading;
   }
@@ -351,11 +350,10 @@ function directory() {
     if (answer && key) {
       const picked = selectedPlace();
       currentQuery = {key, text: task, label, placeId: picked?.dataset.place};
-      if (selfSearch && picked) {
-        const value = [picked.querySelector('span').textContent, label].join(' ');
+      if (selfSearch) {
+        const value = [picked?.dataset.mapPlace || 'Sydney', label].join(' ');
         presetSearch = {value, query:currentQuery};
         search.value = value;
-        selfSearch.open = true;
         one('#search-feedback').textContent = '';
       }
       showFinderAnswer(currentQuery)?.focus();
@@ -397,15 +395,16 @@ function directory() {
     if (!answer) return openFinder(question);
     one('#search-feedback').textContent = '';
     if (presetSearch && question === presetSearch.value) {
-      currentQuery = presetSearch.query;
+      currentQuery = {...presetSearch.query, label: question, manual: true};
       showFinderAnswer(currentQuery)?.focus();
       return;
     }
     const text = question.replace(/^(?:(?:我想|我[该該]如何|[请請][帮幫]我|[帮幫]我)?(?:找|查)(?:一下)?|我想知道)\s*/, '').replace(/[。！？?！]+$/, '').trim() || question;
     const wanted = normalize(question);
+    const placeAliases = {chatswood:['Chatwood','車士活','车士活'],epping:['伊平','埃平','Eping']};
     const requestedPlace = [...places].sort((a,b) => b.dataset.mapPlace.length - a.dataset.mapPlace.length).find(button =>
-      [button.dataset.mapPlace, button.querySelector('span').textContent].some(name => wanted.includes(normalize(name))));
-    const aliases = {events:/活动|活動/,library:/[图圖][书書][馆館]/,benefits:/福利|[补補][贴貼]/,
+      [button.dataset.mapPlace, button.querySelector('span').textContent, ...(placeAliases[button.dataset.place] || [])].some(name => wanted.includes(normalize(name))));
+    const aliases = {events:/活动|活動/,library:/[图圖][书書][馆館]|\blibrar(?:y|ies)\b/i,benefits:/福利|[补補][贴貼]/,
       health:/看[医醫]生|家庭[医醫]生|[诊診]所/,care:/[养養]老|居家照[护護]/,travel:/[办辦]事|出行/,interpreter:/口[译譯]|翻[译譯]/};
     const key = Object.keys({...topicKeywords,...aliases}).find(key => (aliases[key] || topicKeywords[key]).test(wanted));
     currentQuery = {key, text, label: question, anyPlace: !requestedPlace, placeId:requestedPlace?.dataset.place, manual:true};

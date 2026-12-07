@@ -104,8 +104,13 @@ details[open]>.entry-line .entry-direction svg{transform:rotate(180deg)}
 #voice-help{padding:.6rem;border:1px solid #9db8ad;border-radius:.5rem}
 #voice-help[hidden]{display:none}
 
-/* The same warm search affordance after every result, including empty results. */
-.continue-search{display:flex;align-items:center;gap:10px;min-height:54px;box-sizing:border-box;width:100%;padding:6px .72rem;margin-top:.75rem;border:1px solid #9db8ad;border-radius:.62rem;background:#f4f8f2;color:#174b3a;text-decoration:none}
-.continue-search .entry-symbol{flex:none;width:36px}
-.continue-search strong{font-size:1.04rem}
-.continue-search:focus-visible{outline:3px solid #24546a;outline-offset:3px}
+/* Editable continuation, only after results. */
+.continue-search{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch;gap:.42rem;width:100%;box-sizing:border-box;margin-top:.75rem}
+.continue-search input{width:100%;min-width:0;min-height:50px;box-sizing:border-box;padding:.44rem .55rem;border:1px solid #759484;border-radius:.5rem;background:#fff;color:#174b3a;font:inherit}
+.continue-submit{display:flex;align-items:center;justify-content:center;gap:.35rem;min-height:50px;padding:.3rem .5rem;border:1px solid #9db8ad;border-radius:.55rem;background:#f4f8f2;color:#174b3a}
+.continue-submit .entry-symbol{flex:none;width:30px;height:30px}
+.continue-submit .entry-symbol svg{width:18px;height:18px}
+.continue-caption{display:grid;line-height:1.2;text-align:start;white-space:nowrap}
+.continue-caption strong{font-size:.92rem}
+.continue-caption small{font-size:.72rem;font-weight:500}
+.continue-search :focus-visible{outline:3px solid #24546a;outline-offset:2px}
