@@ -197,18 +197,22 @@ function directory() {
     return (card.dataset.topics || '').split(' ').includes(key);
   }
   function showFinderAnswer(query) {
-    const place = selectedPlace();
+    const place = query.anyPlace ? null : selectedPlace();
     const names = place ? [place.dataset.mapPlace, place.querySelector('span').textContent].map(normalize) : [];
     const broadArea = !place || ['city', 'west'].includes(place.dataset.place);
     const matches = cards.filter(card => {
-      if ((!card.dataset.finderSource && !card.querySelector('h3 a[href]')) || ended(card.dataset.expires) || !inArea(card) || !matchesTask(card, query)) return false;
+      if ((!card.dataset.finderSource && !card.querySelector('h3 a[href]')) || ended(card.dataset.expires) || (!query.anyPlace && !inArea(card)) || !matchesTask(card, query)) return false;
       if (broadArea || card.dataset.areas.split(' ').includes('all')) return true;
       return names.some(name => normalize(card.dataset.finderLocal).includes(name));
     });
     const now = Date.now();
-    const local = featured.cards.filter(row => row.place === place?.dataset.place && row.tasks.includes(query.key) && row.until > now);
+    const plainWords = normalize(query.text).split(' ').filter(Boolean);
+    const local = featured.cards.filter(row => row.until > now && (query.key
+      ? row.place === place?.dataset.place && row.tasks.includes(query.key)
+      : (query.anyPlace || row.place === place?.dataset.place) && plainWords.every(word =>
+        normalize([row.title,row.summary,row.address].join(' ')).includes(word))));
     const ranked = featured.order[(place?.dataset.place || '') + ':' + query.key] || [];
-    if (!matches.length && !local.length && !query.key) {
+    if (!matches.length && !local.length && !query.key && !query.anyPlace) {
       answer.hidden = true;
       return null;
     }
@@ -291,7 +295,7 @@ function directory() {
       const web = document.createElement('a');
       web.href = query.external;
       web.dataset.noTranslate = '';
-      web.textContent = say('到网上另查（未经过指南核对）','到網上另查（未經過指南核對）');
+      web.textContent = say('用 Brave 到网上另查（未经过指南核对）','用 Brave 到網上另查（未經過指南核對）');
       rest.append(web);
     }
     answer.hidden = false;
@@ -332,9 +336,69 @@ function directory() {
   one('#guide-search').addEventListener('submit', event => {
     event.preventDefault();
     const question = search.value.trim();
-    if (question) openFinder(question);
-    else one('#search-feedback').textContent = say('请先输入想找的内容。','請先輸入想找的內容。');
+    if (!question) {
+      one('#search-feedback').textContent = say('请先输入想找的内容。','請先輸入想找的內容。');
+      return search.focus();
+    }
+    if (!answer) return openFinder(question);
+    const text = question.replace(/^(?:(?:我想|我[该該]如何|[请請][帮幫]我|[帮幫]我)?(?:找|查)(?:一下)?|我想知道)\s*/, '').replace(/[。！？?！]+$/, '').trim() || question;
+    const web = new URL('https://search.brave.com/ask');
+    web.searchParams.set('q', 'Sydney ' + question);
+    currentQuery = {text, label: question, anyPlace: true, external: web.href};
+    showFinderAnswer(currentQuery)?.focus();
   });
+  const voice = one('#voice-search');
+  const voiceStatus = one('#voice-status');
+  if (voice && voiceStatus) {
+    let active = null;
+    const label = voice.querySelector('span');
+    const reset = engine => {
+      if (active !== engine) return;
+      active = null;
+      voice.setAttribute('aria-pressed','false');
+      label.textContent = say('语音输入','語音輸入');
+    };
+    const fallback = () => {
+      voiceStatus.textContent = say('这里暂不能语音输入。可用手机键盘的麦克风，也可直接打字。','這裏暫不能語音輸入。可用手機鍵盤的麥克風，也可直接打字。');
+      search.focus();
+    };
+    voice.addEventListener('click', () => {
+      if (active) { const engine = active; reset(engine); engine.abort(); voiceStatus.textContent = say('已停止。','已停止。'); return; }
+      const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!Recognition || !window.isSecureContext) return fallback();
+      let engine;
+      try { engine = new Recognition(); } catch { return fallback(); }
+      active = engine;
+      engine.lang = 'zh-CN';
+      engine.continuous = false;
+      engine.interimResults = false;
+      voice.setAttribute('aria-pressed','true');
+      label.textContent = say('停止语音','停止語音');
+      voiceStatus.textContent = say('请说您想找的内容……','請說您想找的內容……');
+      engine.onresult = event => {
+        if (active !== engine) return;
+        const words = event.results?.[0]?.[0]?.transcript?.trim();
+        if (!words) return;
+        search.value = words.slice(0,120);
+        search.dispatchEvent(new Event('input', {bubbles:true}));
+        voiceStatus.textContent = say('已填入。您可以修改，再点“搜索”。','已填入。您可以修改，再點「搜尋」。');
+        search.focus();
+      };
+      engine.onerror = () => { if (active === engine) { reset(engine); fallback(); } };
+      engine.onend = () => {
+        if (active !== engine) return;
+        reset(engine);
+        if (voiceStatus.textContent.endsWith('……')) fallback();
+      };
+      try { engine.start(); } catch { reset(engine); fallback(); }
+    });
+    one('.other-search').addEventListener('toggle', event => {
+      if (event.currentTarget.open || !active) return;
+      const engine = active;
+      reset(engine); engine.abort(); voiceStatus.textContent = '';
+    });
+    window.addEventListener('pagehide', () => { if (active) { const engine = active; reset(engine); engine.abort(); } });
+  }
   search.addEventListener('input',render);
   window.addEventListener('hashchange',() => { search.value = ''; render(); });
   watchDeadlines(() => {
