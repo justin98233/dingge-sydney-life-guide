@@ -83,3 +83,23 @@ details[open]>.entry-line .entry-direction svg{transform:rotate(180deg)}
 
 .guide-home .entry-symbol,.guide-home #family .entry-symbol{background:#f37827;color:#271407}
 .entry-ai{display:block;font:800 15px/1 system-ui,sans-serif;letter-spacing:.025em}
+
+/* A brief greeting on deliberate tap; preserve the original finder layout. */
+.portrait-control{flex:none;display:flex;flex-direction:column;align-items:center;gap:.2rem;min-width:5.3rem}
+.tile-finder button.guide-portrait{display:block;width:3rem;height:3rem;min-height:0;padding:0;margin:0;border-radius:50%;border:2px solid #a27b5e;cursor:pointer;background:#fffdf8;box-shadow:0 2px 5px #173b4920}
+.guide-portrait:focus-visible{outline:3px solid #24546a;outline-offset:3px}
+.portrait-control #welcome-status{font-size:.78rem;line-height:1.4;color:#365b67;text-align:center;max-width:8rem}
+.guide-portrait[aria-pressed="true"]{box-shadow:0 0 0 4px #bd774b40}
+.guide-portrait.welcome-wave{animation:welcome-wave .7s ease-in-out 1}
+.trial-text{min-width:0}
+@keyframes welcome-wave{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-9deg) scale(1.1)}60%{transform:rotate(8deg) scale(1.1)}80%{transform:rotate(-3deg) scale(1.03)}}
+@media(prefers-reduced-motion:reduce){.guide-portrait.welcome-wave{animation:none}}
+
+/* Match the place labels to the task buttons in visual weight. */
+.place-tiles button span{font-weight:700}
+
+.place-tiles button{font-weight:700}
+.place-tiles button small{font-weight:600}
+.finder-lookup{margin-top:.75rem;padding:.7rem;border:1px solid #98b1b9;border-radius:.6rem;background:#f5f8f9}
+#voice-help{padding:.6rem;border:1px solid #9db8ad;border-radius:.5rem}
+#voice-help[hidden]{display:none}

@@ -63,7 +63,7 @@ function directory() {
   const finderEngine = one('.tile-finder').dataset.engine;
   const answer = one('#finder-answer');
   let currentQuery;
-  let featured = {cards:[],order:{}};
+  let featured = {cards:[],order:{},lookups:{}};
   try { featured = JSON.parse(one('#finder-editorial')?.textContent || 'null') || featured; } catch {}
   // 地区：选择记在本浏览器；条目的 data-areas 含 all 的（全国／全州通用）在任何地区都显示
   const areaKey = 'dingge-area-v1';
@@ -180,9 +180,9 @@ function directory() {
     bakery: /麵包店|面包店|bakery/,
     groceries: /[华華]人超市|[亚亞]洲超市/,
     pharmacy: /[药藥]房|pharmacy/,
-    toilet: /公共[厕廁]所|public toilet/,
+    toilet: /[卫衛]生[间間]|[厕廁]所|洗手[间間]|public toilet/,
     parking: /公共停[车車][场場]|public car park/,
-    english: /英[语語][会會][话話]|英[语語]班/,
+    english: /英[语語].{0,5}[会會][话話]|英[语語]班/,
     digital: /[数數][码碼]班|[学學]用手[机機]|手[机機].{0,12}[协協]助|[电電][脑腦][课課]/,
     meals: /送餐|meals on wheels/,
     optical: /[验驗]光|配眼[镜鏡]|optometrist/,
@@ -197,18 +197,22 @@ function directory() {
     return (card.dataset.topics || '').split(' ').includes(key);
   }
   function showFinderAnswer(query) {
-    const place = query.anyPlace ? null : selectedPlace();
+    const place = query.placeId ? places.find(button => button.dataset.place === query.placeId) : query.anyPlace ? null : selectedPlace();
     const names = place ? [place.dataset.mapPlace, place.querySelector('span').textContent].map(normalize) : [];
     const broadArea = !place || ['city', 'west'].includes(place.dataset.place);
     const matches = cards.filter(card => {
-      if ((!card.dataset.finderSource && !card.querySelector('h3 a[href]')) || ended(card.dataset.expires) || (!query.anyPlace && !inArea(card)) || !matchesTask(card, query)) return false;
+      if ((!card.dataset.finderSource && !card.querySelector('h3 a[href]')) || ended(card.dataset.expires) || (place && !card.dataset.areas.split(' ').some(a => a === 'all' || a === place.dataset.guideArea)) || !matchesTask(card, query)) return false;
       if (broadArea || card.dataset.areas.split(' ').includes('all')) return true;
       return names.some(name => normalize(card.dataset.finderLocal).includes(name));
     });
+    const nearby = !matches.some(card => !card.dataset.areas.split(' ').includes('all')) && place && !broadArea
+      && ['events', 'library', 'english', 'digital'].includes(query.key)
+      ? cards.filter(card => !ended(card.dataset.expires) && card.dataset.areas.split(' ').includes(place.dataset.guideArea)
+        && matchesTask(card, query) && !matches.includes(card)) : [];
     const now = Date.now();
     const plainWords = normalize(query.text).split(' ').filter(Boolean);
     const local = featured.cards.filter(row => row.until > now && (query.key
-      ? row.place === place?.dataset.place && row.tasks.includes(query.key)
+      ? (!place || row.place === place.dataset.place) && row.tasks.includes(query.key)
       : (query.anyPlace || row.place === place?.dataset.place) && plainWords.every(word =>
         normalize([row.title,row.summary,row.address].join(' ')).includes(word))));
     const ranked = featured.order[(place?.dataset.place || '') + ':' + query.key] || [];
@@ -219,10 +223,10 @@ function directory() {
     const heading = one('#answer-heading');
     heading.textContent = (place?.querySelector('span').textContent || '悉尼') + ' · ' + query.label;
     const replacements = new Set(local.map(row => row.replaces).filter(Boolean));
-    const rows = matches.filter(card => !replacements.has(card.dataset.id)).map(card => {
+    const rows = [...matches.filter(card => !replacements.has(card.dataset.id)), ...nearby].map(card => {
       const item = document.createElement('li');
       const title = document.createElement('h3');
-      title.textContent = card.querySelector('h3').textContent;
+      title.textContent = (nearby.includes(card) ? '附近 · ' : '') + card.querySelector('h3').textContent;
       const description = document.createElement('p');
       const when = card.querySelector('.when');
       const slots = Array.from(when.querySelectorAll('.slot'));
@@ -246,7 +250,7 @@ function directory() {
         source.textContent = say('查看来源', '查看來源') + ' · ' + new URL(source.href).hostname;
         item.append(source);
       }
-      return {id:card.dataset.id,shared,item};
+      return {id:card.dataset.id,shared,nearby:nearby.includes(card),item};
     });
     for (const row of local) {
       const item = document.createElement('li');
@@ -275,7 +279,7 @@ function directory() {
       rows.push({id:row.id,shared:false,item});
     }
     const rank = id => { const i = ranked.indexOf(id); return i < 0 ? Number.MAX_SAFE_INTEGER : i; };
-    rows.sort((a,b) => rank(a.id) - rank(b.id) || Number(a.shared) - Number(b.shared));
+    rows.sort((a,b) => Number(Boolean(a.nearby)) - Number(Boolean(b.nearby)) || rank(a.id) - rank(b.id) || Number(a.shared) - Number(b.shared));
     one('#answer-list').replaceChildren(...rows.slice(0,5).map(row => row.item));
     let rest = one('#finder-extra');
     if (!rest) {
@@ -293,25 +297,29 @@ function directory() {
       details.append(summary,list);
       rest.append(details);
     }
-    if (!rows.length) {
-      const missing = document.createElement('p');
-      missing.textContent = query.key ? say('这个地点暂未收录这类中文资料，可以试试附近地点。','這個地點暫未收錄這類中文資料，可以試試附近地點。') : say('本站暂未收录这一项。','本站暫未收錄這一項。');
-      rest.append(missing);
-    }
-    if (query.key && rows.length < 5) {
-      const reliable = {
-        pharmacy: ['https://www.healthdirect.gov.au/healthcare-and-services', say('用政府支持的 Healthdirect 按邮编查药房','用政府支持的 Healthdirect 按郵編查藥房')],
-        toilet: ['https://toiletmap.gov.au/', say('用澳洲公共厕所地图查附近设施','用澳洲公共洗手間地圖查附近設施')]
-      }[query.key];
-      if (reliable) {
-        const p = document.createElement('p');
-        const a = document.createElement('a');
-        a.href = reliable[0];
-        a.dataset.noTranslate = '';
-        a.textContent = reliable[1];
-        p.append(document.createTextNode(say('官方查询（不计入以上卡片）：','官方查詢（不計入以上卡片）：')), a);
-        rest.append(p);
+    if (!rows.length || featured.lookups?.[query.key]) {
+      const lookup = document.createElement('section');
+      lookup.className = 'finder-lookup';
+      lookup.dataset.resultKind = 'lookup';
+      const title = document.createElement('h3');
+      title.textContent = rows.length ? say('继续查当前资料', '繼續查目前資料') : say('到这里继续查', '到這裏繼續查');
+      const info = document.createElement('p');
+      const locationName = place?.dataset.mapPlace || 'Sydney';
+      const config = featured.lookups?.[query.key];
+      info.textContent = config ? config.steps.replaceAll('{place}', locationName) :
+        say('这里还没有核实过的具体项目。下面的查询会带上地点和事情；营业、名额和服务语言请再向机构确认。',
+          '這裏還沒有核實過的具體項目。下面的查詢會帶上地點和事情；營業、名額和服務語言請再向機構確認。');
+      lookup.append(title, info);
+      if (config) {
+        const source = document.createElement('a');
+        source.href = config.url; source.dataset.noTranslate = ''; source.textContent = config.title;
+        lookup.append(source, document.createTextNode('　'));
       }
+      const map = document.createElement('a');
+      const taskName = query.key ? document.querySelector('[data-ai-task="' + query.key + '"]')?.textContent || query.label : query.label;
+      map.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(locationName + ' NSW ' + taskName);
+      map.dataset.noTranslate = ''; map.textContent = say('带着地点到地图查询', '帶著地點到地圖查詢');
+      lookup.append(map); rest.append(lookup);
     }
     if (query.external) {
       const web = document.createElement('a');
@@ -372,61 +380,15 @@ function directory() {
     const text = question.replace(/^(?:(?:我想|我[该該]如何|[请請][帮幫]我|[帮幫]我)?(?:找|查)(?:一下)?|我想知道)\s*/, '').replace(/[。！？?！]+$/, '').trim() || question;
     const web = new URL('https://search.brave.com/ask');
     web.searchParams.set('q', 'Sydney ' + question);
-    currentQuery = {text, label: question, anyPlace: true, external: web.href};
+    const wanted = normalize(question);
+    const requestedPlace = [...places].sort((a,b) => b.dataset.mapPlace.length - a.dataset.mapPlace.length).find(button =>
+      [button.dataset.mapPlace, button.querySelector('span').textContent].some(name => wanted.includes(normalize(name))));
+    const aliases = {events:/活动|活動/,library:/[图圖][书書][馆館]/,benefits:/福利|[补補][贴貼]/,
+      health:/看[医醫]生|家庭[医醫]生|[诊診]所/,care:/[养養]老|居家照[护護]/,travel:/[办辦]事|出行/,interpreter:/口[译譯]|翻[译譯]/};
+    const key = Object.keys({...topicKeywords,...aliases}).find(key => (aliases[key] || topicKeywords[key]).test(wanted));
+    currentQuery = {key, text, label: question, anyPlace: !requestedPlace, placeId:requestedPlace?.dataset.place, external: web.href};
     showFinderAnswer(currentQuery)?.focus();
   });
-  const voice = one('#voice-search');
-  const voiceStatus = one('#voice-status');
-  if (voice && voiceStatus) {
-    let active = null;
-    const label = voice.querySelector('span');
-    const reset = engine => {
-      if (active !== engine) return;
-      active = null;
-      voice.setAttribute('aria-pressed','false');
-      label.textContent = say('语音输入','語音輸入');
-    };
-    const fallback = () => {
-      voiceStatus.textContent = say('这里暂不能语音输入。可用手机键盘的麦克风，也可直接打字。','這裏暫不能語音輸入。可用手機鍵盤的麥克風，也可直接打字。');
-      search.focus();
-    };
-    voice.addEventListener('click', () => {
-      if (active) { const engine = active; reset(engine); engine.abort(); voiceStatus.textContent = say('已停止。','已停止。'); return; }
-      const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!Recognition || !window.isSecureContext) return fallback();
-      let engine;
-      try { engine = new Recognition(); } catch { return fallback(); }
-      active = engine;
-      engine.lang = 'zh-CN';
-      engine.continuous = false;
-      engine.interimResults = false;
-      voice.setAttribute('aria-pressed','true');
-      label.textContent = say('停止语音','停止語音');
-      voiceStatus.textContent = say('请说您想找的内容……','請說您想找的內容……');
-      engine.onresult = event => {
-        if (active !== engine) return;
-        const words = event.results?.[0]?.[0]?.transcript?.trim();
-        if (!words) return;
-        search.value = words.slice(0,120);
-        search.dispatchEvent(new Event('input', {bubbles:true}));
-        voiceStatus.textContent = say('已填入。您可以修改，再点“搜索”。','已填入。您可以修改，再點「搜尋」。');
-        search.focus();
-      };
-      engine.onerror = () => { if (active === engine) { reset(engine); fallback(); } };
-      engine.onend = () => {
-        if (active !== engine) return;
-        reset(engine);
-        if (voiceStatus.textContent.endsWith('……')) fallback();
-      };
-      try { engine.start(); } catch { reset(engine); fallback(); }
-    });
-    one('.other-search').addEventListener('toggle', event => {
-      if (event.currentTarget.open || !active) return;
-      const engine = active;
-      reset(engine); engine.abort(); voiceStatus.textContent = '';
-    });
-    window.addEventListener('pagehide', () => { if (active) { const engine = active; reset(engine); engine.abort(); } });
-  }
   search.addEventListener('input',render);
   window.addEventListener('hashchange',() => { search.value = ''; render(); });
   watchDeadlines(() => {
