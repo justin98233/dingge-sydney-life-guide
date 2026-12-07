@@ -66,3 +66,20 @@ header{padding-block:5px}.art-banner img{height:34px}
 .guide-home>details.compact small { color:#514b40; }
 .guide-home>.compact i { color:#35594b; }
 .guide-home>.other-search>summary:focus-visible,.guide-home>.compact:focus-visible,.guide-home>.compact summary:focus-visible { outline:3px solid #24546a;outline-offset:3px; }
+
+/* Home entry icons and disclosure affordances. */
+.guide-home>.other-search>summary.entry-line,.guide-home>#family>summary.entry-line,.guide-home>a.orange-entry{display:grid;grid-template-columns:36px minmax(0,1fr) 30px;align-items:center;gap:10px;min-height:54px;cursor:pointer}
+.guide-home>.other-search>summary.entry-line{padding:6px 0}
+.guide-home>a.orange-entry,.guide-home>#family{padding-inline:.72rem}
+.guide-home>#family>summary.entry-line{padding:2px 0}
+.entry-symbol,.entry-direction{display:grid;place-items:center;color:#244d40}
+.entry-symbol{height:36px;border-radius:10px;background:#e3efe8}
+.entry-direction{height:30px;border-radius:50%;border:1px solid #92aa9e}
+.entry-symbol svg{width:22px;height:22px}.entry-direction svg{width:19px;height:19px}
+.entry-symbol svg,.entry-direction svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#family .entry-symbol{background:#f0e7d8}#family .entry-symbol,#family .entry-direction{color:#594632}#family .entry-direction{border-color:#ad9c87}
+details[open]>.entry-line .entry-direction svg{transform:rotate(180deg)}
+.entry-line:hover .entry-symbol,.orange-entry:hover .entry-symbol{box-shadow:inset 0 0 0 1px currentColor}
+
+.guide-home .entry-symbol,.guide-home #family .entry-symbol{background:#f37827;color:#271407}
+.entry-ai{display:block;font:800 15px/1 system-ui,sans-serif;letter-spacing:.025em}
