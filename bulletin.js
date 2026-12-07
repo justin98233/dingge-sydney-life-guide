@@ -58,7 +58,8 @@
     const today = new Intl.DateTimeFormat('en-CA', {timeZone:'Australia/Sydney',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
     const dateStr = ['year','month','day'].map(k => today.find(p => p.type === k).value).join('-');
     edition.textContent = tr('第 ', '第 ') + data.number + tr(' 期 · ', ' 期 · ') + showDate(data.date) + tr(' · 悉尼时间', ' · 悉尼時間');
-    status.textContent = (data.date === dateStr ? tr('今日 ', '今日 ') : tr('最近一期 · ', '最近一期 · ')) + rows.length + tr(' 条，点标题看详细', ' 條，點標題看詳細');
+    status.textContent = data.date === dateStr ? '' : tr('最近一期','最近一期');
+    local('#bulletin-stories-toggle').textContent = tr('查看本期新闻（','查看本期新聞（') + rows.length + tr(' 条）',' 條）');
     rows.forEach(([area,topic,title,summary,scores,freshness,url,detail],i) => {
       const item = node('li','','bulletin-item');
       const outer = node('details');
@@ -80,8 +81,8 @@
       list.append(item);
     });
     if (typeof data.audio === 'string' && /^bulletin-\d{8}(?:-voice\d+)?\.mp3$/.test(data.audio)) {
-      play.hidden = false;
-      const label = data.date === dateStr ? tr('▶ 听今天的新闻','▶ 聽今天的新聞') : tr('▶ 听本期新闻','▶ 聽本期新聞');
+      play.disabled = false;
+      const label = tr('▶ 听新闻','▶ 聽新聞');
       play.textContent = label;
       play.addEventListener('click', () => {
         audio.hidden = false;
@@ -93,6 +94,8 @@
       audio.addEventListener('pause',() => {play.textContent=label;});
       audio.addEventListener('ended',() => {play.textContent=label;});
       document.querySelector('#welcome-audio')?.addEventListener('play', () => {if (!audio.paused) audio.pause();});
+    } else {
+      local('#bulletin-audio-status').textContent = tr('这期没有音频，可以展开看文字。','這期沒有音頻，可以展開看文字。');
     }
   }
 

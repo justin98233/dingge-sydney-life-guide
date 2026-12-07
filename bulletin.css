@@ -33,3 +33,6 @@
 .bulletin .bulletin-toggle::-webkit-details-marker{display:none}
 .bulletin .bulletin-fold[open] > summary{border-bottom:1px solid #c9d5c9}
 .bulletin header{padding:.68rem 1.02rem;background:#f8faf5}
+.bulletin button#bulletin-play{background:#24543e;color:#fff;border-color:#24543e;padding:.48rem .88rem}
+.bulletin button#bulletin-play:disabled{background:#eef1ec;color:#446052;border-color:#879e91}
+.bulletin .bulletin-stories > summary{padding:.63rem 1.02rem;font-size:1rem;font-weight:700;min-height:46px;color:#194d3d;cursor:pointer;border-bottom:1px solid #d7e2d8}
