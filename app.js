@@ -216,10 +216,6 @@ function directory() {
       : (query.anyPlace || row.place === place?.dataset.place) && plainWords.every(word =>
         normalize([row.title,row.summary,row.address].join(' ')).includes(word))));
     const ranked = featured.order[(place?.dataset.place || '') + ':' + query.key] || [];
-    if (!matches.length && !local.length && !query.key && !query.anyPlace) {
-      answer.hidden = true;
-      return null;
-    }
     const heading = one('#answer-heading');
     heading.textContent = (place?.querySelector('span').textContent || '悉尼') + ' · ' + query.label;
     const replacements = new Set(local.map(row => row.replaces).filter(Boolean));
@@ -321,13 +317,24 @@ function directory() {
       map.dataset.noTranslate = ''; map.textContent = say('带着地点到地图查询', '帶著地點到地圖查詢');
       lookup.append(map); rest.append(lookup);
     }
-    if (query.external) {
-      const web = document.createElement('a');
-      web.href = query.external;
-      web.dataset.noTranslate = '';
-      web.textContent = say('用 Brave 到网上另查（未经过指南核对）','用 Brave 到網上另查（未經過指南核對）');
-      rest.append(web);
-    }
+    // Stay in the guide until the reader explicitly chooses the external link.
+    const web = document.createElement('a');
+    const continueURL = new URL('https://search.brave.com/ask');
+    const searchWords = query.manual
+      ? [(place ? place.dataset.mapPlace + ' NSW' : 'Sydney NSW'), query.label].join(' ')
+      : [(place?.dataset.mapPlace || 'Sydney') + ' NSW', query.label || query.text].join(' ');
+    continueURL.searchParams.set('q', searchWords);
+    web.className = 'continue-search entry-line';
+    web.href = continueURL.href;
+    web.rel = 'noreferrer';
+    web.dataset.noTranslate = '';
+    web.innerHTML = '<span class="entry-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></span>';
+    const webLabel = document.createElement('strong');
+    webLabel.textContent = say('继续查询', '繼續查詢');
+    const provider = document.createElement('small');
+    provider.textContent = say('用 Brave', '用 Brave');
+    web.append(webLabel, provider);
+    rest.append(web);
     answer.hidden = false;
     return heading;
   }
@@ -351,7 +358,7 @@ function directory() {
     url.searchParams.set('q', say('请联网搜索澳洲悉尼 ', '請聯網搜尋澳洲悉尼 ') + place + ' 的' + task + '。' + instructions);
     if (!brave) url.searchParams.set('hints', 'search');
     if (answer) {
-      currentQuery = {key, text: task, label, external: key ? url.href : ''};
+      currentQuery = {key, text: task, label};
       const result = showFinderAnswer(currentQuery);
       if (result) {
         result.focus();
@@ -378,15 +385,13 @@ function directory() {
     }
     if (!answer) return openFinder(question);
     const text = question.replace(/^(?:(?:我想|我[该該]如何|[请請][帮幫]我|[帮幫]我)?(?:找|查)(?:一下)?|我想知道)\s*/, '').replace(/[。！？?！]+$/, '').trim() || question;
-    const web = new URL('https://search.brave.com/ask');
-    web.searchParams.set('q', 'Sydney ' + question);
     const wanted = normalize(question);
     const requestedPlace = [...places].sort((a,b) => b.dataset.mapPlace.length - a.dataset.mapPlace.length).find(button =>
       [button.dataset.mapPlace, button.querySelector('span').textContent].some(name => wanted.includes(normalize(name))));
     const aliases = {events:/活动|活動/,library:/[图圖][书書][馆館]/,benefits:/福利|[补補][贴貼]/,
       health:/看[医醫]生|家庭[医醫]生|[诊診]所/,care:/[养養]老|居家照[护護]/,travel:/[办辦]事|出行/,interpreter:/口[译譯]|翻[译譯]/};
     const key = Object.keys({...topicKeywords,...aliases}).find(key => (aliases[key] || topicKeywords[key]).test(wanted));
-    currentQuery = {key, text, label: question, anyPlace: !requestedPlace, placeId:requestedPlace?.dataset.place, external: web.href};
+    currentQuery = {key, text, label: question, anyPlace: !requestedPlace, placeId:requestedPlace?.dataset.place, manual:true};
     showFinderAnswer(currentQuery)?.focus();
   });
   search.addEventListener('input',render);

@@ -103,3 +103,9 @@ details[open]>.entry-line .entry-direction svg{transform:rotate(180deg)}
 .finder-lookup{margin-top:.75rem;padding:.7rem;border:1px solid #98b1b9;border-radius:.6rem;background:#f5f8f9}
 #voice-help{padding:.6rem;border:1px solid #9db8ad;border-radius:.5rem}
 #voice-help[hidden]{display:none}
+
+/* The same warm search affordance after every result, including empty results. */
+.continue-search{display:flex;align-items:center;gap:10px;min-height:54px;box-sizing:border-box;width:100%;padding:6px .72rem;margin-top:.75rem;border:1px solid #9db8ad;border-radius:.62rem;background:#f4f8f2;color:#174b3a;text-decoration:none}
+.continue-search .entry-symbol{flex:none;width:36px}
+.continue-search strong{font-size:1.04rem}
+.continue-search:focus-visible{outline:3px solid #24546a;outline-offset:3px}
