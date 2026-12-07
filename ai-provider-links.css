@@ -1,0 +1,7 @@
+/* Three provider tiles; the two existing free-tool rows keep their original styling. */
+.ai-provider-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.3rem, 2vw, .75rem); margin: .75rem 0; }
+.ai-provider-links a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .35rem; min-height: 5rem; padding: .55rem .2rem; border: 1px solid #c6d8cc; border-radius: .65rem; background: #fff; color: #194c3e; font-weight: 700; text-align: center; text-decoration: none; overflow-wrap: anywhere; }
+.ai-provider-links img { display: block; object-fit: contain; max-width: 100%; }
+.ai-provider-links a:hover { border-color: #194c3e; background: #f2faf5; }
+.ai-provider-links a:focus-visible { outline: 3px solid #194c3e; outline-offset: 2px; }
+
