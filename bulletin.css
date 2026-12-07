@@ -1,0 +1,28 @@
+.bulletin{border:1px solid #bccdc0;border-radius:18px;background:#fffdf7;overflow:hidden;margin:.25rem 0 1rem;color:#203a30}
+.bulletin header{padding:1rem 1.02rem .9rem;background:#e7f0e5;border-bottom:1px solid #c9d5c9}
+.bulletin .bulletin-kicker{letter-spacing:.08em;font-size:.8rem;color:#416255;margin:0 0 .22rem;font-weight:700}
+.bulletin h2{font-size:1.65rem;letter-spacing:.07em;margin:0;line-height:1.25;color:#1b4837}
+.bulletin .bulletin-meta,.bulletin .bulletin-status{color:#355447;font-size:.93rem;line-height:1.5;margin:.4rem 0 0}
+.bulletin .bulletin-headline{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.55rem .85rem}
+.bulletin button.bulletin-play{min-height:44px;color:#183b2d;background:#fff;border:1px solid #779886;border-radius:10px;font:inherit;font-weight:700;padding:.32rem .68rem}
+.bulletin button.bulletin-play[hidden],.bulletin audio[hidden],.bulletin a[hidden],.bulletin p:empty{display:none}
+.bulletin audio{display:block;width:100%;margin:.6rem 0 0}
+.bulletin ol{margin:0;padding:0 1rem;list-style:none}
+.bulletin li.bulletin-item{border-bottom:1px solid #dee5da;margin:0}
+.bulletin-item summary{display:grid;grid-template-columns:1.8rem minmax(0,1fr) 2.85rem;align-items:start;gap:.45rem;list-style:none;cursor:pointer;padding:.65rem 0;min-height:44px}
+.bulletin-item summary::-webkit-details-marker{display:none}
+.bulletin summary:focus-visible,.bulletin a:focus-visible,.bulletin button:focus-visible{outline:3px solid #22634a;outline-offset:2px;border-radius:5px}
+.bulletin-rank{font-weight:700;color:#356553;font-variant-numeric:tabular-nums}
+.bulletin-title{display:block;font-size:1rem;color:#152f25;line-height:1.34}
+.bulletin-label{display:block;color:#446052;font-size:.83rem;margin-bottom:.16rem}
+.bulletin-score{color:#693e13;background:#fce7cc;border-radius:8px;text-align:center;padding:.19rem .09rem;font-size:.86rem;font-weight:700}
+.bulletin-story{padding:0 0 .85rem 2.2rem;font-size:.98rem;color:#344a40}
+.bulletin-story p,.bulletin-cities p{margin:.32rem 0 .48rem;line-height:1.53}
+.bulletin-story .bulletin-source{display:flex;align-items:center;gap:.35rem .9rem;flex-wrap:wrap}
+.bulletin a{color:#194d3d;font-weight:650;text-underline-offset:.2em;display:inline-flex;min-height:44px;align-items:center}
+.bulletin-cities{margin:0;padding:.27rem 1rem .65rem;background:#f3f7ef}
+.bulletin-cities summary{font-size:1.06rem;font-weight:700;cursor:pointer;min-height:44px;padding-top:.5rem}
+.bulletin-cities select{font:inherit;min-height:45px;color:#173c33;background:#fff;width:100%;border:1px solid #6e8a7d;border-radius:8px;padding:.35rem}
+.bulletin-cities ol{padding-left:1.5rem;list-style:decimal}
+.bulletin-cities .city-domain{display:block;font-size:.86rem;color:#456153;overflow-wrap:anywhere}
+.bulletin-note{padding:.1rem 1rem;color:#355447;font-size:.88rem;margin:.6rem 0}
