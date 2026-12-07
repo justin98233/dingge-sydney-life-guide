@@ -335,7 +335,7 @@ function directory() {
     const webLabel = document.createElement('strong');
     webLabel.textContent = say('继续查询', '繼續查詢');
     const provider = document.createElement('small');
-    provider.textContent = say('用 Brave', '用 Brave');
+    provider.textContent = say('AI搜索', 'AI搜尋');
     web.append(webLabel, provider);
     rest.append(web);
     answer.hidden = false;
