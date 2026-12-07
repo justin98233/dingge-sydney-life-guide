@@ -63,6 +63,8 @@ function directory() {
   const finderEngine = one('.tile-finder').dataset.engine;
   const answer = one('#finder-answer');
   let currentQuery;
+  let featured = {cards:[],order:{}};
+  try { featured = JSON.parse(one('#finder-editorial')?.textContent || 'null') || featured; } catch {}
   // 地区：选择记在本浏览器；条目的 data-areas 含 all 的（全国／全州通用）在任何地区都显示
   const areaKey = 'dingge-area-v1';
   const oldAreas = {'epping-carlingford':'ryde-eastwood'}; // 第 6 版早期的地区，现并入 Ryde·伊士活
@@ -203,13 +205,16 @@ function directory() {
       if (broadArea || card.dataset.areas.split(' ').includes('all')) return true;
       return names.some(name => normalize(card.dataset.finderLocal).includes(name));
     });
-    if (!matches.length) {
+    const now = Date.now();
+    const local = featured.cards.filter(row => row.place === place?.dataset.place && row.tasks.includes(query.key) && row.until > now);
+    const ranked = featured.order[(place?.dataset.place || '') + ':' + query.key] || [];
+    if (!matches.length && !local.length && !query.key) {
       answer.hidden = true;
       return null;
     }
     const heading = one('#answer-heading');
     heading.textContent = (place?.querySelector('span').textContent || '悉尼') + ' · ' + query.label;
-    one('#answer-list').replaceChildren(...matches.map(card => {
+    const rows = matches.map(card => {
       const item = document.createElement('li');
       const title = document.createElement('h3');
       title.textContent = card.querySelector('h3').textContent;
@@ -217,7 +222,8 @@ function directory() {
       const when = card.querySelector('.when');
       const slots = Array.from(when.querySelectorAll('.slot'));
       const schedule = slots.length ? slots.filter(slot => !ended(slot.dataset.until)).map(slot => slot.textContent).join('、') : when.textContent;
-      description.textContent = [card.querySelector('h3 + p').textContent, schedule].filter(Boolean).join(' · ');
+      const shared = card.dataset.areas.split(' ').includes('all');
+      description.textContent = [shared ? say('通用资料（请查看适用地区）','通用資料（請查看適用地區）') : '', card.querySelector('h3 + p').textContent, schedule].filter(Boolean).join(' · ');
       item.append(title, description);
       const cardLink = card.querySelector('h3 a[href]');
       if (cardLink) {
@@ -235,8 +241,59 @@ function directory() {
         source.textContent = say('查看来源', '查看來源') + ' · ' + new URL(source.href).hostname;
         item.append(source);
       }
-      return item;
-    }));
+      return {id:card.dataset.id,shared,item};
+    });
+    for (const row of local) {
+      const item = document.createElement('li');
+      const title = document.createElement('h3');
+      title.textContent = row.title;
+      const info = document.createElement('p');
+      info.textContent = row.summary + ' · ' + row.address;
+      const link = document.createElement('a');
+      link.href = row.url;
+      link.dataset.noTranslate = '';
+      link.textContent = say('查看原网页','查看原網頁');
+      item.append(title,info);
+      if (row.phone) {
+        const call = document.createElement('a');
+        call.href = 'tel:' + row.phone.replace(/[^0-9+]/g,'');
+        call.textContent = say('打电话 ','打電話 ') + row.phone;
+        item.append(call,document.createTextNode('　'));
+      }
+      item.append(link);
+      rows.push({id:row.id,shared:false,item});
+    }
+    const rank = id => { const i = ranked.indexOf(id); return i < 0 ? Number.MAX_SAFE_INTEGER : i; };
+    rows.sort((a,b) => rank(a.id) - rank(b.id) || Number(a.shared) - Number(b.shared));
+    one('#answer-list').replaceChildren(...rows.slice(0,5).map(row => row.item));
+    let rest = one('#finder-extra');
+    if (!rest) {
+      rest = document.createElement('div');
+      rest.id = 'finder-extra';
+      answer.append(rest);
+    }
+    rest.replaceChildren();
+    if (rows.length > 5) {
+      const details = document.createElement('details');
+      const summary = document.createElement('summary');
+      summary.textContent = say('查看更多本站资料','查看更多本站資料');
+      const list = document.createElement('ul');
+      list.append(...rows.slice(5).map(row => row.item));
+      details.append(summary,list);
+      rest.append(details);
+    }
+    if (!rows.length) {
+      const missing = document.createElement('p');
+      missing.textContent = say('本站暂未收录这一项。','本站暫未收錄這一項。');
+      rest.append(missing);
+    }
+    if (query.external) {
+      const web = document.createElement('a');
+      web.href = query.external;
+      web.dataset.noTranslate = '';
+      web.textContent = say('到网上另查（未经过指南核对）','到網上另查（未經過指南核對）');
+      rest.append(web);
+    }
     answer.hidden = false;
     return heading;
   }
@@ -254,7 +311,7 @@ function directory() {
     url.searchParams.set('q', say('请联网搜索澳洲悉尼 ', '請聯網搜尋澳洲悉尼 ') + place + ' 的' + task + '。' + instructions);
     if (!brave) url.searchParams.set('hints', 'search');
     if (answer) {
-      currentQuery = {key, text: task, label};
+      currentQuery = {key, text: task, label, external: key ? url.href : ''};
       const result = showFinderAnswer(currentQuery);
       if (result) {
         result.focus();
