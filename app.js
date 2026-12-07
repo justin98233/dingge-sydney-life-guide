@@ -62,7 +62,8 @@ function directory() {
   const search = one('#search');
   const finderEngine = one('.tile-finder').dataset.engine;
   const answer = one('#finder-answer');
-  let currentQuery;
+  const selfSearch = search.closest('details.other-search');
+  let currentQuery, presetSearch;
   let featured = {cards:[],order:{},lookups:{}};
   try { featured = JSON.parse(one('#finder-editorial')?.textContent || 'null') || featured; } catch {}
   // 地区：选择记在本浏览器；条目的 data-areas 含 all 的（全国／全州通用）在任何地区都显示
@@ -167,6 +168,8 @@ function directory() {
       history.replaceState(null, '', url);
     }
     one('#area-message').textContent = '';
+    if (presetSearch && search.value === presetSearch.value) search.value = '';
+    presetSearch = undefined;
     currentQuery = undefined;
     if (answer) answer.hidden = true;
     if (morePlaces.open) {
@@ -346,7 +349,15 @@ function directory() {
     }
     // Preset tasks always stay inside the Guide; external search is a separate opt-in.
     if (answer && key) {
-      currentQuery = {key, text: task, label};
+      const picked = selectedPlace();
+      currentQuery = {key, text: task, label, placeId: picked?.dataset.place};
+      if (selfSearch && picked) {
+        const value = [picked.querySelector('span').textContent, label].join(' ');
+        presetSearch = {value, query:currentQuery};
+        search.value = value;
+        selfSearch.open = true;
+        one('#search-feedback').textContent = '';
+      }
       showFinderAnswer(currentQuery)?.focus();
       return;
     }
@@ -384,6 +395,12 @@ function directory() {
       return search.focus();
     }
     if (!answer) return openFinder(question);
+    one('#search-feedback').textContent = '';
+    if (presetSearch && question === presetSearch.value) {
+      currentQuery = presetSearch.query;
+      showFinderAnswer(currentQuery)?.focus();
+      return;
+    }
     const text = question.replace(/^(?:(?:我想|我[该該]如何|[请請][帮幫]我|[帮幫]我)?(?:找|查)(?:一下)?|我想知道)\s*/, '').replace(/[。！？?！]+$/, '').trim() || question;
     const wanted = normalize(question);
     const requestedPlace = [...places].sort((a,b) => b.dataset.mapPlace.length - a.dataset.mapPlace.length).find(button =>
