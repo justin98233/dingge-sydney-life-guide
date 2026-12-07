@@ -28,6 +28,7 @@
     start();
   });
   function start() {
+    document.dispatchEvent(new Event('dingge:welcome-play'));
     button.classList.remove('welcome-wave');
     void button.offsetWidth;
     button.classList.add('welcome-wave');
@@ -43,6 +44,7 @@
   }
   button.addEventListener('animationend', () => button.classList.remove('welcome-wave'));
   audio.addEventListener('ended', reset);
+  audio.addEventListener('pause', reset);
   audio.addEventListener('error', () => {
     reset();
     status.textContent = say('声音未加载，请稍后再试', '聲音未載入，請稍後再試');
