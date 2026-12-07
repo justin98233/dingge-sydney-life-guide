@@ -6,9 +6,113 @@ METHOD:PUBLISH
 X-WR-TIMEZONE:Australia/Sydney
 BEGIN:VEVENT
 UID:care-finder-burwood-20261211@dingge-sydney-life-guide
-DTSTAMP:20261206T051631Z
+DTSTAMP:20261207T040450Z
 DTSTART:20261211T023000Z
 DTEND:20261211T060000Z
+SUMMARY:CASS 照護諮詢（寶活圖書館）
+LOCATION:Burwood Library and Community Hub\, 2 Conder Street\, Burwood NSW
+  2134
+DESCRIPTION:想了解怎麼申請養老照護？CASS 照護聯絡員到寶
+ 活圖書館，用中文當面幫你理一理。出發前請先打電話
+ 向主辦方確認時間，主辦方可能臨時改期或取消。詳情
+ 和電話見：https://justin98233.github.io/dingge-sydney-life-guide/gui
+ de-care-finder-burwood-hk.html
+URL:https://justin98233.github.io/dingge-sydney-life-guide/guide-care-find
+ er-burwood-hk.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASS 照護諮詢（寶活圖書館）（明天）
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASS 照護諮詢（寶活圖書館）（1 小時後開始）
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:care-finder-burwood-20270115@dingge-sydney-life-guide
+DTSTAMP:20261207T040450Z
+DTSTART:20270115T023000Z
+DTEND:20270115T060000Z
+SUMMARY:CASS 照護諮詢（寶活圖書館）
+LOCATION:Burwood Library and Community Hub\, 2 Conder Street\, Burwood NSW
+  2134
+DESCRIPTION:想了解怎麼申請養老照護？CASS 照護聯絡員到寶
+ 活圖書館，用中文當面幫你理一理。出發前請先打電話
+ 向主辦方確認時間，主辦方可能臨時改期或取消。詳情
+ 和電話見：https://justin98233.github.io/dingge-sydney-life-guide/gui
+ de-care-finder-burwood-hk.html
+URL:https://justin98233.github.io/dingge-sydney-life-guide/guide-care-find
+ er-burwood-hk.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASS 照護諮詢（寶活圖書館）（明天）
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASS 照護諮詢（寶活圖書館）（1 小時後開始）
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:care-finder-burwood-20270122@dingge-sydney-life-guide
+DTSTAMP:20261207T040450Z
+DTSTART:20270122T023000Z
+DTEND:20270122T060000Z
+SUMMARY:CASS 照護諮詢（寶活圖書館）
+LOCATION:Burwood Library and Community Hub\, 2 Conder Street\, Burwood NSW
+  2134
+DESCRIPTION:想了解怎麼申請養老照護？CASS 照護聯絡員到寶
+ 活圖書館，用中文當面幫你理一理。出發前請先打電話
+ 向主辦方確認時間，主辦方可能臨時改期或取消。詳情
+ 和電話見：https://justin98233.github.io/dingge-sydney-life-guide/gui
+ de-care-finder-burwood-hk.html
+URL:https://justin98233.github.io/dingge-sydney-life-guide/guide-care-find
+ er-burwood-hk.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASS 照護諮詢（寶活圖書館）（明天）
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASS 照護諮詢（寶活圖書館）（1 小時後開始）
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:care-finder-burwood-20270129@dingge-sydney-life-guide
+DTSTAMP:20261207T040450Z
+DTSTART:20270129T023000Z
+DTEND:20270129T060000Z
+SUMMARY:CASS 照護諮詢（寶活圖書館）
+LOCATION:Burwood Library and Community Hub\, 2 Conder Street\, Burwood NSW
+  2134
+DESCRIPTION:想了解怎麼申請養老照護？CASS 照護聯絡員到寶
+ 活圖書館，用中文當面幫你理一理。出發前請先打電話
+ 向主辦方確認時間，主辦方可能臨時改期或取消。詳情
+ 和電話見：https://justin98233.github.io/dingge-sydney-life-guide/gui
+ de-care-finder-burwood-hk.html
+URL:https://justin98233.github.io/dingge-sydney-life-guide/guide-care-find
+ er-burwood-hk.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASS 照護諮詢（寶活圖書館）（明天）
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASS 照護諮詢（寶活圖書館）（1 小時後開始）
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:care-finder-burwood-20270205@dingge-sydney-life-guide
+DTSTAMP:20261207T040450Z
+DTSTART:20270205T023000Z
+DTEND:20270205T060000Z
 SUMMARY:CASS 照護諮詢（寶活圖書館）
 LOCATION:Burwood Library and Community Hub\, 2 Conder Street\, Burwood NSW
   2134
