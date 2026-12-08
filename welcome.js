@@ -14,8 +14,8 @@
   }, 1400);
   function reset() {
     button.setAttribute('aria-pressed', 'false');
-    button.setAttribute('aria-label', say('播放叮哥欢迎词', '播放叮哥歡迎詞'));
-    status.textContent = say('叮哥欢迎词', '叮哥歡迎詞');
+    button.setAttribute('aria-label', say('播放欢迎词', '播放歡迎詞'));
+    status.textContent = say('欢迎词', '歡迎詞');
   }
   button.addEventListener('click', () => {
     clearTimeout(greetingTimer);
