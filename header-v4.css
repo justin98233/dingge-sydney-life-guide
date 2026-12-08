@@ -80,3 +80,6 @@ body>header .brand{translate:0 5px!important}
 .guide-home .bulletin-heading,.guide-home .entry-line strong,.guide-home .orange-entry strong{font-size:1.04rem!important;line-height:1.35!important;letter-spacing:.02em}
 /* 图标保持原来的深橙方块（Justin：浅色不好看）。开头动词“听／搜／找／给”突出 */
 .guide-home .entry-verb{color:#D2650F;font-size:1.18em;font-weight:900;font-family:"Songti SC","STSongti-SC-Black","Songti TC","Noto Serif SC",serif;margin-right:1px}
+/* 12-08 第四轮：微信“字体大小”会把整页字放大约两成，片头挤成两行。首页按设计字号显示，需要大字用页面自己的“大字”按钮 */
+html,body{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}
+.partner-slot strong,.partner-slot span{white-space:nowrap}
