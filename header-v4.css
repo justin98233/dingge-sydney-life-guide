@@ -124,3 +124,16 @@ body>header .brand-logo{translate:-6px 0!important}
 html[lang=zh-Hans] #language{background-image:url(wm-fanti-2.svg)!important}
 html[lang=zh-Hant] #size[aria-pressed=true]{background-image:url(wm-biaozhun-hk-2.svg)!important}
 .v-ting-hk{background-image:url(wm-verb-ting-hk-2.svg)!important}.v-gei-hk{background-image:url(wm-verb-gei-hk-2.svg)!important}
+/* 12-08 第八轮（Justin）：首页最底下恢复“转发给朋友／一键复制／把指南放到桌面”和“第一次用？先看介绍”，做成立体键 */
+.guide-home>.home-utilities{display:block!important;background:#F6E8D7;border:1px solid #E8D3B6;border-radius:15px;padding:14px 12px 10px;margin:14px 0 18px}
+.guide-home>.home-utilities .family-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.guide-home>.home-utilities .family-actions>*{display:flex;align-items:center;justify-content:center;min-height:52px;margin:0;border-radius:12px;font-size:1rem;font-weight:700;text-decoration:none;border:1px solid #DAB58D;background:#FFFCF5;color:#4B2C1C;box-shadow:0 3px 0 #D3BC9C,0 5px 10px rgba(75,44,28,.10);transition:transform .12s,box-shadow .12s}
+.guide-home>.home-utilities #share-home{grid-column:1/-1;background:#E87516;border-color:#C9600F;color:#fff;box-shadow:0 3px 0 #A84F0C,0 5px 10px rgba(75,44,28,.14)}
+.guide-home>.home-utilities .family-actions>*:active{transform:translateY(2px);box-shadow:0 1px 0 #D3BC9C}
+.guide-home>.home-utilities .intro-link{text-align:center;margin:12px 0 2px;font-size:.9rem}
+.guide-home>.home-utilities .intro-link a{color:#7B4A26}
+@media(prefers-reduced-motion:reduce){.guide-home>.home-utilities .family-actions>*{transition:none}}
+.guide-home>.home-utilities .family-actions>*{padding-left:4px;padding-right:4px;white-space:nowrap}
+.guide-home>.home-utilities #home-install{font-size:.92rem}
+@media (max-width:359px){.guide-home>.home-utilities .family-actions{grid-template-columns:1fr}}
+.guide-home>.home-utilities #share-options{text-align:center;margin-top:12px}

@@ -420,6 +420,10 @@ function directory() {
     if (currentQuery) showFinderAnswer(currentQuery);
   });
   window.addEventListener('storage',render);
+  // 从介绍页等处带着 #events 之类打开首页时，直接滚到结果，免得停在顶部像没反应。
+  if (views.includes(location.hash.slice(1))) {
+    window.addEventListener('load', () => setTimeout(() => one('#heading').scrollIntoView(), 150), {once:true});
+  }
 }
 
 function entry(detail) {
@@ -540,20 +544,23 @@ function setupGuideShare(button, url) {
   field.value = url;
   tip.setAttribute('role','status');
   copy.hidden = true;
-  const email = document.createElement('a');
-  email.href = 'mailto:?subject=' + encodeURIComponent(document.title) + '&body=' + encodeURIComponent(url);
-  email.className = 'action';
-  email.textContent = say('用邮件转发','用電郵轉發');
-  email.hidden = true;
-  panel.append(email);
-  function show(message, {manual=false, alternate=false}={}) {
+  // 只留微信和手机短信（Justin 2026-12-08）：不提供邮件，也不提示“浏览器不能分享”。
+  const mobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const sms = document.createElement('a');
+  sms.href = 'sms:?&body=' + encodeURIComponent(document.title + ' ' + url);
+  sms.className = 'action';
+  sms.textContent = say('用手机短信发送','用手機短訊發送');
+  sms.hidden = true;
+  panel.append(sms);
+  function show(message, {manual=false, text=false}={}) {
     panel.hidden = false;
     button.setAttribute('aria-expanded','true');
     tip.textContent = message;
+    tip.hidden = !message;
     field.hidden = !manual;
     const label = panel.querySelector('label[for="share-url"]');
     if (label) label.hidden = !manual;
-    email.hidden = !alternate;
+    sms.hidden = !text;
   }
   button.setAttribute('aria-controls',panel.id);
   button.setAttribute('aria-expanded','false');
@@ -567,13 +574,11 @@ function setupGuideShare(button, url) {
         await navigator.share({title:document.title,url});
         return;
       } catch (error) {
-        if (error.name === 'AbortError') {
-          show(say('想发微信？只有设备的分享菜单提供微信时才能直接选。也可以在微信里打开此页，用右上角转发。','想發微信？只有裝置的分享選單提供微信時才能直接選。也可以在微信內開啟此頁，用右上角轉發。'));
-          return;
-        }
+        if (error.name === 'AbortError') return; // 读者自己关掉分享菜单，不再提示
       }
     }
-    show(say('此浏览器不能打开系统分享。仍可用邮件，或在微信里打开此页后用右上角转发。','此瀏覽器不能開啟系統分享。仍可用電郵，或在微信內開啟此頁後用右上角轉發。'),{alternate:true});
+    if (mobile) { show('', {text:true}); return; }
+    direct.click();
   };
   direct.onclick = async () => {
     let copied = false;
