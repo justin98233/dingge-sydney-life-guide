@@ -76,3 +76,7 @@ body>header .brand{translate:0 5px!important}
 .partner-slot strong{font-weight:400}.partner-slot span{color:#C2B3A3}
 @media(max-width:379px){.trial-head{grid-template-columns:66px minmax(0,1fr)}.trial-text{translate:0 0}.partner-slot{width:auto;min-height:0}}
 .large .trial-head{grid-template-columns:75px minmax(0,1fr)}.large .trial-text{translate:0 0}
+/* 12-08 第三轮（Justin）：下面四块入口——标题同一字号；图标改浅色圆框＋深棕图形 */
+.guide-home .bulletin-heading,.guide-home .entry-line strong,.guide-home .orange-entry strong{font-size:1.04rem!important;line-height:1.35!important;letter-spacing:.02em}
+/* 图标保持原来的深橙方块（Justin：浅色不好看）。开头动词“听／搜／找／给”突出 */
+.guide-home .entry-verb{color:#D2650F;font-size:1.18em;font-weight:900;font-family:"Songti SC","STSongti-SC-Black","Songti TC","Noto Serif SC",serif;margin-right:1px}
