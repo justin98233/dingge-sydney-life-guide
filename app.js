@@ -305,7 +305,8 @@ function directory() {
       continueForm.action = 'https://search.brave.com/ask';
       continueForm.method = 'get';
       continueForm.setAttribute('role', 'search');
-      continueForm.setAttribute('aria-label', say('继续查找 · AI搜索','繼續查找 · AI搜尋'));
+      continueForm.setAttribute('aria-label', say('继续查找','繼續查找'));
+      continueForm.setAttribute('aria-describedby', 'continue-search-note');
       const input = document.createElement('input');
       input.type = 'search';
       input.name = 'q';
@@ -322,11 +323,13 @@ function directory() {
       caption.className = 'continue-caption';
       const label = document.createElement('strong');
       label.textContent = say('继续查找','繼續查找');
-      const provider = document.createElement('small');
-      provider.textContent = say('AI搜索','AI搜尋');
-      caption.append(label, provider);
+      caption.append(label);
       button.append(caption);
-      continueForm.append(input, button);
+      const note = document.createElement('p');
+      note.id = 'continue-search-note';
+      note.className = 'continue-search-note';
+      note.textContent = say('帮您查找更多资料，重要信息请以官网为准。','幫您查找更多資料，重要資訊請以官網為準。');
+      continueForm.append(input, button, note);
       continueForm.addEventListener('submit', event => {
         event.preventDefault();
         const value = input.value.trim();

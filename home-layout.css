@@ -112,5 +112,5 @@ details[open]>.entry-line .entry-direction svg{transform:rotate(180deg)}
 .continue-submit .entry-symbol svg{width:18px;height:18px}
 .continue-caption{display:grid;line-height:1.2;text-align:start;white-space:nowrap}
 .continue-caption strong{font-size:.92rem}
-.continue-caption small{font-size:.72rem;font-weight:500}
+.continue-search-note{grid-column:1/-1;margin:0;color:#4d6258;font-size:.875rem;line-height:1.6}
 .continue-search :focus-visible{outline:3px solid #24546a;outline-offset:2px}
