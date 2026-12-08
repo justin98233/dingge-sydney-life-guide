@@ -133,3 +133,14 @@ html[lang=zh-Hant] #size[aria-pressed=true]{background-image:url(wm-biaozhun-hk-
 @media (max-width:359px){.guide-home>.home-utilities .family-actions{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.guide-home>.home-utilities .family-actions>*{transition:none}}
 .guide-home>.home-utilities .intro-key{font-size:.9rem}.guide-home>.home-utilities .intro-key span{word-break:keep-all}
+/* 12-08 叮标志换爱马仕款（Justin 选 1 号板正宋体、米色卡片）：同款字图换新名 -hm */
+html[lang=zh-Hans] #language{background-image:url(wm-fanti-hm.svg)!important}
+html[lang=zh-Hant] #language{background-image:url(wm-jianti-hm.svg)!important}
+#size[aria-pressed=false]{background-image:url(wm-dazi-hm.svg)!important}
+html[lang=zh-Hans] #size[aria-pressed=true]{background-image:url(wm-biaozhun-sc-hm.svg)!important}
+html[lang=zh-Hant] #size[aria-pressed=true]{background-image:url(wm-biaozhun-hk-hm.svg)!important}
+.v-ting{background-image:url(wm-verb-ting-hm.svg)!important}.v-ting-hk{background-image:url(wm-verb-ting-hk-hm.svg)!important}.v-sou{background-image:url(wm-verb-sou-hm.svg)!important}.v-zhao{background-image:url(wm-verb-zhao-hm.svg)!important}.v-gei{background-image:url(wm-verb-gei-hm.svg)!important}.v-gei-hk{background-image:url(wm-verb-gei-hk-hm.svg)!important}
+/* 12-08（Justin）：“叮哥帮我找”改成橙底米白字，和爱马仕款同一形式 */
+.tile-finder button.finder-title-button{background:#F45B0A!important;border:1px solid #D94C03!important;border-radius:12px!important;box-shadow:0 4px 0 #B64003,0 8px 13px rgba(75,44,28,.14)!important;padding:9px 14px!important}
+.tile-finder button.finder-title-button:hover{background:#FA6716!important}
+.tile-finder button.finder-title-button:active{transform:translateY(3px);box-shadow:0 1px 0 #B64003!important}
