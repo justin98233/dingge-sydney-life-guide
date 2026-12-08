@@ -120,3 +120,7 @@ html.large{font-size:clamp(124%,6.36vw,155%)!important}
 @media(prefers-reduced-motion:reduce){.tile-finder .place-tiles button,.tile-finder .task-tiles button,.guide-home>details.compact,.guide-home>a.orange-entry,.guide-home>#dingge-bulletin{transition:none}}
 /* 12-08 第七轮（Justin）：“叮哥帮我找”简繁两页用同一张图（固定图块）；繁体特有字加粗与特粗一致；叮标志再往左挪一点 */
 body>header .brand-logo{translate:-6px 0!important}
+/* 第七轮补：改过的字图换新文件名（-2），避免手机缓存继续显示旧图（图片走“缓存优先”）。以后改字图一律换新名。 */
+html[lang=zh-Hans] #language{background-image:url(wm-fanti-2.svg)!important}
+html[lang=zh-Hant] #size[aria-pressed=true]{background-image:url(wm-biaozhun-hk-2.svg)!important}
+.v-ting-hk{background-image:url(wm-verb-ting-hk-2.svg)!important}.v-gei-hk{background-image:url(wm-verb-gei-hk-2.svg)!important}
