@@ -82,6 +82,13 @@
     });
     if (typeof data.audio === 'string' && /^bulletin-\d{8}(?:-voice\d+)?\.mp3$/.test(data.audio)) {
       play.disabled = false;
+      const share = local('#bulletin-share');
+      const shareName = 'bulletin-audio-' + data.date.replace(/-/g,'') + '-' + data.number + '.html';
+      if (share && data.share === shareName) {
+        share.querySelector('[data-news-url]').href = hk ? shareName.replace(/\.html$/,'-hk.html') : shareName;
+        share.dataset.shareTitle = tr('世界新闻联播','世界新聞聯播') + ' · ' + showDate(data.date) + ' · 第 ' + data.number + ' 期';
+        share.hidden = false;
+      }
       const label = tr('▶ 听新闻','▶ 聽新聞');
       play.textContent = label;
       play.addEventListener('click', () => {
