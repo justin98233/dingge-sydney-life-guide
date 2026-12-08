@@ -1,0 +1,67 @@
+/* 首页片头·第四款浅橙品牌卡（2026-12-08 Justin 定稿上线）。来源：演示/2026-12-08-第四款可调编辑器 + 交接/…/定稿。 */
+.trial-text{flex:1;box-sizing:border-box;min-width:0}.tile-finder .trial-head h1{white-space:nowrap;font-size:clamp(1.6rem,5.2vw,2rem);line-height:1.2}.trial-head p{font-size:.72rem;line-height:1.5;margin-top:.3rem;font-style:normal;letter-spacing:.015em;padding:0;white-space:nowrap}.trial-head p::after{display:none}.trial-head{align-items:center}.place-tiles button,.task-tiles button{box-shadow:none}.tile-finder{transition:none}
+/* A: soft orange signature plate. */
+.tile-finder{background:#F7F1E8;border:1px solid #E2D3C1;color:#4B2C1C}
+.trial-head{border-bottom-color:#DDC5AA;padding-bottom:.65rem}
+.trial-text{background:#F7E2CA;border:1px solid #E4C4A2;border-left:3px solid #D77B35;border-radius:12px;padding:10px 9px}
+.tile-finder .trial-head h1{font-family:"Songti SC","Songti TC",serif;font-weight:800;color:#4B2C1C;letter-spacing:.015em}
+.trial-head p{font-family:"PingFang SC","Microsoft JhengHei",sans-serif;color:#77543B}
+.tile-finder .finder-step{color:#4B2C1C}.tile-finder button:not(.guide-portrait){border-color:#C5B49E;color:#4B2C1C;background:#FFFDF8}
+.tile-finder .place-tiles [aria-pressed=true]{background:#5A3C27;color:#FFF8EB}
+.tile-finder summary{color:#70523A}
+
+.large .tile-finder .trial-head h1,.large .trial-head p{white-space:normal;overflow-wrap:anywhere}
+
+/* A2: a centered brand, a separate reading toolbar, and one purposeful raised entry. */
+body>header{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 0 8px}
+body>header .brand{width:100%;justify-content:center;font-size:clamp(1.03rem,4vw,1.26rem);line-height:1.35;animation:brand-arrive .38s ease-out both}
+body>header .brand .mark{width:2.1rem;height:2.1rem}
+.reading-tools{display:flex;align-items:center;justify-content:center;gap:8px;padding:2px 6px 2px 12px;border:1px solid #E6D7C4;border-radius:24px;background:#F8F2E9}
+.reading-label{font-size:.64rem;color:#80644A;letter-spacing:.08em;white-space:nowrap}
+body>header .options{margin:0;gap:2px;flex-wrap:nowrap}
+body>header .options a,body>header .options button{min-height:44px;min-width:55px;padding:3px 8px;border:0;border-radius:20px;background:transparent;color:#563B28;font-size:.74rem;transition:background .15s,transform .15s}
+body>header .options a:hover,body>header .options button:hover,body>header .options button[aria-pressed=true]{background:#EFDDC5}
+body>header .options a:active,body>header .options button:active{transform:translateY(1px);background:#E8D0B2}
+.trial-text{padding:0 0 5px;border:0;background:none;flex:1;animation:entry-arrive .52s cubic-bezier(.2,.85,.3,1.15) .12s both}
+.tile-finder .trial-head h1{font-size:clamp(1.48rem,5vw,1.8rem);letter-spacing:.015em;line-height:1.2}
+.tile-finder button.finder-title-button{display:inline-flex;min-height:50px;padding:7px 10px;border:1px solid #DAB58D;border-radius:11px;background:#F6DFC2;color:#4B2C1C;font:inherit;line-height:1.2;box-shadow:0 4px 0 #BE946B,0 8px 13px #65401F16;cursor:pointer;transition:transform .14s,box-shadow .14s,background .14s;white-space:inherit}
+.tile-finder button.finder-title-button:hover{background:#F8E6CF;transform:translateY(-1px);box-shadow:0 5px 0 #BE946B,0 10px 16px #65401F20}
+.tile-finder button.finder-title-button:active{transform:translateY(3px);box-shadow:0 1px 0 #BE946B,0 3px 6px #65401F14}
+.finder-title-button:focus-visible{outline:3px solid #AD622C;outline-offset:5px}
+.task-tags{display:flex;flex-wrap:wrap;gap:4px;list-style:none;padding:0;margin:11px 0 0}
+.task-tags li{padding:2px 6px;border-radius:5px;border:1px solid #E3D1B9;background:#FBF6EC;color:#76573D;font:400 .7rem/1.5 "PingFang SC","Microsoft JhengHei",sans-serif;white-space:nowrap}
+.finder-place-cue{animation:place-cue .8s ease-out 1}
+.finder-step:focus{outline:0}
+@keyframes brand-arrive{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+@keyframes entry-arrive{0%{opacity:0;transform:translateY(5px) scale(.96)}65%{opacity:1;transform:translateY(-1px) scale(1.015)}100%{opacity:1;transform:none}}
+@keyframes place-cue{0%{box-shadow:0 0 0 0 #D58A4860}100%{box-shadow:0 0 0 8px #D58A4800}}
+@media(prefers-reduced-motion:reduce){body>header .brand,.trial-text,.finder-place-cue{animation:none}.tile-finder button.finder-title-button,body>header .options a,body>header .options button{transition:none;scroll-behavior:auto}}
+@media(max-width:360px){.task-tags{gap:3px}.task-tags li{padding-inline:4px}.tile-finder button.finder-title-button{padding-inline:8px}}
+.large .tile-finder .trial-head h1{white-space:normal}.large .task-tags li{white-space:normal}
+
+
+body>header{position:relative;box-sizing:border-box;display:grid;align-items:center;gap:6px 10px;padding:14px 0 12px;margin-top:3px}
+body>header .brand{width:auto;justify-content:center;min-width:0;text-align:center;font-size:clamp(1.18rem,4vw,1.5rem);line-height:1.35;animation:brand-arrive .38s ease-out both;letter-spacing:.015em}
+.brand-logo{display:block;align-self:center;justify-self:start;transform:translateY(6px);width:68px;height:68px}
+.brand-logo img{display:block;width:100%;height:100%;object-fit:contain}
+body>header .options{margin:0;justify-content:center;gap:5px;flex-wrap:nowrap}
+body>header .options a,body>header .options button{min-height:44px;min-width:53px;padding:3px 8px;font-size:.72rem;color:#65462D;background:#F8F0E5;border:1px solid #E8D8C3;border-radius:8px}
+body>header .options a:hover,body>header .options button:hover{background:#EED9BD}
+.trial-head{display:grid;grid-template-columns:66px minmax(0,1fr) 62px;gap:9px;align-items:center}
+.trial-text{padding-bottom:4px;min-width:0}.tile-finder button.finder-title-button{padding:7px 8px}
+.find-rhythm{display:flex;flex-wrap:wrap;align-items:center;gap:3px;margin-top:11px;color:#7B5D43;font:400 .65rem/1.6 "PingFang SC",sans-serif}
+.rhythm-step{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}.rhythm-step b{display:inline-grid;place-items:center;background:#BD613A;color:#fff;border-radius:50%;width:17px;height:17px;font-size:.57rem;line-height:1}
+.rhythm-op{color:#AB9278;font-size:.6rem}.rhythm-result{padding:1px 4px;background:#F0E5D3;border-radius:4px;color:#715139;white-space:nowrap}
+.partner-slot{align-self:center;justify-self:end;box-sizing:border-box;width:62px;min-height:58px;padding:7px 4px;border:1px dashed #D5C4AE;border-radius:8px;background:#FAF6EF;text-align:center;color:#8B7560;font-size:.59rem;line-height:1.6}
+.partner-slot strong{display:block;font-weight:500}.partner-slot span{display:block;font-size:.54rem;color:#9D8976}
+@media(max-width:379px){.trial-head{grid-template-columns:66px minmax(0,1fr)}.partner-slot{grid-column:2;min-height:0;width:auto;padding:2px 7px;display:flex;gap:7px;align-items:center}.partner-slot strong,.partner-slot span{display:inline}.brand-logo{width:60px;height:60px}}
+.large body>header .brand{overflow-wrap:anywhere}.large .trial-head{grid-template-columns:75px minmax(0,1fr)}.large .partner-slot{grid-column:2}
+body>header{grid-template-columns:68px minmax(0,1fr);background:#F6E8D7;border:1px solid #E8D3B6;border-radius:15px;padding:14px 10px 10px;margin-top:9px;margin-bottom:9px}.brand-logo{grid-row:1/3;transform:translateY(6px);width:68px;height:68px}body>header .options{grid-column:2}body>header .options a,body>header .options button{background:#FFFCF5;border-color:#E5CFB1;border-radius:16px}
+/* 定稿样式清单 */
+body>header{grid-template-columns:66px minmax(0,1fr)!important;column-gap:10px!important;padding:14px 10px!important;border-radius:15px!important;background:#f6e8d7!important}body>header .brand-logo{width:66px!important;height:66px!important;transform:none!important}body>header .brand-logo img{width:100%;height:100%}body>header .brand{animation:none!important}body>header .brand,body>header .options a,body>header .options button,.tile-finder button.finder-title-button{font-family:"Songti SC","STSongti-SC-Black","Songti TC","Noto Serif SC","Noto Serif TC","Source Han Serif SC",serif!important;font-weight:900!important}body>header .options a,body>header .options button{position:relative;display:inline-flex!important;align-items:center;justify-content:center;min-height:44px!important;height:auto!important;min-width:0!important;padding:0 9px!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:6px!important;color:#5A3A24!important;text-decoration:underline dotted #CDB08C 1.5px!important;text-underline-offset:6px;transition:background .12s}body>header .options a:hover,body>header .options button:hover{background:#EFDDC4!important}body>header .options button[aria-pressed=true]{color:#A2541B!important;text-decoration-style:solid!important;text-decoration-color:#D9955A!important}body>header .options button::before{content:"";position:absolute;left:-2px;top:32%;bottom:32%;border-left:1px solid #D8C0A0}
+/* 定稿数字（字号用 rem，大字模式会跟着放大） */
+body>header .brand-logo{translate:2px 0px!important}body>header .brand{font-size:1.425rem!important;translate:1px 5px!important}body>header .options a,body>header .options button{font-size:0.725rem!important}body>header .options{translate:0px 8px!important}.tile-finder .finder-title-button{zoom:0.99!important;translate:0px 0px!important}.tile-finder .find-rhythm{zoom:0.98!important;translate:-1px 5px!important}.tile-finder .partner-slot{zoom:1.0!important;translate:0px 0px!important}
+/* 窄屏（如 320 宽）：普通模式全名缩到刚好一行；大字模式按原定字号，折成整齐两行 */
+body>header .brand{font-size:min(1.425rem,calc((100vw - 124px)/8.4))!important;text-wrap:balance}
+.large body>header .brand{font-size:1.425rem!important}
+.large .tile-finder button.finder-title-button{text-wrap:balance}
