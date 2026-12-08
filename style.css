@@ -168,4 +168,4 @@ summary:focus-visible { outline: 3px solid #b24b1d; outline-offset: 3px; }
 @media (max-width: 470px) { .event-quick-actions .actions > :not([hidden]) { flex: 1 1 100%; } }
 
 /* Approved primary mark: orange and chocolate Songti ding, 2026-12-08. */
-.brand{flex-wrap:nowrap;gap:.5rem}.brand .mark{display:inline-block;flex:none;width:2rem;height:2rem;padding:0;border-radius:0;background:transparent url("brand-logo.png?v=20261208") center/contain no-repeat;font-size:0;line-height:0}
+.brand{flex-wrap:nowrap;gap:.5rem}.brand .mark{display:inline-block;flex:none;width:2rem;height:2rem;padding:0;border-radius:0;background:transparent url("brand-logo-20261208.svg") center/contain no-repeat;font-size:0;line-height:0}

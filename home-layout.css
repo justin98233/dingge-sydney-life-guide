@@ -125,3 +125,15 @@ header .options{margin-left:auto}
 .portrait-control{min-width:3.3rem}
 .portrait-control #welcome-status{font-size:.68rem;line-height:1.35;max-width:5rem}
 @media(max-width:360px){header .brand{font-size:1.06rem}.trial-head{gap:.45rem}}
+
+/* Approved brand revision: same family for brand and finder; quiet handwritten hints. */
+.tile-finder .trial-head h1{font-family:inherit;font-weight:750}
+.trial-head p{font:400 italic .72rem/1.4 "Kaiti SC","Kaiti TC",STKaiti,KaiTi,"Songti SC",serif;letter-spacing:.065em;color:#825036;padding:0 .18rem .16rem}
+.trial-head p::after{display:block}
+.portrait-control #welcome-status{font-family:"Kaiti SC","Kaiti TC",STKaiti,KaiTi,serif;font-weight:400}
+
+/* Unified warm-orange and chocolate entry symbols. */
+.guide-home .entry-symbol,.guide-home #family .entry-symbol{background:#E87516;color:#321E13;border-radius:8px;box-shadow:none}
+.guide-home .entry-direction,.guide-home #family .entry-direction{color:#321E13;border-color:#987760}
+.guide-home .finder-step span{background:#E87516;color:#321E13}
+.entry-line:hover .entry-symbol,.orange-entry:hover .entry-symbol{box-shadow:none}
