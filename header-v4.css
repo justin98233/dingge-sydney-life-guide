@@ -83,3 +83,38 @@ body>header .brand{translate:0 5px!important}
 /* 12-08 第四轮：微信“字体大小”会把整页字放大约两成，片头挤成两行。首页按设计字号显示，需要大字用页面自己的“大字”按钮 */
 html,body{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}
 .partner-slot strong,.partner-slot span{white-space:nowrap}
+/* 12-08 第五轮（Justin）：微信／安卓没有“宋体特粗”。全名、叮哥帮我找、繁体／大字、听搜找给改用同款宋体画成的字图（wm-*.svg，由 生成宋体字图.swift 生成），所有设备一样。
+   字图高 1000 = 1.4 个字号，每字宽 1em。全名缩小约一成，叮哥帮我找缩小约五分之一。 */
+.wordmark{display:block;height:auto;max-width:100%}
+.wm-title{width:8em}.wm-finder{width:5em}
+body>header .brand{font-size:min(1.3rem,calc((100vw - 124px)/8.4))!important;line-height:1.2}
+.large body>header .brand{font-size:1.3rem!important}
+.tile-finder .finder-title-button{zoom:.81!important}
+#language,#size,.guide-home .entry-verb{color:transparent!important;background-repeat:no-repeat!important;background-position:center!important;background-size:auto 1.4em!important}
+html[lang=zh-Hans] #language{background-image:url(wm-fanti.svg)!important}
+html[lang=zh-Hant] #language{background-image:url(wm-jianti.svg)!important}
+#size[aria-pressed=false]{background-image:url(wm-dazi.svg)!important}
+html[lang=zh-Hans] #size[aria-pressed=true]{background-image:url(wm-biaozhun-sc.svg)!important}
+html[lang=zh-Hant] #size[aria-pressed=true]{background-image:url(wm-biaozhun-hk.svg)!important}
+#language:hover,#size:hover{background-color:#EFDDC4!important}
+.guide-home .entry-verb{display:inline-block;width:1em;background-position:left center!important}
+.v-ting{background-image:url(wm-verb-ting.svg)!important}.v-ting-hk{background-image:url(wm-verb-ting-hk.svg)!important}.v-sou{background-image:url(wm-verb-sou.svg)!important}.v-zhao{background-image:url(wm-verb-zhao.svg)!important}.v-gei{background-image:url(wm-verb-gei.svg)!important}.v-gei-hk{background-image:url(wm-verb-gei-hk.svg)!important}
+/* 12-08 第五轮补充（Justin）：四块入口都是“一行标题＋一行小字”，小字缩小并压成一行 */
+.guide-home .bulletin-regions,.guide-home .entry-line .entry-copy small,.guide-home .orange-entry .entry-copy small{display:block;font-size:.74rem!important;line-height:1.45!important;margin-top:.12rem!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.01em}
+.guide-home .entry-copy{min-width:0}
+.guide-home .bulletin-regions,.guide-home .entry-line .entry-copy small,.guide-home .orange-entry .entry-copy small{font-size:min(.74rem,3.75vw)!important}
+.large .guide-home .bulletin-regions,.large .guide-home .entry-line .entry-copy small,.large .guide-home .orange-entry .entry-copy small{font-size:.74rem!important;white-space:normal;overflow:visible}
+@media(max-width:340px){.guide-home .bulletin-regions,.guide-home .entry-line .entry-copy small,.guide-home .orange-entry .entry-copy small{font-size:.66rem!important;white-space:normal;overflow:visible}}
+/* 12-08 第六轮（Justin）：①能点的小块做成向外凸起的立体键（字体不变）；②屏幕越窄，整页字和按钮按比例自动缩小。
+   以 390～440 宽为设计基准：390 宽及以上用原字号（根字号 125%＝20px），更窄时随屏宽缩小，最小约 102%。大字模式同理（最大 155%）。 */
+html{font-size:clamp(102%,5.13vw,125%)!important}
+html.large{font-size:clamp(124%,6.36vw,155%)!important}
+.tile-finder .place-tiles button,.tile-finder .task-tiles button{box-shadow:0 3px 0 #D3BC9C,0 5px 10px rgba(75,44,28,.10)!important;transition:transform .12s,box-shadow .12s}
+.tile-finder .place-tiles button:hover,.tile-finder .task-tiles button:hover{transform:translateY(-1px);box-shadow:0 4px 0 #D3BC9C,0 7px 12px rgba(75,44,28,.13)!important}
+.tile-finder .place-tiles button:active,.tile-finder .task-tiles button:active{transform:translateY(2px);box-shadow:0 1px 0 #D3BC9C,0 2px 4px rgba(75,44,28,.10)!important}
+.tile-finder .place-tiles [aria-pressed=true],.tile-finder .task-tiles [aria-pressed=true]{box-shadow:0 3px 0 #2E1C10,0 5px 10px rgba(46,28,16,.18)!important}
+.guide-home>#dingge-bulletin,.guide-home>details.compact,.guide-home>a.orange-entry{box-shadow:0 4px 0 #D6C8B2,0 7px 14px rgba(75,44,28,.09)!important;transition:transform .12s,box-shadow .12s}
+.guide-home>#dingge-bulletin,.guide-home>a.orange-entry{box-shadow:0 4px 0 #C3D5CA,0 7px 14px rgba(30,60,48,.09)!important}
+.guide-home>details.compact:hover,.guide-home>a.orange-entry:hover,.guide-home>#dingge-bulletin:hover{transform:translateY(-1px)}
+.guide-home>a.orange-entry:active{transform:translateY(2px);box-shadow:0 1px 0 #C3D5CA!important}
+@media(prefers-reduced-motion:reduce){.tile-finder .place-tiles button,.tile-finder .task-tiles button,.guide-home>details.compact,.guide-home>a.orange-entry,.guide-home>#dingge-bulletin{transition:none}}
