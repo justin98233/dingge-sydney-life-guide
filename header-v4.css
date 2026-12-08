@@ -65,3 +65,14 @@ body>header .brand-logo{translate:2px 0px!important}body>header .brand{font-size
 body>header .brand{font-size:min(1.425rem,calc((100vw - 124px)/8.4))!important;text-wrap:balance}
 .large body>header .brand{font-size:1.425rem!important}
 .large .tile-finder button.finder-title-button{text-wrap:balance}
+/* 12-08 第二轮（Justin）：叮标志＋全名当作一个整体居中；叮哥帮我找放到头像与合作框中间；合作框稍大、字更淡 */
+body>header{grid-template-columns:66px minmax(0,max-content)!important;justify-content:center;column-gap:12px!important}
+body>header .brand-logo{translate:0 0!important}
+body>header .brand{translate:0 5px!important}
+.trial-head{grid-template-columns:66px minmax(0,1fr) 76px}
+.trial-text{justify-self:center;text-align:center;translate:-6px 0}
+.tile-finder .find-rhythm{justify-content:center}
+.partner-slot{width:76px;min-height:70px;padding:9px 5px;border-color:#E2D6C6;background:#FBF8F2;color:#B3A08C}
+.partner-slot strong{font-weight:400}.partner-slot span{color:#C2B3A3}
+@media(max-width:379px){.trial-head{grid-template-columns:66px minmax(0,1fr)}.trial-text{translate:0 0}.partner-slot{width:auto;min-height:0}}
+.large .trial-head{grid-template-columns:75px minmax(0,1fr)}.large .trial-text{translate:0 0}
