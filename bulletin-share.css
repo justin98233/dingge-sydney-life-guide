@@ -15,3 +15,32 @@
 .news-listen [data-news-status]:empty{display:none}
 .news-listen .news-caption{margin:.55rem 0;font-weight:750}
 .news-listen .news-bottom{margin-top:1.3rem;font-size:.99rem}
+
+/* 收听页·暖橙深棕品牌版（2026-12-08）：标题宋体咖啡棕、橙色主键、本期要闻、回指南入口 */
+.news-listen{background:#FBF6EE;color:#4B2C1C}
+.news-listen main{background:#F7F1E8;border-color:#E2D3C1}
+.news-listen .news-brand{color:#6E3A1C}
+.news-listen h1,.news-listen h2,.news-listen h3,.news-listen .news-slogan{font-family:"Songti SC","Songti TC","Noto Serif SC",serif;font-weight:800;color:#6E3A1C}
+.news-listen .meta{color:#77543B}
+.news-send-actions button{border-color:#E4C4A2;background:#FBEBD6;color:#C2410C;box-shadow:0 2px 0 #E4C4A2}
+.news-send-actions button[data-news-send]{background:#F45B0A;border-color:#D24C06;color:#FFF9F0;box-shadow:0 3px 0 #B8430A}
+.news-listen a{color:#8A3B0C}
+.news-stories{margin-top:1.4rem;padding-top:1rem;border-top:1px solid #E6D7C4}
+.news-stories h2{font-size:1.35rem;margin:0 0 .6rem}
+.news-stories ol{list-style:none;margin:0;padding:0}
+.news-stories li{background:#FFFDF8;border:1px solid #E2D3C1;border-radius:14px;padding:.8rem .95rem;margin:.6rem 0}
+.news-stories h3{font-size:1.08rem;margin:.3rem 0 .25rem;line-height:1.4}
+.news-stories p{margin:.2rem 0;font-size:.98rem}
+.news-stories .news-src{color:#8A6A50;font-size:.85rem}
+.news-tag{display:inline-block;padding:0 .55rem;border-radius:10px;background:#F7E2CA;color:#A5480F;font-size:.8rem;font-weight:700}
+.news-more{margin-top:1.4rem;padding:1.2rem 1rem;background:#FFFDF8;border:1px solid #E2D3C1;border-radius:18px;text-align:center}
+.news-more-brand{display:flex;align-items:center;justify-content:center;gap:.6rem}
+.news-more-brand img:first-child{width:3rem;height:3rem}
+.news-more-brand .news-wm{height:1.35rem;width:auto;max-width:62vw}
+.news-slogan{font-size:min(6.6vw,1.5rem);line-height:1.45;margin:.8rem 0 .3rem;white-space:nowrap}
+.news-more-lead{margin:.2rem 0 .9rem;color:#77543B;font-size:.98rem}
+.news-listen a.news-go{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:14px;background:#F45B0A;color:#FFF9F0;font-weight:800;text-decoration:none;box-shadow:0 3px 0 #B8430A;font-size:1.1rem}
+.news-entries{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin-top:.8rem}
+.news-listen .news-entries a{display:flex;align-items:center;justify-content:center;gap:.15rem;min-height:50px;border:1px solid #E4C4A2;border-radius:12px;background:#FBEBD6;color:#6E3A1C;font-weight:700;text-decoration:none}
+.news-entries b{font-family:"Songti SC","Songti TC",serif;color:#F45B0A;font-size:1.15rem}
+.news-about{margin:.9rem 0 0;font-size:.95rem}

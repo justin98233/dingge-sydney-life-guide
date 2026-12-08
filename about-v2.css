@@ -1,0 +1,81 @@
+/* 介绍页·暖橙深棕品牌版（2026-12-08 起草）。只作用于 body.about-v2，不影响其他页。 */
+body.about-v2{background:#FBF6EE;color:#4B2C1C}
+.about-v2 .brand{color:#6E3A1C}
+.about-v2 header .options a,.about-v2 header .options button{border-color:#D9C3A8;background:#FFFDF8;color:#563B28}
+.about-v2 .art-banner{display:none}
+.about-v2 main{max-width:40rem;margin:0 auto}
+.about-v2 h2,.about-v2 h3,.about-v2 .slogan{font-family:"Songti SC","Songti TC","Noto Serif SC",serif;font-weight:800;color:#6E3A1C}
+.about-v2 h2{font-size:1.35rem;margin:.2rem 0 .7rem}
+.about-v2 .block{padding:1.4rem 0;border-top:1px solid #E6D7C4}
+.about-v2 .step-no{display:inline-block;margin:0 0 .3rem;padding:.05rem .6rem;border-radius:1rem;background:#F7E2CA;color:#A5480F;font-size:.78rem;font-weight:700;letter-spacing:.05em}
+
+/* 片头：标志＋全名一组居中，口号是主角 */
+.about-v2 .about-hero{margin:.6rem 0 1rem;padding:1.4rem 1rem 1.2rem;background:#F7F1E8;border:1px solid #E2D3C1;border-radius:1rem;text-align:center}
+.about-v2 .hero-brand{display:flex;align-items:center;justify-content:center;gap:.6rem;margin-bottom:1rem}
+.about-v2 .hero-brand img.logo{width:3.4rem;height:3.4rem;flex:none}
+.about-v2 .hero-brand img.wm{height:1.6rem;width:auto;max-width:60vw}
+.about-v2 .slogan{margin:0;font-size:clamp(1.45rem,6.4vw,2.1rem);line-height:1.45;letter-spacing:.04em}
+.about-v2 .slogan span{display:block;white-space:nowrap}
+.about-v2 .slogan em{font-style:normal;color:#F45B0A}
+.about-v2 .lead{margin:.9rem auto .2rem;max-width:30rem;color:#77543B}
+.about-v2 .stats{justify-content:center;margin:1rem 0 .4rem}
+.about-v2 .stats span{background:#FFFDF8;border:1px solid #E6D7C4;color:#77543B}
+.about-v2 .stats b{color:#F45B0A}
+.about-v2 .actions{justify-content:center;margin-top:.8rem}
+
+/* 按钮：主键橙底米白字，次键米黄底橙字（同首页底部键） */
+.about-v2 .action{border:1px solid #E4C4A2;background:#FBEBD6;color:#C2410C;font-weight:700;border-radius:.8rem;box-shadow:0 2px 0 #E4C4A2}
+.about-v2 .action.primary,.about-v2 button.primary{background:#F45B0A;border-color:#D24C06;color:#FFF9F0;box-shadow:0 3px 0 #B8430A}
+.about-v2 .action:active,.about-v2 button:active{transform:translateY(2px);box-shadow:none}
+.about-v2 button{border-color:#E4C4A2;background:#FBEBD6;color:#C2410C;font-weight:700}
+
+/* 两种人：子女／长者 */
+.about-v2 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.about-v2 .who-card{background:#FFFDF8;border:1px solid #E2D3C1;border-top:4px solid #F45B0A;border-radius:.8rem;padding:.9rem 1rem}
+.about-v2 .who-card.elder{border-top-color:#6E3A1C}
+.about-v2 .who-card h3{margin:0 0 .15rem;font-size:1.15rem}
+.about-v2 .who-card .for{margin:0 0 .5rem;color:#A5480F;font-size:.82rem;font-weight:700}
+.about-v2 .who-card ul{margin:0;padding-left:1.1rem}.about-v2 .who-card li{margin:.25rem 0}
+
+/* 三步 */
+.about-v2 .rhythm{display:flex;align-items:center;justify-content:center;gap:.45rem;flex-wrap:wrap;margin:.2rem 0 1rem;font-weight:700}
+.about-v2 .rhythm span{padding:.3rem .8rem;border-radius:.6rem;background:#FFFDF8;border:1px solid #DAB58D}
+.about-v2 .rhythm .op{padding:0;border:0;background:none;color:#A5480F}
+.about-v2 .rhythm .res{background:#F45B0A;color:#FFF9F0;border-color:#D24C06}
+.about-v2 .steps li::before{background:#F45B0A;color:#FFF9F0}
+.about-v2 .steps b,.about-v2 .plus b,.about-v2 .values b{color:#6E3A1C}
+
+/* 四个入口 */
+.about-v2 .features{grid-template-columns:repeat(2,minmax(0,1fr))}
+.about-v2 .feature{background:#FFFDF8;border-color:#E2D3C1}
+.about-v2 .feature h3{font-size:1.1rem}
+.about-v2 .feature h3 a{color:#6E3A1C;text-decoration:none}
+.about-v2 .feature h3 a b{color:#F45B0A}
+.about-v2 .feature h3 a::after{content:" →";color:#C2410C;font-family:sans-serif;font-weight:400}
+
+/* 价值 */
+.about-v2 .values p{background:#FFFDF8;border-color:#E2D3C1}
+
+.about-v2 .cta{text-align:center}
+.about-v2 .share-box{background:#F7F1E8;text-align:left}
+.about-v2 .wechat summary{color:#A5480F}
+.about-v2 .wechat{text-align:left}
+.about-v2 footer{border-top-color:#E6D7C4}
+.about-v2 a{color:#8A3B0C}
+
+@media(max-width:520px){
+  .about-v2 .two,.about-v2 .features,.about-v2 .values{grid-template-columns:1fr}
+}
+.large.about-v2 .slogan span,.large .about-v2 .slogan span{white-space:normal}
+.about-v2 .stats{display:grid;grid-template-columns:repeat(4,auto);justify-content:center;gap:.4rem}
+.about-v2 .stats span{padding:.25rem .5rem;font-size:.8rem;white-space:nowrap}
+.about-v2 .stats b{font-size:1.1rem}
+@media(max-width:400px){.about-v2 .stats{grid-template-columns:repeat(2,auto)}}
+/* 窄屏和大字模式：标志、全名、口号按屏宽缩放，不断行（同首页做法） */
+.about-v2 .hero-brand img.logo{width:min(3.4rem,15vw);height:min(3.4rem,15vw)}
+.about-v2 .hero-brand img.wm{height:min(1.6rem,6.5vw);max-width:62vw}
+.about-v2 .slogan{font-size:min(8vw,2.1rem)}
+.large .about-v2 .slogan span{white-space:nowrap}
+/* 扫码分享页 */
+.about-v2 .qr-page .qr-img{display:block;width:100%;max-width:26rem;height:auto;margin:1rem auto;border:1px solid #E2D3C1;border-radius:.8rem}
+.about-v2 .qr-page>.actions{justify-content:center;margin-bottom:1.2rem}

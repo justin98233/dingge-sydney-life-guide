@@ -547,7 +547,9 @@ function setupGuideShare(button, url) {
   // 只留微信和手机短信（Justin 2026-12-08）：不提供邮件，也不提示“浏览器不能分享”。
   const mobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const sms = document.createElement('a');
-  sms.href = 'sms:?&body=' + encodeURIComponent(document.title + ' ' + url);
+  // 发给朋友带上口号（Justin 2026-12-08）
+  const slogan = say('帮你照顾老人，帮老人照顾自己。','幫你照顧老人，幫老人照顧自己。');
+  sms.href = 'sms:?&body=' + encodeURIComponent(document.title + '\n' + slogan + '\n' + url);
   sms.className = 'action';
   sms.textContent = say('用手机短信发送','用手機短訊發送');
   sms.hidden = true;
@@ -571,7 +573,7 @@ function setupGuideShare(button, url) {
     }
     if (typeof navigator.share === 'function') {
       try {
-        await navigator.share({title:document.title,url});
+        await navigator.share({title:document.title,text:document.title + '\n' + slogan,url});
         return;
       } catch (error) {
         if (error.name === 'AbortError') return; // 读者自己关掉分享菜单，不再提示

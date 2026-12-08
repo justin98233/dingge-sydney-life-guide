@@ -32,7 +32,7 @@
       return;
     }
     if(typeof navigator.share==='function'){
-      try{await navigator.share({title:group.dataset.shareTitle,url:url.href});return;}
+      try{await navigator.share({title:group.dataset.shareTitle,text:group.dataset.shareTitle+'\n'+t('帮你照顾老人，帮老人照顾自己。','幫你照顧老人，幫老人照顧自己。'),url:url.href});return;}
       catch(error){if(error?.name==='AbortError')return;}
     }
     status.textContent=t('浏览器没有打开分享菜单。可以复制本期链接，再发给朋友。','瀏覽器沒有開啟分享選單。可以複製本期連結，再傳給朋友。');

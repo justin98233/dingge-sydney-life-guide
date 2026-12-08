@@ -11,15 +11,33 @@ assert re.fullmatch(r'\d{4}-\d{2}-\d{2}',date)
 key=date.replace('-','')
 assert re.fullmatch(r'\d{1,5}',num) and re.fullmatch(r'bulletin-'+key+r'(?:-voice\d+)?\.mp3',src) and (root/src).is_file()
 base='https://justin98233.github.io/dingge-sydney-life-guide/'
-style='bulletin-share.css?v=1'
-js='bulletin-share.js?v=1'
+style='bulletin-share.css?v=2'
+js='bulletin-share.js?v=2'
+
+SLOGAN=('帮你照顾老人，帮老人照顾自己。','幫你照顧老人，幫老人照顧自己。')
+def stories(hk,dest):
+    """这一期讲了什么：每条＝地区＋标题＋一句摘要＋来源（2026-12-08 Justin 要求收听页多放内容）。"""
+    t=lambda a,b:b if hk else a
+    items=data['hk' if hk else 'sc']
+    rows=''.join(f'<li><span class="news-tag">{esc(x[0])}</span><h3>{esc(x[2])}</h3><p>{esc(x[3])}</p><p class="news-src">{esc(x[5])} · <a href="{esc(x[6])}">{t("看原文","看原文")}</a></p></li>' for x in items)
+    return f'<section class="news-stories"><h2>{t("这一期讲了什么","這一期講了甚麼")}</h2><ol>{rows}</ol></section>'
+def more(hk,dest):
+    """收听页底部：标志、口号和回到指南的入口，方便朋友直接进首页。"""
+    t=lambda a,b:b if hk else a
+    about=t('about.html','about-hk.html'); ai=t('ai-tools.html','ai-tools-hk.html')
+    wm=t('wm-title-sc-hm2.svg','wm-title-hk-hm2.svg')
+    return f'''<section class="news-more"><div class="news-more-brand"><img src="brand-logo-hm.svg" width="64" height="64" alt=""><img class="news-wm" src="{wm}" alt="{t('叮哥长者生活指南','叮哥長者生活指南')}"></div>
+<p class="news-slogan">{t(*SLOGAN).replace("，","，<br>")}</p><p class="news-more-lead">{t('悉尼的中文生活指南：选地点、选事情，就有结果。免费，不用注册。','悉尼的中文生活指南：選地點、選事情，就有結果。免費，不用註冊。')}</p>
+<a class="news-go primary" href="{dest}">{t('打开叮哥长者生活指南','打開叮哥長者生活指南')}</a>
+<div class="news-entries"><a href="{dest}#dingge-bulletin"><b>{t('听','聽')}</b>{t('往期新闻','往期新聞')}</a><a href="{dest}#search"><b>{t('搜','搜')}</b>{t('我想要的','我想要的')}</a><a href="{ai}"><b>{t('找','找')}</b>{t('AI办事','AI辦事')}</a><a href="{dest}#family"><b>{t('给','給')}</b>{t('家人办事','家人辦事')}</a></div>
+<p class="news-about"><a href="{about}">{t('第一次用？先看介绍','第一次用？先看介紹')}</a></p></section>'''
 def page(hk):
     def t(s,h):return h if hk else s
     lang=t('zh-Hans','zh-Hant'); suff=t('','-hk')
     name='bulletin-audio-'+key+'-'+num+suff+'.html'
     url=base+name
-    image=base+'bulletin-share-cover-20261208'+suff+'.png'
-    logo='icon-512-20261208.png'
+    image=base+'bulletin-share-cover-hm'+suff+'.png'
+    logo='brand-logo-hm.svg'
     title=t('世界新闻联播','世界新聞聯播')
     brand=t('叮哥长者生活指南','叮哥長者生活指南')
     year,month,day=map(int,date.split('-'))
@@ -51,7 +69,7 @@ def page(hk):
 <a href="{url}" data-news-url hidden>{title}</a>
 <p data-news-status role="status"></p><input type="text" data-news-manual aria-label="{copy}" readonly hidden>
 </div>
-<p class="news-bottom"><a href="{dest}#dingge-bulletin">{t('回生活指南看新闻','回生活指南看新聞')}</a></p>
+{stories(hk,dest)}{more(hk,dest)}
 </main></body></html>
 '''
     (root/name).write_text(markup,encoding='utf-8')
