@@ -44,3 +44,20 @@
 .news-listen .news-entries a{display:flex;align-items:center;justify-content:center;gap:.15rem;min-height:50px;border:1px solid #E4C4A2;border-radius:12px;background:#FBEBD6;color:#6E3A1C;font-weight:700;text-decoration:none}
 .news-entries b{font-family:"Songti SC","Songti TC",serif;color:#F45B0A;font-size:1.15rem}
 .news-about{margin:.9rem 0 0;font-size:.95rem}
+
+/* 2026-12-09：标题点开看详情，收听与回指南优先。 */
+.news-stories li{padding:0;margin:0;border:0;border-bottom:1px solid #E2D3C1;border-radius:0;background:transparent}
+.news-story summary{cursor:pointer;display:flex;align-items:baseline;gap:.55rem;min-height:48px;padding:.7rem 0;box-sizing:border-box;list-style:none}
+.news-story summary::-webkit-details-marker{display:none}
+.news-story summary::after{content:'＋';color:#A5480F;flex:none;margin-left:auto}
+.news-story[open] summary::after{content:'−'}
+.news-story summary h3{margin:0;font-family:inherit;font-size:1rem;font-weight:650;flex:1;overflow-wrap:anywhere}
+.news-number{min-width:1.3em;color:#A5480F;font-size:.85rem;font-variant-numeric:tabular-nums}
+.news-story-detail{padding:0 0 .9rem 1.85rem}
+.news-listen .news-story summary:focus-visible{outline:3px solid #9e3d00;outline-offset:2px;border-radius:5px}
+.news-listen .news-list-hint{font-size:.88rem;color:#77543B;margin:.2rem 0 .6rem}
+.news-listen .news-guide-invite{display:flex;align-items:center;gap:.65rem;padding:.85rem .75rem;margin-top:1rem;border:1px solid #E4C4A2;border-radius:12px;background:#FBEBD6;text-decoration:none}
+.news-guide-invite img{flex:none;width:36px;height:36px}
+.news-guide-invite span{min-width:0}
+.news-guide-invite strong{display:block;font-size:1rem;color:#8A3B0C}
+.news-guide-invite small{display:block;margin-top:.2rem;color:#77543B;font-size:.83rem}

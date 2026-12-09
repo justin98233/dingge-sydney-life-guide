@@ -11,23 +11,24 @@ assert re.fullmatch(r'\d{4}-\d{2}-\d{2}',date)
 key=date.replace('-','')
 assert re.fullmatch(r'\d{1,5}',num) and re.fullmatch(r'bulletin-'+key+r'(?:-voice\d+)?\.mp3',src) and (root/src).is_file()
 base='https://justin98233.github.io/dingge-sydney-life-guide/'
-style='bulletin-share.css?v=2'
+style='bulletin-share.css?v=20261209-list' 
 js='bulletin-share.js?v=2'
 
 SLOGAN=('帮你照顾老人，帮老人照顾自己。','幫你照顧老人，幫老人照顧自己。')
 def stories(hk,dest):
-    """这一期讲了什么：每条＝地区＋标题＋一句摘要＋来源（2026-12-08 Justin 要求收听页多放内容）。"""
+    """默认只列标题，点开该条再读摘要与来源，收听优先。"""
     t=lambda a,b:b if hk else a
     items=data['hk' if hk else 'sc']
-    rows=''.join(f'<li><span class="news-tag">{esc(x[0])}</span><h3>{esc(x[2])}</h3><p>{esc(x[3])}</p><p class="news-src">{esc(x[5])} · <a href="{esc(x[6])}">{t("看原文","看原文")}</a></p></li>' for x in items)
-    return f'<section class="news-stories"><h2>{t("这一期讲了什么","這一期講了甚麼")}</h2><ol>{rows}</ol></section>'
+    rows=''.join(f'<li><details class="news-story"><summary><span class="news-number" aria-hidden="true">{i}</span><h3>{esc(x[2])}</h3></summary><div class="news-story-detail"><p>{esc(x[3])}</p><p class="news-src">{esc(x[0])} · {esc(x[5])} · <a href="{esc(x[6])}">{t("看原文","看原文")}</a></p></div></details></li>' for i,x in enumerate(items,1))
+    return f'<section class="news-stories"><h2>{t("本期新闻标题","本期新聞標題")}</h2><p class="news-list-hint">{t("想多了解哪一条？点标题展开。","想多了解哪一條？點標題展開。")}</p><ol>{rows}</ol></section>'
+
 def more(hk,dest):
     """收听页底部：标志、口号和回到指南的入口，方便朋友直接进首页。"""
     t=lambda a,b:b if hk else a
     about=t('about.html','about-hk.html'); ai=t('ai-tools.html','ai-tools-hk.html')
     wm=t('wm-title-sc-hm2.svg','wm-title-hk-hm2.svg')
     return f'''<section class="news-more"><div class="news-more-brand"><img src="brand-logo-hm.svg" width="64" height="64" alt=""><img class="news-wm" src="{wm}" alt="{t('叮哥长者生活指南','叮哥長者生活指南')}"></div>
-<p class="news-slogan">{t(*SLOGAN).replace("，","，<br>")}</p><p class="news-more-lead">{t('悉尼的中文生活指南：选地点、选事情，就有结果。免费，不用注册。','悉尼的中文生活指南：選地點、選事情，就有結果。免費，不用註冊。')}</p>
+<p class="news-slogan">{t(*SLOGAN).replace("，","，<br>")}</p><p class="news-more-lead">{t('新闻听完了，生活里的事也来找一找。查本地活动、找生活服务，帮家人办事。免费，不用注册。','新聞聽完了，生活裏的事也來找一找。查本地活動、找生活服務，幫家人辦事。免費，不用註冊。')}</p>
 <a class="news-go primary" href="{dest}">{t('打开叮哥长者生活指南','打開叮哥長者生活指南')}</a>
 <div class="news-entries"><a href="{dest}#dingge-bulletin"><b>{t('听','聽')}</b>{t('往期新闻','往期新聞')}</a><a href="{dest}#search"><b>{t('搜','搜')}</b>{t('我想要的','我想要的')}</a><a href="{ai}"><b>{t('找','找')}</b>{t('AI办事','AI辦事')}</a><a href="{dest}#family"><b>{t('给','給')}</b>{t('家人办事','家人辦事')}</a></div>
 <p class="news-about"><a href="{about}">{t('第一次用？先看介绍','第一次用？先看介紹')}</a></p></section>'''
@@ -36,14 +37,14 @@ def page(hk):
     lang=t('zh-Hans','zh-Hant'); suff=t('','-hk')
     name='bulletin-audio-'+key+'-'+num+suff+'.html'
     url=base+name
-    image=base+'bulletin-share-cover-hm'+suff+'.png'
+    image=base+'bulletin-share-logo-only-20261209.png'
     logo='brand-logo-hm.svg'
     title=t('世界新闻联播','世界新聞聯播')
     brand=t('叮哥长者生活指南','叮哥長者生活指南')
     year,month,day=map(int,date.split('-'))
     edition=f'{year} 年 {month} 月 {day} 日 · 第 {num} 期'
-    title_full=title+' · '+edition
-    text=t('叮哥中文播报。点开就能听这一期，不用注册。','叮哥中文播報。點開就能聽這一期，不用註冊。')
+    title_full=f'叮｜{title} · {month}月{day}日'
+    text=t('悉尼、澳洲、中国和全球要闻。叮哥中文播报，点开收听。','悉尼、澳洲、中國和全球要聞。叮哥中文播報，點開收聽。')
     dest=t('index.html','index-hk.html')
     send=t('发送给朋友','傳送給朋友')
     copy=t('复制本期链接','複製本期連結')
@@ -55,7 +56,7 @@ def page(hk):
 <meta property="og:type" content="website"><meta property="og:site_name" content="{brand}">
 <meta property="og:url" content="{url}"><meta property="og:title" content="{esc(title_full)}">
 <meta property="og:description" content="{esc(text)}"><meta property="og:image" content="{image}">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:width" content="800"><meta property="og:image:height" content="800">
 <meta property="og:image:alt" content="{brand} · {title}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{image}">
 <link rel="stylesheet" href="{style}"><script defer src="{js}"></script>
@@ -69,6 +70,7 @@ def page(hk):
 <a href="{url}" data-news-url hidden>{title}</a>
 <p data-news-status role="status"></p><input type="text" data-news-manual aria-label="{copy}" readonly hidden>
 </div>
+<a class="news-guide-invite" href="{dest}"><img src="{logo}" width="36" height="36" alt=""><span><strong>{t('打开叮哥长者生活指南','打開叮哥長者生活指南')} →</strong><small>{t('找本地活动、生活服务，也帮家人办事','找本地活動、生活服務，也幫家人辦事')}</small></span></a>
 {stories(hk,dest)}{more(hk,dest)}
 </main></body></html>
 '''
