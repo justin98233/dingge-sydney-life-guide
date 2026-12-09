@@ -65,8 +65,9 @@
       const outer = node('details');
       const h = node('summary');
       const text = node('span');
-      text.append(node('span',area + ' · ' + topic,'bulletin-label'),node('strong',title,'bulletin-title'));
-      h.append(node('span',String(i + 1).padStart(2,'0'),'bulletin-rank'),text,node('span',scores.reduce((a,b) => a+b,0) + ' 分','bulletin-score'));
+      text.append(node('span',area + ' · ' + topic,'bulletin-label'),node('strong',title + '（' + area + ' · ' + scores.reduce((a,b) => a+b,0) + ' 分）','bulletin-title'));
+      h.style.gridTemplateColumns = '1.8rem minmax(0,1fr)';
+      h.append(node('span',String(i + 1).padStart(2,'0'),'bulletin-rank'),text);
       const body = node('div','','bulletin-story');
       body.append(node('p',summary));
       if (detail) body.append(node('p',detail));

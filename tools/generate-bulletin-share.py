@@ -19,7 +19,7 @@ def stories(hk,dest):
     """默认只列标题，点开该条再读摘要与来源，收听优先。"""
     t=lambda a,b:b if hk else a
     items=data['hk' if hk else 'sc']
-    rows=''.join(f'<li><details class="news-story"><summary><span class="news-number" aria-hidden="true">{i}</span><h3>{esc(x[2])}</h3></summary><div class="news-story-detail"><p>{esc(x[3])}</p><p class="news-src">{esc(x[0])} · {esc(x[5])} · <a href="{esc(x[6])}">{t("看原文","看原文")}</a></p></div></details></li>' for i,x in enumerate(items,1))
+    rows=''.join(f'<li><details class="news-story"><summary><span class="news-number" aria-hidden="true">{i}</span><h3>{esc(x[2])}（{esc(x[0])} · {sum(x[4])} 分）</h3></summary><div class="news-story-detail"><p>{esc(x[3])}</p><p class="news-src">{esc(x[0])} · {esc(x[5])} · <a href="{esc(x[6])}">{t("看原文","看原文")}</a></p></div></details></li>' for i,x in enumerate(items,1))
     return f'<section class="news-stories"><h2>{t("本期新闻标题","本期新聞標題")}</h2><p class="news-list-hint">{t("想多了解哪一条？点标题展开。","想多了解哪一條？點標題展開。")}</p><ol>{rows}</ol></section>'
 
 def more(hk,dest):
