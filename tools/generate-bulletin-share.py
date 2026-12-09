@@ -37,6 +37,8 @@ def page(hk):
     lang=t('zh-Hans','zh-Hant'); suff=t('','-hk')
     name='bulletin-audio-'+key+'-'+num+suff+'.html'
     url=base+name
+    # 2026-12-09 定：短信（苹果）读 og:title 和第一张 og:image＝大横幅；微信读网页标题＝短标题，小图＝纯叮标志
+    cover=base+'bulletin-share-cover-hm'+suff+'.png'
     image=base+'bulletin-share-logo-only-20261209.png'
     logo='brand-logo-hm.svg'
     title=t('世界新闻联播','世界新聞聯播')
@@ -44,6 +46,7 @@ def page(hk):
     year,month,day=map(int,date.split('-'))
     edition=f'{year} 年 {month} 月 {day} 日 · 第 {num} 期'
     title_full=f'叮｜{title} · {month}月{day}日'
+    title_sms=title+' · '+edition
     text=t('悉尼、澳洲、中国和全球要闻。叮哥中文播报，点开收听。','悉尼、澳洲、中國和全球要聞。叮哥中文播報，點開收聽。')
     dest=t('index.html','index-hk.html')
     send=t('发送给朋友','傳送給朋友')
@@ -54,9 +57,10 @@ def page(hk):
 <title>{esc(title_full)}</title><meta name="description" content="{esc(text)}">
 <link rel="canonical" href="{url}"><link rel="icon" href="{logo}"><link rel="apple-touch-icon" href="{logo}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{brand}">
-<meta property="og:url" content="{url}"><meta property="og:title" content="{esc(title_full)}">
-<meta property="og:description" content="{esc(text)}"><meta property="og:image" content="{image}">
-<meta property="og:image:width" content="800"><meta property="og:image:height" content="800">
+<meta property="og:url" content="{url}"><meta property="og:title" content="{esc(title_sms)}">
+<meta property="og:description" content="{esc(text)}"><meta property="og:image" content="{cover}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image" content="{image}"><meta property="og:image:width" content="800"><meta property="og:image:height" content="800">
 <meta property="og:image:alt" content="{brand} · {title}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{image}">
 <link rel="stylesheet" href="{style}"><script defer src="{js}"></script>
@@ -65,7 +69,7 @@ def page(hk):
 <h1>{title}</h1><p class="meta"><time datetime="{date}">{esc(edition)}</time> · {t('悉尼时间','悉尼時間')}</p>
 <p class="news-caption">{t('点播放，听这一期','點播放，聽這一期')}</p>
 <audio controls preload="none" src="{src}" aria-label="{title}"></audio>
-<div data-news-share="landing" data-share-title="{esc(title_full)}">
+<div data-news-share="landing" data-share-title="{esc(title_sms)}">
 <div class="news-send-actions"><button type="button" data-news-send>{send}</button><button type="button" data-news-copy>{copy}</button></div>
 <a href="{url}" data-news-url hidden>{title}</a>
 <p data-news-status role="status"></p><input type="text" data-news-manual aria-label="{copy}" readonly hidden>
