@@ -37,7 +37,8 @@ def page(hk):
     lang=t('zh-Hans','zh-Hant'); suff=t('','-hk')
     name='bulletin-audio-'+key+'-'+num+suff+'.html'
     url=base+name
-    # 2026-12-09 定：短信（苹果）读 og:title 和第一张 og:image＝大横幅；微信读网页标题＝短标题，小图＝纯叮标志
+    # 2026-12-09 定（真机验过）：短信读 og:title＋og:image＝大横幅；微信读网页标题＝短标题，小图取 twitter:image＝纯叮标志。
+    # og:image 只能放一张：放两张 iPhone 短信会拼图。
     cover=base+'bulletin-share-cover-hm'+suff+'.png'
     image=base+'bulletin-share-logo-only-20261209.png'
     logo='brand-logo-hm.svg'
@@ -60,7 +61,6 @@ def page(hk):
 <meta property="og:url" content="{url}"><meta property="og:title" content="{esc(title_sms)}">
 <meta property="og:description" content="{esc(text)}"><meta property="og:image" content="{cover}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image" content="{image}"><meta property="og:image:width" content="800"><meta property="og:image:height" content="800">
 <meta property="og:image:alt" content="{brand} · {title}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{image}">
 <link rel="stylesheet" href="{style}"><script defer src="{js}"></script>
