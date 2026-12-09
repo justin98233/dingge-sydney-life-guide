@@ -37,14 +37,14 @@ def page(hk):
     lang=t('zh-Hans','zh-Hant'); suff=t('','-hk')
     name='bulletin-audio-'+key+'-'+num+suff+'.html'
     url=base+name
-    image=base+'bulletin-share-logo-only-20261209.png'
+    image=base+'bulletin-share-cover-hm'+suff+'.png'
     logo='brand-logo-hm.svg'
     title=t('世界新闻联播','世界新聞聯播')
     brand=t('叮哥长者生活指南','叮哥長者生活指南')
     year,month,day=map(int,date.split('-'))
     edition=f'{year} 年 {month} 月 {day} 日 · 第 {num} 期'
-    title_full=f'叮｜{title} · {month}月{day}日'
-    text=t('悉尼、澳洲、中国和全球要闻。叮哥中文播报，点开收听。','悉尼、澳洲、中國和全球要聞。叮哥中文播報，點開收聽。')
+    title_full=title+' · '+edition
+    text=t('叮哥中文播报。点开就能听这一期，不用注册。','叮哥中文播報。點開就能聽這一期，不用註冊。')
     dest=t('index.html','index-hk.html')
     send=t('发送给朋友','傳送給朋友')
     copy=t('复制本期链接','複製本期連結')
@@ -56,7 +56,7 @@ def page(hk):
 <meta property="og:type" content="website"><meta property="og:site_name" content="{brand}">
 <meta property="og:url" content="{url}"><meta property="og:title" content="{esc(title_full)}">
 <meta property="og:description" content="{esc(text)}"><meta property="og:image" content="{image}">
-<meta property="og:image:width" content="800"><meta property="og:image:height" content="800">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{brand} · {title}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{image}">
 <link rel="stylesheet" href="{style}"><script defer src="{js}"></script>
