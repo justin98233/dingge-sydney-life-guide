@@ -10,7 +10,7 @@ date,num,src=(data[k] for k in ('date','number','audio'))
 assert re.fullmatch(r'\d{4}-\d{2}-\d{2}',date)
 key=date.replace('-','')
 assert re.fullmatch(r'\d{1,5}',num) and re.fullmatch(r'bulletin-'+key+r'(?:-voice\d+)?\.mp3',src) and (root/src).is_file()
-base='https://justin98233.github.io/dingge-sydney-life-guide/'
+base='https://dingge-guide.pages.dev/'  # 2026-12-09 起对外网址
 style='bulletin-share.css?v=20261209-list' 
 js='bulletin-share.js?v=2'
 
@@ -54,7 +54,7 @@ def page(hk):
     copy=t('复制本期链接','複製本期連結')
     markup=f'''<!doctype html>
 <html lang="{lang}"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><script>if(location.hostname==="justin98233.github.io")location.replace("https://dingge-guide.pages.dev"+location.pathname.replace(/^\\/dingge-sydney-life-guide/,"")+location.search+location.hash)</script><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title_full)}</title><meta name="description" content="{esc(text)}">
 <link rel="canonical" href="{url}"><link rel="icon" href="{logo}"><link rel="apple-touch-icon" href="{logo}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{brand}">

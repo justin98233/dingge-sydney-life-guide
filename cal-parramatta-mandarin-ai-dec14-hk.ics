@@ -6,17 +6,17 @@ METHOD:PUBLISH
 X-WR-TIMEZONE:Australia/Sydney
 BEGIN:VEVENT
 UID:parramatta-mandarin-ai-dec14-20261213@dingge-sydney-life-guide
-DTSTAMP:20261206T051632Z
+DTSTAMP:20261206T051631Z
 DTSTART:20261213T230000Z
 DTEND:20261214T013000Z
 SUMMARY:普通話長者 AI 入門課（Parramatta）
 LOCATION:Parramatta Library\, 5 Parramatta Square\, Parramatta NSW 2150
 DESCRIPTION:用普通話認識 AI 在日常生活裏能做什麼。出發
  前請先打電話向主辦方確認時間，主辦方可能臨時改期
- 或取消。詳情和電話見：https://justin98233.github.io/dingge-syd
- ney-life-guide/guide-parramatta-mandarin-ai-dec14-hk.html
-URL:https://justin98233.github.io/dingge-sydney-life-guide/guide-parramatt
- a-mandarin-ai-dec14-hk.html
+ 或取消。詳情和電話見：https://dingge-guide.pages.dev/guide-par
+ ramatta-mandarin-ai-dec14-hk.html
+URL:https://dingge-guide.pages.dev/guide-parramatta-mandarin-ai-dec14-hk.h
+ tml
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:普通話長者 AI 入門課（Parramatta）（明天）

@@ -6,7 +6,7 @@ METHOD:PUBLISH
 X-WR-TIMEZONE:Australia/Sydney
 BEGIN:VEVENT
 UID:west-ryde-dementia-cantonese-jan19-20270118@dingge-sydney-life-guide
-DTSTAMP:20261206T051632Z
+DTSTAMP:20261206T051631Z
 DTSTART:20270118T230000Z
 DTEND:20270119T000000Z
 SUMMARY:認識失智症講座（West Ryde，粵語傳譯）
@@ -14,11 +14,10 @@ LOCATION:West Ryde Community Hall\, 5 Anthony Road\, #3\, West Ryde NSW 21
  14
 DESCRIPTION:Dementia Australia 與 Ryde 市議會合辦，為長者及家
  屬介紹失智症。出發前請先打電話向主辦方確認時間，
- 主辦方可能臨時改期或取消。詳情和電話見：https://justi
- n98233.github.io/dingge-sydney-life-guide/guide-west-ryde-dementia-canton
- ese-jan19-hk.html
-URL:https://justin98233.github.io/dingge-sydney-life-guide/guide-west-ryde
- -dementia-cantonese-jan19-hk.html
+ 主辦方可能臨時改期或取消。詳情和電話見：https://dingg
+ e-guide.pages.dev/guide-west-ryde-dementia-cantonese-jan19-hk.html
+URL:https://dingge-guide.pages.dev/guide-west-ryde-dementia-cantonese-jan1
+ 9-hk.html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:認識失智症講座（West Ryde，粵語傳譯）（明天

@@ -6,7 +6,7 @@ METHOD:PUBLISH
 X-WR-TIMEZONE:Australia/Sydney
 BEGIN:VEVENT
 UID:services-australia-burwood-20261215@dingge-sydney-life-guide
-DTSTAMP:20261206T051632Z
+DTSTAMP:20261206T051631Z
 DTSTART:20261215T030000Z
 DTEND:20261215T050000Z
 SUMMARY:Services Australia 一對一數碼協助（寶活圖書館）
@@ -14,11 +14,10 @@ LOCATION:Burwood Library and Community Hub\, 2 Conder Street\, Burwood NSW
   2134
 DESCRIPTION:Services Australia 職員一對一幫你開 myGov、連 Medica
  re 和 Centrelink。出發前請先打電話向主辦方確認時間，
- 主辦方可能臨時改期或取消。詳情和電話見：https://justi
- n98233.github.io/dingge-sydney-life-guide/guide-services-australia-burwoo
- d-hk.html
-URL:https://justin98233.github.io/dingge-sydney-life-guide/guide-services-
- australia-burwood-hk.html
+ 主辦方可能臨時改期或取消。詳情和電話見：https://dingg
+ e-guide.pages.dev/guide-services-australia-burwood-hk.html
+URL:https://dingge-guide.pages.dev/guide-services-australia-burwood-hk.htm
+ l
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Services Australia 一對一數碼協助（寶活圖書館）

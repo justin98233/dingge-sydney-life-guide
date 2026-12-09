@@ -15,10 +15,9 @@ LOCATION:Burwood Library and Community Hub\, 2 Conder Street\, Burwood NSW
 DESCRIPTION:2027 年 3 月 13 日新州選舉，到圖書館問清誰能
  投票、怎樣登記、怎樣投，還可以模擬投一次。出發前
  請先打電話向主辦方確認時間，主辦方可能臨時改期或
- 取消。詳情和電話見：https://justin98233.github.io/dingge-sydney
- -life-guide/guide-election-desk-burwood-hk.html
-URL:https://justin98233.github.io/dingge-sydney-life-guide/guide-election-
- desk-burwood-hk.html
+ 取消。詳情和電話見：https://dingge-guide.pages.dev/guide-electi
+ on-desk-burwood-hk.html
+URL:https://dingge-guide.pages.dev/guide-election-desk-burwood-hk.html
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:新州選舉流動資訊台（寶活圖書館）（明天）
