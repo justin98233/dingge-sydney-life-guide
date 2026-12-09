@@ -30,7 +30,7 @@ def more(hk,dest):
     return f'''<section class="news-more"><div class="news-more-brand"><img src="brand-logo-hm.svg" width="64" height="64" alt=""><img class="news-wm" src="{wm}" alt="{t('叮哥长者生活指南','叮哥長者生活指南')}"></div>
 <p class="news-slogan">{t(*SLOGAN).replace("，","，<br>")}</p><p class="news-more-lead">{t('新闻听完了，生活里的事也来找一找。查本地活动、找生活服务，帮家人办事。免费，不用注册。','新聞聽完了，生活裏的事也來找一找。查本地活動、找生活服務，幫家人辦事。免費，不用註冊。')}</p>
 <a class="news-go primary" href="{dest}">{t('打开叮哥长者生活指南','打開叮哥長者生活指南')}</a>
-<div class="news-entries"><a href="{dest}#dingge-bulletin"><b>{t('听','聽')}</b>{t('往期新闻','往期新聞')}</a><a href="{dest}#search"><b>{t('搜','搜')}</b>{t('我想要的','我想要的')}</a><a href="{ai}"><b>{t('找','找')}</b>{t('AI办事','AI辦事')}</a><a href="{dest}#family"><b>{t('给','給')}</b>{t('家人办事','家人辦事')}</a></div>
+<div class="news-entries"><a href="{t('bulletin-archive.html','bulletin-archive-hk.html')}"><b>{t('查看','查看')}</b>{t('往期','往期')}</a><a href="{dest}#search"><b>{t('搜','搜')}</b>{t('我想要的','我想要的')}</a><a href="{ai}"><b>{t('找','找')}</b>{t('AI办事','AI辦事')}</a><a href="{dest}#family"><b>{t('给','給')}</b>{t('家人办事','家人辦事')}</a></div>
 <p class="news-about"><a href="{about}">{t('第一次用？先看介绍','第一次用？先看介紹')}</a></p></section>'''
 def page(hk):
     def t(s,h):return h if hk else s
@@ -83,4 +83,15 @@ def page(hk):
 sc,hk=page(False),page(True)
 data['share']=sc
 dpath.write_text(json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
+# The date index contains only editions explicitly released by the publisher.
+# Do not call this generator on a draft in a production checkout.
+archive = root/'bulletin-archive.json'
+if archive.exists():
+    index = json.loads(archive.read_text(encoding='utf-8'))
+    row = dict(date=date, number=num)
+    entries = [item for item in index['issues'] if item['date'] != date or item['number'] != num]
+    entries.append(row)
+    entries.sort(key=lambda item: (item['date'], int(item['number'])), reverse=True)
+    index = dict(current=entries[0], issues=entries)
+    archive.write_text(json.dumps(index, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
 print(sc,hk)
