@@ -79,7 +79,7 @@ body>header .brand{translate:0 5px!important}
 /* 12-08 第三轮（Justin）：下面四块入口——标题同一字号；图标改浅色圆框＋深棕图形 */
 .guide-home .bulletin-heading,.guide-home .entry-line strong,.guide-home .orange-entry strong{font-size:1.04rem!important;line-height:1.35!important;letter-spacing:.02em}
 /* 图标保持原来的深橙方块（Justin：浅色不好看）。开头动词“听／搜／找／给”突出 */
-.guide-home .entry-verb{color:#D2650F;font-size:1.18em;font-weight:900;font-family:"Songti SC","STSongti-SC-Black","Songti TC","Noto Serif SC",serif;margin-right:1px}
+.guide-home .entry-verb{color:#D2650F;font-size:1.18em;font-weight:900;font-family:"Songti SC","STSongti-SC-Black","Songti TC","Noto Serif SC",serif;margin-inline-end:.2em}
 /* 12-08 第四轮：微信“字体大小”会把整页字放大约两成，片头挤成两行。首页按设计字号显示，需要大字用页面自己的“大字”按钮 */
 html,body{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}
 .partner-slot strong,.partner-slot span{white-space:nowrap}
@@ -98,6 +98,7 @@ html[lang=zh-Hans] #size[aria-pressed=true]{background-image:url(wm-biaozhun-sc.
 html[lang=zh-Hant] #size[aria-pressed=true]{background-image:url(wm-biaozhun-hk.svg)!important}
 #language:hover,#size:hover{background-color:#EFDDC4!important}
 .guide-home .entry-verb{display:inline-block;width:1em;background-position:left center!important}
+.guide-home .entry-verb.v-bang{color:#D2650F!important;font-family:"DinggeTitleSerif","Songti SC","Songti TC",serif}
 .v-ting{background-image:url(wm-verb-ting.svg)!important}.v-ting-hk{background-image:url(wm-verb-ting-hk.svg)!important}.v-sou{background-image:url(wm-verb-sou.svg)!important}.v-zhao{background-image:url(wm-verb-zhao.svg)!important}.v-gei{background-image:url(wm-verb-gei.svg)!important}.v-gei-hk{background-image:url(wm-verb-gei-hk.svg)!important}
 /* 12-08 第五轮补充（Justin）：四块入口都是“一行标题＋一行小字”，小字缩小并压成一行 */
 .guide-home .bulletin-regions,.guide-home .entry-line .entry-copy small,.guide-home .orange-entry .entry-copy small{display:block;font-size:.74rem!important;line-height:1.45!important;margin-top:.12rem!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.01em}

@@ -1,0 +1,67 @@
+.guide-home > .happy-time-entry {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 30px;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  margin-block: .4rem;
+  padding-inline: .72rem;
+  border-color: #dbaf87;
+  background: #fff2e4;
+  color: #66391f;
+}
+
+.happy-time-mark {
+  font-family: "DinggeTitleSerif", "Songti SC", "Songti TC", serif;
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.happy-time-entry .entry-copy small {
+  overflow: hidden;
+  font-size: .74rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.guide-home .happy-time-entry .entry-verb {
+  color: #d2650f !important;
+  font-family: "DinggeTitleSerif", "Songti SC", "Songti TC", serif;
+}
+
+.happy-time-entry .entry-direction {
+  font-size: 1.45rem;
+  line-height: 1;
+}
+.happy-time-brand img { flex: none; }
+
+.happy-time {
+  box-sizing: border-box;
+  max-width: 44rem;
+  margin-inline: auto;
+  padding: 1.25rem 1rem 2rem;
+}
+
+.happy-time h1 { color: #66391f; }
+.happy-time h2 { margin-bottom: .25rem; }
+.happy-time-intro { margin: 0 0 1rem; }
+
+.happy-time-episode {
+  padding: 1rem;
+  margin-block: .75rem;
+  border: 1px solid #e4c8ad;
+  border-radius: .85rem;
+  background: #fff7ed;
+}
+
+.happy-time-episode h3,
+.happy-time-episode p { margin: 0 0 .4rem; }
+.happy-time-episode audio { display: block; width: 100%; }
+
+.happy-time-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: .5rem;
+}
