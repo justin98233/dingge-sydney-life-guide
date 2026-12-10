@@ -44,8 +44,8 @@ def page(hk):
     brand=t('叮哥长者生活指南','叮哥長者生活指南')
     year,month,day=map(int,date.split('-'))
     edition=f'{year} 年 {month} 月 {day} 日 · 第 {num} 期'
-    title_full=f'叮｜{title} · {month}月{day}日'
-    title_sms=title+' · '+edition
+    title_full=f'叮哥｜{title} · {month}月{day}日'
+    title_sms=title_full  # 2026-12-10 定：短信、微信同一个标题
     text=t('悉尼、澳洲、中国和全球要闻。叮哥中文播报，点开收听。','悉尼、澳洲、中國和全球要聞。叮哥中文播報，點開收聽。')
     dest=t('index.html','index-hk.html')
     send=t('发送给朋友','傳送給朋友')
