@@ -37,10 +37,8 @@ def page(hk):
     lang=t('zh-Hans','zh-Hant'); suff=t('','-hk')
     name='bulletin-audio-'+key+'-'+num+suff+'.html'
     url=base+name
-    # 2026-12-09 定（真机验过）：短信读 og:title＋og:image＝大横幅；微信读网页标题＝短标题，小图取 twitter:image＝纯叮标志。
-    # og:image 只能放一张：放两张 iPhone 短信会拼图。
-    cover=base+'bulletin-share-cover-hm'+suff+'.png'
-    image=base+'bulletin-share-logo-only-20261209.png'
+    # 2026-12-10 定（Justin 短信、微信手机确认）：一张横幅两用，叮居中。短信显示整张；Safari 分享到微信只裁中间方块，正好是叮。
+    cover=image=base+'bulletin-share-center-20261210'+suff+'.png'
     logo='brand-logo-hm.svg'
     title=t('世界新闻联播','世界新聞聯播')
     brand=t('叮哥长者生活指南','叮哥長者生活指南')
