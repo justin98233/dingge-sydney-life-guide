@@ -1,3 +1,4 @@
+@import url("title-font.css?v=dab349e5e5");
 [data-news-share][hidden],[data-news-manual][hidden]{display:none!important}
 .news-send-actions{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center}
 .news-send-actions button{min-height:44px;cursor:pointer;border:1px solid #bc601c;border-radius:10px;background:#fff2e1;color:#743606;font:inherit;font-weight:700;padding:.45rem .8rem}
@@ -61,3 +62,9 @@
 .news-guide-invite span{min-width:0}
 .news-guide-invite strong{display:block;font-size:1rem;color:#8A3B0C}
 .news-guide-invite small{display:block;margin-top:.2rem;color:#77543B;font-size:.83rem}
+
+/* 全站标题字体（Justin 2026-12-09 要求；12-10 iPhone 实看系统字体无效，改为网站自带思源宋体特粗，待确认上线）：
+   字体小块由 做标题字体.py 生成（title-font.css），所有手机、简繁一样；万一没下载成功，苹果设备退到华文宋体特粗。 */
+h1,h2,h3,h4,.quote,body>header .brand,.news-brand{font-family:"DinggeTitleSerif","STSongti-SC-Black","Songti SC","Noto Serif SC",serif!important;font-weight:900!important}
+/* 站名标志可点回首页（2026-12-10） */
+a.news-brand,a.hero-brand{text-decoration:none;cursor:pointer}

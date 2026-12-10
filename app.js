@@ -732,8 +732,8 @@ if (one('#addcal')) {
   });
 }
 
-// 外部网页默认翻成中文看（Justin 2026-11-24 要求，2026-12-06 加“原文”）：用 Google 网页翻译（translate.goog）打开，
-// 每个翻译链接旁边带一个“原文”，点它直接打开机构自己的网址。页脚开关可整体关掉。
+// 外部网页默认翻成中文看（Justin 2026-11-24 要求）：用 Google 网页翻译（translate.goog）打开。
+// 2026-12-10 Justin 定：链接旁不再放英文“看原文”，要看英文的人在打开的网页上切回原文。页脚开关可整体关掉。
 // 2026-12-06 在真实 Chrome 复测：Services Australia、新州政府、My Aged Care、NDIS、Service NSW、Beyond Blue、
 // Legal Aid NSW、死亡通知服务都能翻（之前“翻不动”是在内置浏览器里测的，那里不运行翻译脚本）。
 (function autoTranslate() {
@@ -761,20 +761,6 @@ if (one('#addcal')) {
     for (const a of links) {
       const t = on ? translated(a.dataset.orig) : null;
       a.href = t || a.dataset.orig;
-      let o = a.nextElementSibling;
-      const hasOrig = o && o.classList && o.classList.contains('orig-link');
-      if (t && !hasOrig && !a.closest('footer')) {
-        o = document.createElement('a');
-        o.className = 'orig-link';
-        o.textContent = '看原文';
-        o.title = hk ? '開啟機構自己的原網頁（英文）' : '打开机构自己的原网页（英文）';
-        o.setAttribute('rel', 'noreferrer');
-        a.after(o);
-      }
-      if (hasOrig || (o && o.classList && o.classList.contains('orig-link'))) {
-        o.href = a.dataset.orig;
-        o.hidden = !t;
-      }
     }
     const box = document.querySelector('#auto-translate');
     if (box) box.checked = on;

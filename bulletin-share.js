@@ -2,6 +2,30 @@
 (() => {
   const hk=document.documentElement.lang==='zh-Hant';
   const t=(s,h)=>hk?h:s;
+  // 新闻的“看原文”先出中文翻译（Justin 2026-12-10）；想看英文，在打开的网页上切回原文。
+  // 本来是中文的网站和 PDF 直接打开；页脚关掉过“自动翻译”的人也直接打开。
+  const NEWS_LINK='.news-src a, a.bulletin-original';
+  function toChinese(a){
+    try{
+      if(localStorage.getItem('dingge-translate-v1')==='off')return;
+    }catch{}
+    let url;
+    try{url=new URL(a.href);}catch{return;}
+    if(url.protocol!=='https:'||url.origin===location.origin)return;
+    if(/(^|\.)(cn|cctv\.com|xinhuanet\.com|translate\.goog)$/.test(url.hostname))return;
+    if(/zh-hans|zh-hant|chinese|\.pdf($|\?)|translated-resources|\/languages/i.test(url.pathname+url.search))return;
+    const host=url.hostname.replace(/-/g,'--').replace(/\./g,'-')+'.translate.goog';
+    const q=new URLSearchParams(url.search);
+    const to=hk?'zh-TW':'zh-CN';
+    q.set('_x_tr_sl','auto');q.set('_x_tr_tl',to);q.set('_x_tr_hl',to);q.set('_x_tr_pto','wapp');
+    a.href='https://'+host+url.pathname+'?'+q.toString()+url.hash;
+  }
+  document.querySelectorAll(NEWS_LINK).forEach(toChinese);
+  // 首页的新闻链接是后来才生成的，点下去的那一刻再换
+  for(const type of ['pointerdown','click'])document.addEventListener(type,(event)=>{
+    const a=event.target.closest?.(NEWS_LINK);
+    if(a)toChinese(a);
+  },true);
   document.addEventListener('click',async (event)=>{
     const control=event.target.closest('[data-news-send],[data-news-copy]');
     if(!control)return;

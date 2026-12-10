@@ -79,3 +79,5 @@ body.about-v2{background:#FBF6EE;color:#4B2C1C}
 /* 扫码分享页 */
 .about-v2 .qr-page .qr-img{display:block;width:100%;max-width:26rem;height:auto;margin:1rem auto;border:1px solid #E2D3C1;border-radius:.8rem}
 .about-v2 .qr-page>.actions{justify-content:center;margin-bottom:1.2rem}
+/* 站名标志可点回首页（2026-12-10） */
+a.news-brand,a.hero-brand{text-decoration:none;cursor:pointer}

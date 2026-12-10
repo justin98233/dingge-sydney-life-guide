@@ -5,32 +5,8 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-TIMEZONE:Australia/Sydney
 BEGIN:VEVENT
-UID:cha-chat-parramatta-20261209@dingge-sydney-life-guide
-DTSTAMP:20261206T051631Z
-DTSTART:20261209T233000Z
-DTEND:20261210T010000Z
-SUMMARY:Cha & Chat 中文茶聚（Parramatta 圖書館）
-LOCATION:Parramatta Library\, 5 Parramatta Square\, Parramatta NSW 2150
-DESCRIPTION:中文社交聚會，幫助獨居、少出門的人交朋友
- 。出發前請先打電話向主辦方確認時間，主辦方可能臨
- 時改期或取消。詳情和電話見：https://dingge-guide.pages.dev/
- guide-cha-chat-parramatta-hk.html
-URL:https://dingge-guide.pages.dev/guide-cha-chat-parramatta-hk.html
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Cha & Chat 中文茶聚（Parramatta 圖書館）（明天）
-TRIGGER:-P1D
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Cha & Chat 中文茶聚（Parramatta 圖書館）（1 小時
- 後開始）
-TRIGGER:-PT1H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:cha-chat-parramatta-20270113@dingge-sydney-life-guide
-DTSTAMP:20261206T051631Z
+DTSTAMP:20261210T020137Z
 DTSTART:20270113T233000Z
 DTEND:20270114T010000Z
 SUMMARY:Cha & Chat 中文茶聚（Parramatta 圖書館）

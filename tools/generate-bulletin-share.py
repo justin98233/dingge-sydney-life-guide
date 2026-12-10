@@ -11,8 +11,8 @@ assert re.fullmatch(r'\d{4}-\d{2}-\d{2}',date)
 key=date.replace('-','')
 assert re.fullmatch(r'\d{1,5}',num) and re.fullmatch(r'bulletin-'+key+r'(?:-voice\d+)?\.mp3',src) and (root/src).is_file()
 base='https://dingge-guide.pages.dev/'  # 2026-12-09 起对外网址
-style='bulletin-share.css?v=20261209-list' 
-js='bulletin-share.js?v=2'
+style='bulletin-share.css?v=20261210b' 
+js='bulletin-share.js?v=20261210b'
 
 SLOGAN=('帮你照顾老人，帮老人照顾自己。','幫你照顧老人，幫老人照顧自己。')
 def stories(hk,dest):
@@ -63,7 +63,7 @@ def page(hk):
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{image}">
 <link rel="stylesheet" href="{style}"><script defer src="{js}"></script>
 </head><body class="news-listen"><main>
-<div class="news-brand"><img src="{logo}" width="56" height="56" alt="">{brand}</div>
+<a class="news-brand" href="{dest}"><img src="{logo}" width="56" height="56" alt="">{brand}</a>
 <h1>{title}</h1><p class="meta"><time datetime="{date}">{esc(edition)}</time> · {t('悉尼时间','悉尼時間')}</p>
 <p class="news-caption">{t('点播放，听这一期','點播放，聽這一期')}</p>
 <audio controls preload="none" src="{src}" aria-label="{title}"></audio>

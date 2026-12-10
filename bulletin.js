@@ -74,7 +74,7 @@
       body.append(node('p',freshness,'bulletin-meta'));
       const links = node('div','','bulletin-source');
       const original = ext(tr('查看原文','查看原文'),url);
-      if (original) links.append(original);
+      if (original) { original.className = 'bulletin-original'; links.append(original); } // 点开时由 bulletin-share.js 换成中文翻译
       links.append(ext(tr('继续查这条 · AI搜索','繼續查這條 · AI搜尋'),aiLink(title)));
       body.append(links,node('p',tr('评分：影响 ','評分：影響 ') + scores[0] + tr(' · 新意 ',' · 新意 ') + scores[1] + tr(' · 时效 ',' · 時效 ') + scores[2] + tr(' · 收获 ',' · 收穫 ') + scores[3],'bulletin-meta'));
       outer.append(h,body);
