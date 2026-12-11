@@ -329,6 +329,7 @@ function locateEpisode() {
   target.scrollIntoView({block: "center"});
 }
 window.addEventListener("hashchange", locateEpisode);
+window.addEventListener("load", () => requestAnimationFrame(locateEpisode));
 locateEpisode();
 
 // Keep the selected episode when switching between simplified and traditional.
