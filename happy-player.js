@@ -17,6 +17,7 @@ const toolbar = document.createElement("div");
 toolbar.className = "library-actions";
 toolbar.innerHTML = `<label class="continuous-label"><input id="continuous" type="checkbox" role="switch">${tr("连续播放","連續播放")}</label><button class="library-open" type="button" aria-haspopup="dialog">${tr("节目单","節目單")}</button>`;
 hero.after(toolbar);
+if (document.body.dataset.happySingle) toolbar.hidden = true;
 let cardIndex = 0;
 for (const card of main.querySelectorAll("article")) {
   const audio = card.querySelector("audio");
@@ -45,9 +46,13 @@ document.body.insertAdjacentHTML("beforeend", `
 <div class="library-head"><h2 id="library-title">${tr("节目单","節目單")}</h2><form method="dialog"><button autofocus>${tr("关闭","關閉")}</button></form></div><ul class="library-list"></ul></div></dialog>
 <dialog class="library" id="share-dialog" aria-labelledby="share-title"><div class="library-inner">
 <div class="library-head"><h2 id="share-title"></h2><form method="dialog"><button autofocus>${tr("关闭","關閉")}</button></form></div>
-<p>${tr("复制链接发给朋友，或使用系统分享。微信内也可用右上角菜单转发当前页面。","複製連結發給朋友，或使用系統分享。微信內也可用右上角選單轉發目前頁面。")}</p>
-<label for="share-link">${tr("这集的链接","這集的連結")}</label><input id="share-link" readonly>
-<div class="share-actions"><button type="button" id="copy-link">${tr("复制链接","複製連結")}</button><button type="button" id="system-share">${tr("系统分享","系統分享")}</button></div><p id="share-status" role="status"></p></div></dialog>`);
+<p id="share-description"></p>
+<div class="share-modes" role="group" aria-label="${tr("卡片样式","卡片樣式")}"><button type="button" data-mode="wechat" aria-pressed="true">${tr("微信卡片","微信卡片")}</button><button type="button" data-mode="sms" aria-pressed="false">${tr("短信卡片","簡訊卡片")}</button></div>
+<div class="wechat-preview"><div><strong class="card-title"></strong><p class="card-description"></p><small>dingge-guide.pages.dev</small></div><img class="card-cover" alt=""></div>
+<div class="sms-preview" hidden><img class="card-cover" alt=""><strong class="card-title"></strong><small>dingge-guide.pages.dev</small></div>
+<p class="share-help">${tr("iPhone 请在 Safari 分享菜单选择微信。微信内先打开本集，再用右上角「···」发送给朋友。","iPhone 請在 Safari 分享選單選擇微信。微信內先開啟本集，再用右上角「···」傳送給朋友。")}</p>
+<div class="share-actions"><button type="button" id="system-share">${tr("发送给朋友","傳送給朋友")}</button><a id="share-open" class="happy-time-back">${tr("打开本集收听页","開啟本集收聽頁")}</a></div>
+<details class="share-other"><summary>${tr("复制链接等其他方式","複製連結等其他方式")}</summary><label for="share-link">${tr("这集的链接","這集的連結")}</label><input id="share-link" readonly><button type="button" id="copy-link">${tr("复制链接","複製連結")}</button></details><p id="share-status" role="status"></p></div></dialog>`);
 const hk = document.documentElement.lang === "zh-Hant";
 const labels = hk ? {
   ready: "點此收聽", pause: "暫停", resume: "繼續收聽", replay: "再聽一次",
@@ -288,6 +293,7 @@ const shareDialog = document.querySelector("#share-dialog");
 const shareLink = document.querySelector("#share-link");
 const shareStatus = document.querySelector("#share-status");
 let shareTitle = "";
+let shareDescription = "";
 for (const card of cards) {
   card.querySelector(".share-episode").addEventListener("click", () => {
     const url = new URL(location.href);
@@ -297,7 +303,17 @@ for (const card of cards) {
     history.replaceState(null, "", location.pathname + location.search + "#" + card.id);
     shareLink.value = url.href;
     shareTitle = `叮哥｜${card.querySelector("h3").textContent}`;
-    document.querySelector("#share-title").textContent = shareTitle;
+    shareDescription = card.dataset.description || "";
+    document.querySelector("#share-title").textContent = tr("把这段开心转给朋友", "把這段開心傳給朋友");
+    document.querySelector("#share-description").textContent = shareDescription;
+    document.querySelector("#share-open").href = url.href;
+    for (const title of document.querySelectorAll(".card-title")) title.textContent = shareTitle;
+    for (const description of document.querySelectorAll(".card-description")) description.textContent = shareDescription;
+    for (const image of document.querySelectorAll(".card-cover")) {
+      image.src = `happy-cover-${card.id}${hk ? "-hk" : ""}.png`;
+      image.alt = shareTitle;
+    }
+    document.querySelector(".share-other").open = false;
     shareStatus.textContent = "";
     shareDialog.showModal();
   });
@@ -313,10 +329,19 @@ document.querySelector("#copy-link").addEventListener("click", async () => {
   }
 });
 const systemShare = document.querySelector("#system-share");
-systemShare.hidden = !navigator.share;
+
 systemShare.addEventListener("click", async () => {
+  if (/MicroMessenger/i.test(navigator.userAgent)) {
+    shareStatus.textContent = tr("先点「打开本集收听页」，再点右上角「···」发送给朋友。", "先點「開啟本集收聽頁」，再點右上角「···」傳送給朋友。");
+    return;
+  }
+  if (!navigator.share) {
+    document.querySelector(".share-other").open = true;
+    shareStatus.textContent = tr("请在手机打开本集收听页分享；也可复制链接。", "請在手機開啟本集收聽頁分享；也可複製連結。");
+    return;
+  }
   try {
-    await navigator.share({title: shareTitle, url: shareLink.value});
+    await navigator.share({title: shareTitle, text: shareDescription + "\n" + tr("帮你照顾老人，帮老人照顾自己。", "幫你照顧老人，幫老人照顧自己。"), url: shareLink.value});
     shareStatus.textContent = hk ? "已交給系統分享" : "已交给系统分享";
   } catch (error) {
     if (error.name !== "AbortError") shareStatus.textContent = hk ? "可改用複製連結" : "可改用复制链接";
@@ -339,3 +364,11 @@ document.querySelector("#language").addEventListener("click", event => {
   link.hash = location.hash;
   event.currentTarget.href = link.href;
 });
+
+for (const button of document.querySelectorAll("[data-mode]")) {
+  button.addEventListener("click", () => {
+    for (const option of document.querySelectorAll("[data-mode]")) option.setAttribute("aria-pressed", option === button);
+    document.querySelector(".wechat-preview").hidden = button.dataset.mode !== "wechat";
+    document.querySelector(".sms-preview").hidden = button.dataset.mode !== "sms";
+  });
+}

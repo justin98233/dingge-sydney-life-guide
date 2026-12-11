@@ -185,3 +185,28 @@ body:has(.happy-time-episode.playing) .signal { display: flex; }
 .share-actions { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: .75rem; }
 #share-status { min-height: 1.5em; }
 #share-title { font-size: 1.15rem; }
+
+body[data-happy-single] .hero { min-height: 0; padding: 1.2rem; margin-bottom: 1rem; }
+body[data-happy-single] .hero h1 { font-size: clamp(1.7rem,6vw,2.5rem); }
+body[data-happy-single] .radio { display: none; }
+.happy-guide-more { background: #fffdf8; border: 1px solid var(--line); padding: 1rem; border-radius: 1rem; margin-top: 1.2rem; }
+.happy-guide-more p { margin: .6rem 0; }
+.happy-guide-more p:first-of-type { font-family: var(--heading); font-weight: 900; font-size: 1.3rem; }
+.share-modes { display: flex; gap: .4rem; margin: .7rem 0; }
+.share-modes button, .share-other button { min-height: 44px; padding: .4rem .8rem; background: #fff8ef; color: var(--deep); border: 1px solid var(--line); border-radius: .6rem; font-weight: 700; }
+.share-modes button[aria-pressed=true] { background: var(--deep); color: white; }
+.wechat-preview { display: flex; gap: .7rem; padding: .8rem; border-radius: .7rem; background: #292929; color: white; }
+.wechat-preview > div { min-width: 0; flex: 1; }
+.wechat-preview .card-title { display: block; font-size: .96rem; line-height: 1.4; }
+.wechat-preview p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .82rem; color: #c6c6c6; margin: .4rem 0; }
+.wechat-preview small { font-size: .7rem; color: #aaa; overflow-wrap: anywhere; }
+.wechat-preview img { width: 72px; height: 72px; flex: none; object-fit: cover; object-position: center; border-radius: .25rem; }
+.sms-preview { overflow: hidden; border-radius: .7rem; border: 1px solid var(--line); background: #f1e7d8; }
+.sms-preview img { width: 100%; aspect-ratio: 1200/630; object-fit: cover; display: block; }
+.sms-preview strong, .sms-preview small { display: block; margin: .45rem .8rem; }
+.sms-preview small { color: var(--muted); }
+.share-help { font-size: .85rem; color: var(--muted); }
+.share-actions #system-share { background: #e65b17; color: white; border-color: #c4470e; }
+.share-other { margin-top: .9rem; font-size: .85rem; }
+.share-other summary { min-height: 44px; cursor: pointer; }
+.share-other input { margin: .3rem 0; }
