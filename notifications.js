@@ -1,4 +1,10 @@
 'use strict';
+// Warm the full offline set after activation so push readiness is independent of it.
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.ready.then(registration => {
+    registration.active?.postMessage({type:'warm-guide-cache'});
+  }).catch(() => {});
+}
 // No permission prompt or subscription is created until the reader clicks.
 (async function activityNotifications() {
   const panel=document.querySelector('#activity-notifications');
@@ -47,8 +53,10 @@
     if (Notification.permission==='denied') {
       status.textContent=text('通知已被关闭。可到手机或浏览器的网站通知设置重新允许；也可以继续用日历提醒。','通知已被關閉。可到手機或瀏覽器的網站通知設定重新允許；也可以繼續用日曆提醒。');
     } else status.textContent='';
-    const registration=await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(()=>reject(Error('Service worker unavailable')),15000))]);
+    if (Notification.permission!=='denied') status.textContent=text('正在准备手机提醒，首次打开请稍候…','正在準備手機提醒，首次開啟請稍候…');
+    const registration=await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(()=>reject(Error('Service worker unavailable')),30000))]);
     let subscription=await registration.pushManager.getSubscription();
+    if (Notification.permission!=='denied') status.textContent='';
     if (!subscription && (prefs.weekly || prefs.events.length)) {
       prefs={weekly:false,area:prefs.area,events:[],lang};
       localStorage.setItem(key,JSON.stringify({token,preferences:prefs}));
