@@ -298,7 +298,7 @@ for (const card of cards) {
   card.querySelector(".share-episode").addEventListener("click", () => {
     const url = new URL(location.href);
     url.pathname = url.pathname.replace(/[^/]+$/, `share-${card.id}${hk ? "-hk" : ""}.html`);
-    url.search = "";
+    url.search = "?v=share-cards-20261211";
     url.hash = card.id;
     history.replaceState(null, "", location.pathname + location.search + "#" + card.id);
     shareLink.value = url.href;
