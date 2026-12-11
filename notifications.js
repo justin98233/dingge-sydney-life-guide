@@ -72,14 +72,15 @@ if ('serviceWorker' in navigator) {
     function refresh() {
       const selected=eventId && prefs.events.includes(eventId);
       save.textContent=eventId ? (selected ? text('取消这项提醒','取消這項提醒') : text('提醒我（前一天）','提醒我（前一天）')) : text('保存每周提醒设置','儲存每週提醒設定');
-      stop.hidden=!(subscription || prefs.weekly || prefs.events.length);
-      test.hidden=!subscription;
+      stop.hidden=!(prefs.weekly || prefs.events.length);
+      test.hidden=!(subscription && (prefs.weekly || prefs.events.length));
       const count=panel.querySelector('[data-followed]');
       if (count) count.textContent=text(`已选 ${prefs.events.length} 项活动提醒。`,`已選 ${prefs.events.length} 項活動提醒。`);
     }
     async function post(path,payload) {
       const r=await fetch(api+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(15000)});
       if (!r.ok) throw Object.assign(Error('Reminder request rejected'),{status:r.status});
+      return r.json();
     }
     function publicKey(value) {
       const raw=atob(value.replace(/-/g,'+').replace(/_/g,'/'));
@@ -88,8 +89,8 @@ if ('serviceWorker' in navigator) {
     async function persist(next) {
       if (!next.weekly && !next.events.length) {
         if (subscription) {
-          await post('/unsubscribe',{subscription:subscription.toJSON(),token});
-          await subscription.unsubscribe(); subscription=null;
+          const result=await post('/unsubscribe',{subscription:subscription.toJSON(),token});
+          if (!result.keepPushSubscription) {await subscription.unsubscribe(); subscription=null;}
         }
       } else {
         const created=!subscription;
