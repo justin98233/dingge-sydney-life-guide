@@ -10,7 +10,16 @@ inner.append(...header.childNodes);
 header.append(inner);
 const hero = document.createElement("div");
 hero.className = "hero";
-hero.append(main.querySelector("h1"));
+const heroCopy = document.createElement("div");
+heroCopy.className = "hero-copy";
+const heading = main.querySelector("h1");
+if (document.body.dataset.happySingle) {
+  heroCopy.innerHTML = `<p class="hero-series">${tr("开心时光","開心時光")}</p>`;
+}
+heroCopy.insertAdjacentHTML("beforeend", `<p class="hero-slogan">${tr("听个笑话，开心一下。","聽個笑話，開心一下。")}</p><p class="hero-purpose">${tr("原创逗乐音频，点开就能听。","原創逗樂音頻，點開就能聽。")}</p>`);
+if (document.body.dataset.happySingle) heroCopy.append(heading);
+else heroCopy.prepend(heading);
+hero.append(heroCopy);
 hero.insertAdjacentHTML("beforeend", '<div class="radio" aria-hidden="true"><span class="speaker"><span class="signal"><i></i><i></i><i></i></span></span><span class="knob"></span></div>');
 main.prepend(hero);
 const toolbar = document.createElement("div");
@@ -45,8 +54,10 @@ document.body.insertAdjacentHTML("beforeend", `
 <dialog class="library" aria-labelledby="library-title"><div class="library-inner">
 <div class="library-head"><h2 id="library-title">${tr("节目单","節目單")}</h2><form method="dialog"><button autofocus>${tr("关闭","關閉")}</button></form></div><ul class="library-list"></ul></div></dialog>
 <dialog class="library" id="share-dialog" aria-labelledby="share-title"><div class="library-inner">
-<div class="library-head"><h2 id="share-title"></h2><form method="dialog"><button autofocus>${tr("关闭","關閉")}</button></form></div>
-<p id="share-description"></p>
+<div class="library-head"><h2 id="share-title">开心时光</h2><form method="dialog"><button autofocus>${tr("关闭","關閉")}</button></form></div>
+<p class="share-slogan">${tr("听个笑话，开心一下。","聽個笑話，開心一下。")}</p>
+<p class="share-purpose">${tr("原创逗乐音频，点开就能听。","原創逗樂音頻，點開就能聽。")}</p>
+<h3 id="share-episode-name"></h3><p id="share-description"></p>
 <div class="share-modes" role="group" aria-label="${tr("卡片样式","卡片樣式")}"><button type="button" data-mode="wechat" aria-pressed="true">${tr("微信卡片","微信卡片")}</button><button type="button" data-mode="sms" aria-pressed="false">${tr("短信卡片","簡訊卡片")}</button></div>
 <div class="wechat-preview"><div><strong class="card-title"></strong><p class="card-description"></p><small>dingge-guide.pages.dev</small></div><img class="card-cover" alt=""></div>
 <div class="sms-preview" hidden><img class="card-cover" alt=""><strong class="card-title"></strong><small>dingge-guide.pages.dev</small></div>
@@ -298,19 +309,20 @@ for (const card of cards) {
   card.querySelector(".share-episode").addEventListener("click", () => {
     const url = new URL(location.href);
     url.pathname = url.pathname.replace(/[^/]+$/, `share-${card.id}${hk ? "-hk" : ""}.html`);
-    url.search = "?v=share-cards-20261211";
+    url.search = "?v=slogan-final-20261211";
     url.hash = card.id;
     history.replaceState(null, "", location.pathname + location.search + "#" + card.id);
     shareLink.value = url.href;
-    shareTitle = `叮哥｜${card.querySelector("h3").textContent}`;
+    shareTitle = `${tr("开心时光","開心時光")}｜${card.querySelector("h3").textContent}`;
     shareDescription = card.dataset.description || "";
-    document.querySelector("#share-title").textContent = tr("把这段开心转给朋友", "把這段開心傳給朋友");
+    document.querySelector("#share-title").textContent = tr("开心时光", "開心時光");
+    document.querySelector("#share-episode-name").textContent = card.querySelector("h3").textContent;
     document.querySelector("#share-description").textContent = shareDescription;
     document.querySelector("#share-open").href = url.href;
     for (const title of document.querySelectorAll(".card-title")) title.textContent = shareTitle;
-    for (const description of document.querySelectorAll(".card-description")) description.textContent = shareDescription;
+    for (const description of document.querySelectorAll(".card-description")) description.textContent = tr("听个笑话，开心一下。原创逗乐音频，点开就能听。","聽個笑話，開心一下。原創逗樂音頻，點開就能聽。") + shareDescription;
     for (const image of document.querySelectorAll(".card-cover")) {
-      image.src = `happy-cover-${card.id}${hk ? "-hk" : ""}.png`;
+      image.src = `happy-slogan-${card.id}${hk ? "-hk" : ""}.png`;
       image.alt = shareTitle;
     }
     document.querySelector(".share-other").open = false;
@@ -341,7 +353,7 @@ systemShare.addEventListener("click", async () => {
     return;
   }
   try {
-    await navigator.share({title: shareTitle, text: shareDescription + "\n" + tr("帮你照顾老人，帮老人照顾自己。", "幫你照顧老人，幫老人照顧自己。"), url: shareLink.value});
+    await navigator.share({title: shareTitle, text: tr("听个笑话，开心一下。原创逗乐音频，点开就能听。","聽個笑話，開心一下。原創逗樂音頻，點開就能聽。") + "\n" + shareDescription, url: shareLink.value});
     shareStatus.textContent = hk ? "已交給系統分享" : "已交给系统分享";
   } catch (error) {
     if (error.name !== "AbortError") shareStatus.textContent = hk ? "可改用複製連結" : "可改用复制链接";
