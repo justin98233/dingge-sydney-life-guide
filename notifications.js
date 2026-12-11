@@ -1,9 +1,11 @@
 'use strict';
 // Warm the full offline set after activation so push readiness is independent of it.
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.ready.then(registration => {
+  const warmOffline = () => navigator.serviceWorker.ready.then(registration => {
     registration.active?.postMessage({type:'warm-guide-cache'});
   }).catch(() => {});
+  warmOffline();
+  navigator.serviceWorker.addEventListener('controllerchange', warmOffline);
 }
 // No permission prompt or subscription is created until the reader clicks.
 (async function activityNotifications() {
