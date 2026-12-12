@@ -389,7 +389,7 @@
   if (main) {
     const groups = {
       find: ['#v7-find', '#finder-answer', '.guide-home>.other-search', '.guide-home>a.orange-entry', '#family'],
-      listen: ['#dingge-bulletin', '.guide-home>.program-reminder-entry', '.guide-home>.happy-time-entry'],
+      listen: ['#dingge-bulletin', '.guide-home>.program-reminder-entry'],
       results: ['.guide-home>.guide-results']
     };
     for (const [name, selectors] of Object.entries(groups)) {
@@ -402,13 +402,33 @@
       if (!h) return 'home';
       if (['find', 'v7-find', 'finder', 'family', 'ai-help', 'search'].includes(h)) return 'find';
       if (h === 'lingqu') return 'ling';
+      if (h === 'enjoy' || h === 'joy') return 'enjoy';
       if (['listen', 'dingge-bulletin', 'bulletin'].includes(h)) return 'listen';
       if (appViews.includes(h)) return 'results';
       return 'home';
     };
+    const ORDER = ['home', 'find', 'ling', 'listen', 'enjoy'];
+    const posOf = v => v === 'results' ? 2 : Math.max(0, ORDER.indexOf(v));
+    const HASH = {find: '#find', ling: '#lingqu', listen: '#listen', enjoy: '#enjoy'};
+    const NEXT = {find: ['ling', '「领」福利'], ling: ['listen', '「听」新闻'], results: ['listen', '「听」新闻'], listen: ['enjoy', '「享」开心'], enjoy: ['find', '「找」办事']};
+    const next = document.createElement('button');
+    next.type = 'button'; next.id = 'v7-next'; next.className = 'v7-next'; next.hidden = true;
+    main.append(next);
+    next.addEventListener('click', () => { const t = NEXT[main.dataset.view]; if (t) location.hash = HASH[t[0]]; });
+    let slideTimer;
     function applyView(scroll) {
       const view = viewOf(location.hash);
+      const before = main.dataset.view || 'home';
       main.dataset.view = view;
+      const dir = Math.sign(posOf(view) - posOf(before));
+      if (dir && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        main.dataset.slide = dir > 0 ? 'r' : 'l';
+        clearTimeout(slideTimer);
+        slideTimer = setTimeout(() => { delete main.dataset.slide; }, 450);
+      }
+      const nx = NEXT[view];
+      next.hidden = !nx;
+      if (nx) next.textContent = say('下一块：' + nx[1] + ' ›', '下一塊：' + nx[1] + ' ›');
       if (tabs) {
         tabs.hidden = view === 'home';
         for (const link of tabs.querySelectorAll('[data-tab]')) {
@@ -421,6 +441,142 @@
     }
     window.addEventListener('hashchange', () => applyView(true));
     applyView(false);
+  }
+
+  /* ---------- 3c. 左右划切换（设计稿：手指左右划也能换） ---------- */
+  if (main) {
+    const SWIPE = ['find', 'ling', 'listen', 'enjoy'];
+    const HASHES = {find: '#find', ling: '#lingqu', listen: '#listen', enjoy: '#enjoy'};
+    let tx = 0, ty = 0, tracking = false;
+    main.addEventListener('touchstart', event => {
+      const view = main.dataset.view;
+      tracking = view !== 'home' && event.touches.length === 1 && !event.target.closest('input, textarea, audio, .v7-sheet-backdrop');
+      if (tracking) { tx = event.touches[0].clientX; ty = event.touches[0].clientY; }
+    }, {passive: true});
+    main.addEventListener('touchend', event => {
+      if (!tracking) return;
+      tracking = false;
+      const dx = event.changedTouches[0].clientX - tx, dy = event.changedTouches[0].clientY - ty;
+      if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      const view = main.dataset.view === 'results' ? 'ling' : main.dataset.view;
+      const i = SWIPE.indexOf(view) + (dx < 0 ? 1 : -1);
+      if (i >= 0 && i < SWIPE.length) location.hash = HASHES[SWIPE[i]];
+    }, {passive: true});
+  }
+
+  /* ---------- 3c2. “领”：3 个问题、按“我是谁”看、三种帮法（只推荐先看哪几页，不判断资格） ---------- */
+  const quizOpen = $('#v7-quiz-open');
+  if (quizOpen) {
+    const pool = id => $('#v7-ling-pool [data-id="' + id + '"]');
+    const fill = (box, ids) => box.replaceChildren(...ids.map(pool).filter(Boolean).map(node => node.cloneNode(true)));
+    const quiz = $('#v7-quiz'), result = $('#v7-quiz-result'), list = $('#v7-quiz-list');
+    let answers = {};
+    const NEED = {
+      money: ['age-pension', 'concession-cards', 'nsw-seniors-card'],
+      health: ['medicare-safety-net', 'public-dental', 'nsw-spectacles'],
+      bills: ['nsw-energy-rebates', 'seniors-transport', 'nsw-seniors-card', 'concession-cards'],
+      help: ['support-at-home']
+    };
+    function recommend(a) {
+      let ids = [...NEED[a.need]];
+      if (a.need === 'help' && a.who === 'parent') ids.push('help-parents-home-care');
+      if (a.who === 'new') ids.unshift('parents-arrival', 'newly-arrived-waiting');
+      else if (a.time === 'short') ids.unshift('newly-arrived-waiting');
+      return [...new Set(ids)].slice(0, 5);
+    }
+    function resetQuiz() {
+      answers = {};
+      for (const q of quiz.querySelectorAll('.v7-q')) { q.hidden = q.dataset.q !== 'who'; for (const b of q.querySelectorAll('button')) b.removeAttribute('aria-pressed'); }
+      result.hidden = true;
+    }
+    quizOpen.addEventListener('click', () => {
+      const open = quiz.hidden;
+      quiz.hidden = !open;
+      quizOpen.setAttribute('aria-expanded', String(open));
+      if (open) { resetQuiz(); track('领-3个问题'); }
+    });
+    quiz.addEventListener('click', event => {
+      const button = event.target.closest('.v7-opts button');
+      if (!button) return;
+      const q = button.closest('.v7-q');
+      answers[q.dataset.q] = button.dataset.v;
+      for (const b of q.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b === button));
+      const order = ['who', 'time', 'need'];
+      const nextQ = order[order.indexOf(q.dataset.q) + 1];
+      if (nextQ) { const el = quiz.querySelector('[data-q="' + nextQ + '"]'); el.hidden = false; el.scrollIntoView({block: 'nearest', behavior: 'smooth'}); return; }
+      fill(list, recommend(answers));
+      result.hidden = false;
+      result.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+      track('领-3个问题-出结果', answers);
+    });
+    $('#v7-quiz-again').addEventListener('click', () => { resetQuiz(); quiz.scrollIntoView({block: 'start', behavior: 'smooth'}); });
+
+    const WHO = {
+      elder: ['age-pension', 'nsw-seniors-card', 'concession-cards', 'support-at-home'],
+      kids: ['child-care-subsidy', 'family-tax-benefit', 'preschool-nsw'],
+      health: ['medicare-safety-net', 'public-dental', 'nsw-spectacles', 'concession-cards'],
+      bills: ['nsw-energy-rebates', 'seniors-transport', 'concession-cards'],
+      parents: ['parents-arrival', 'newly-arrived-waiting'],
+      after: ['legal-planning', 'after-death', 'help-parents-plan-ahead']
+    };
+    const whoBox = $('#v7-who-result'), whoList = $('#v7-who-list'), whoTitle = $('#v7-who-title');
+    for (const button of document.querySelectorAll('.v7-who')) button.addEventListener('click', () => {
+      for (const b of document.querySelectorAll('.v7-who')) b.setAttribute('aria-pressed', String(b === button));
+      whoTitle.textContent = $('strong', button).textContent + say(' · 先看这几页', ' · 先看這幾頁');
+      fill(whoList, WHO[button.dataset.who]);
+      whoBox.hidden = false;
+      whoBox.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+      track('领-我是谁', {谁: button.dataset.who});
+    });
+    $('#v7-help-self').addEventListener('click', () => { $('#v7-ling-list-title').scrollIntoView({behavior: 'smooth', block: 'start'}); track('领-自己办'); });
+    const family = $('#v7-help-family');
+    family.addEventListener('click', async () => {
+      track('领-让子女帮办');
+      const url = new URL('index' + (hk ? '-hk' : '') + '.html#lingqu', location.href).href;
+      try {
+        if (navigator.share) { await navigator.share({title: document.title, url}); return; }
+        await navigator.clipboard.writeText(url);
+        $('small', family).textContent = say('已复制链接，发给家人就行', '已複製連結，發給家人就行');
+      } catch {}
+    });
+  }
+
+  /* ---------- 3d. “听”页的大播放卡：播放最新一期世界新闻 ---------- */
+  const newsPlay = $('#v7-news-play');
+  if (newsPlay) {
+    const fill = $('#v7-news-fill'), title = $('#v7-news-title'), text = $('#v7-news-text'), share = $('#v7-news-share');
+    const audio = new Audio();
+    let ready = false, shareUrl = '';
+    fetch('bulletin-data.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
+      audio.preload = 'metadata';
+      audio.src = d.audio;
+      ready = true;
+      title.textContent = say('第 ' + d.number + ' 期', '第 ' + d.number + ' 期');
+      const page = hk ? d.share.replace(/\.html$/, '-hk.html') : d.share;
+      text.href = page;
+      shareUrl = new URL(page, location.href).href;
+    }).catch(() => { newsPlay.disabled = true; });
+    audio.addEventListener('loadedmetadata', () => {
+      if (Number.isFinite(audio.duration)) title.textContent += ' · ' + say('约 ', '約 ') + Math.max(1, Math.round(audio.duration / 60)) + say(' 分钟', ' 分鐘');
+    });
+    audio.addEventListener('timeupdate', () => { if (audio.duration) fill.style.width = Math.min(100, audio.currentTime / audio.duration * 100) + '%'; });
+    const reset = () => { newsPlay.textContent = '▶'; newsPlay.setAttribute('aria-label', say('播放最新一期世界新闻', '播放最新一期世界新聞')); };
+    audio.addEventListener('ended', () => { reset(); fill.style.width = '0'; });
+    audio.addEventListener('pause', reset);
+    newsPlay.addEventListener('click', () => {
+      if (!ready) return;
+      if (audio.paused) { audio.play().then(() => { newsPlay.textContent = '❚❚'; newsPlay.setAttribute('aria-label', say('暂停', '暫停')); track('听-播放'); }).catch(() => {}); }
+      else audio.pause();
+    });
+    share.addEventListener('click', async () => {
+      if (!shareUrl) return;
+      track('听-发给朋友');
+      try {
+        if (navigator.share) { await navigator.share({title: document.title, url: shareUrl}); return; }
+        await navigator.clipboard.writeText(shareUrl);
+        share.textContent = say('已复制链接', '已複製連結');
+      } catch {}
+    });
   }
 
   /* ---------- 4. 点击统计（Umami 事件；页面上写好 data-umami-event 的不重复记） ---------- */
