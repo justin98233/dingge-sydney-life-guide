@@ -541,6 +541,24 @@
     });
   }
 
+  /* ---------- 3c3. “享”页：一两分钟乐一乐，页内直接播放（一次只播一条） ---------- */
+  const shorts = Array.from(document.querySelectorAll('.v7-short'));
+  if (shorts.length) {
+    const player = new Audio();
+    let current = null;
+    const setIcon = (button, playing) => { $('b', button).textContent = playing ? '❚❚' : '▶'; button.classList.toggle('is-playing', playing); };
+    const stopAll = () => { for (const b of shorts) setIcon(b, false); };
+    player.addEventListener('ended', () => { stopAll(); current = null; });
+    player.addEventListener('pause', () => stopAll());
+    player.addEventListener('error', () => { stopAll(); current = null; });
+    for (const button of shorts) button.addEventListener('click', () => {
+      if (current === button && !player.paused) { player.pause(); return; }
+      stopAll();
+      if (current !== button) { player.src = button.dataset.audio; current = button; }
+      player.play().then(() => { setIcon(button, true); track('享-播放', {集: button.dataset.title}); }).catch(() => { stopAll(); });
+    });
+  }
+
   /* ---------- 3d. “听”页的大播放卡：播放最新一期世界新闻 ---------- */
   const newsPlay = $('#v7-news-play');
   if (newsPlay) {
