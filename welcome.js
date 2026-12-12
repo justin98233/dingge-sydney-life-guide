@@ -14,8 +14,8 @@
   }, 1400);
   function reset() {
     button.setAttribute('aria-pressed', 'false');
-    button.setAttribute('aria-label', say('播放欢迎词', '播放歡迎詞'));
-    status.textContent = say('欢迎词', '歡迎詞');
+    button.setAttribute('aria-label', say('播放叮哥的话', '播放叮哥的話'));
+    status.textContent = say('点头像，听我说几句', '點頭像，聽我說幾句');
   }
   button.addEventListener('click', () => {
     clearTimeout(greetingTimer);
@@ -33,7 +33,7 @@
     void button.offsetWidth;
     button.classList.add('welcome-wave');
     button.setAttribute('aria-pressed', 'true');
-    button.setAttribute('aria-label', say('停止播放欢迎词', '停止播放歡迎詞'));
+    button.setAttribute('aria-label', say('停止播放叮哥的话', '停止播放叮哥的話'));
     status.textContent = say('再点一下停止', '再點一下停止');
     audio.currentTime = 0;
     // Manual playback stays directly within the tap event; never block page controls.

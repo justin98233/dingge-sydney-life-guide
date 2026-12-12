@@ -1,0 +1,435 @@
+'use strict';
+/* 首页改版（2026-12-12，第一批）：今日一句、换地方弹层＋搜索、上次找的、点击统计。
+   只做加法：地点／事情按钮仍由 app.js 管；这里不改它们的逻辑，只在外面加一层。 */
+(() => {
+  const hk = document.documentElement.lang === 'zh-Hant';
+  const say = (sc, tc) => hk ? tc : sc;
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const track = (name, data) => { try { if (window.umami && window.umami.track) window.umami.track(name, data); } catch {} };
+  const store = {
+    get(key, fallback) { try { const value = JSON.parse(localStorage.getItem(key)); return value == null ? fallback : value; } catch { return fallback; } },
+    set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} }
+  };
+
+  /* ---------- 1. 问候、温暖的话、天气卡与要闻卡（点一下翻页） ---------- */
+  const greetingEl = $('#v7-greeting');
+  const dayLine = $('#v7-dayline');
+  const warmEl = $('#v7-warm');
+  const flipWeather = $('#v7-flip-weather');
+  const flipNews = $('#v7-flip-news');
+  const flipHint = $('#v7-flip-hint');
+
+  function sydneyNow() {
+    try {
+      const parts = new Intl.DateTimeFormat('en-AU', {
+        timeZone: 'Australia/Sydney', hour: 'numeric', hourCycle: 'h23', month: 'numeric', day: 'numeric', weekday: 'short'
+      }).formatToParts(new Date());
+      const pick = type => parts.find(part => part.type === type)?.value;
+      const week = {Sun: '日', Mon: '一', Tue: '二', Wed: '三', Thu: '四', Fri: '五', Sat: '六'}[pick('weekday')];
+      return {hour: Number(pick('hour')) % 24, month: Number(pick('month')), day: Number(pick('day')), week};
+    } catch { return null; }
+  }
+  const now = sydneyNow();
+  if (now) {
+    if (dayLine) dayLine.textContent = now.month + '月' + now.day + '日 星期' + now.week;
+    if (greetingEl) greetingEl.textContent = now.hour < 12 ? '早上好！' : now.hour < 18 ? '下午好！' : '晚上好！';
+    try {
+      const lib = JSON.parse($('#v7-warm-data').textContent);
+      const season = [12, 1, 2].includes(now.month) ? 'summer' : now.month <= 5 ? 'autumn' : now.month <= 8 ? 'winter' : 'spring';
+      const extra = (now.week === '六' || now.week === '日') ? lib.weekend : now.week === '一' ? lib.monday : '';
+      warmEl.textContent = lib[season][now.day % lib[season].length] + extra;
+    } catch { warmEl.hidden = true; }
+  } else if (warmEl) warmEl.hidden = true;
+
+  // 翻页卡：只在点的时候翻，不自动轮播（老人读到一半不会被换走）
+  function makeFlip(el, initialPages) {
+    let pages = initialPages;
+    let index = 0;
+    const tag = $('.v7-flip-tag', el), text = $('.v7-flip-text', el), count = $('.v7-flip-count', el);
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function paint() {
+      const page = pages[index];
+      tag.textContent = page.tag;
+      tag.classList.toggle('v7-flip-tag-dark', !!page.dark);
+      text.replaceChildren(document.createTextNode(page.text));
+      if (page.href) {
+        const link = document.createElement('a');
+        link.href = page.href;
+        link.textContent = ' ' + say('去听 ›', '去聽 ›');
+        text.append(link);
+      }
+      count.textContent = pages.length > 1 ? (index + 1) + '/' + pages.length : '';
+    }
+    function next() {
+      if (pages.length < 2) return;
+      index = (index + 1) % pages.length;
+      if (still) { paint(); return; }
+      el.classList.add('v7-flipping');
+      setTimeout(paint, 250);
+      setTimeout(() => el.classList.remove('v7-flipping'), 520);
+    }
+    el.addEventListener('click', event => { if (!event.target.closest('a')) next(); });
+    el.addEventListener('keydown', event => {
+      if ((event.key === 'Enter' || event.key === ' ') && !event.target.closest('a')) { event.preventDefault(); next(); }
+    });
+    paint();
+    return {set(newPages) { pages = newPages; index = 0; paint(); }, get pages() { return pages; }};
+  }
+
+  const reminders = [
+    {tag: say('提醒', '提醒'), text: say('听不懂英语的电话，先打 131 450，请免费口译员帮您接通。', '聽不懂英語的電話，先打 131 450，請免費口譯員幫您接通。')},
+    {tag: say('提醒', '提醒'), text: say('遇到危险，先打 000。页面最下面有电话按钮。', '遇到危險，先打 000。頁面最下面有電話按鈕。')}
+  ];
+  const newsFlip = flipNews ? makeFlip(flipNews, reminders) : null;
+  if (flipNews) flipHint.hidden = false;
+
+  // 要闻：只放已发布的世界新闻联播（日期和期号来自 bulletin-archive.json），不自己编新闻
+  if (newsFlip) {
+    fetch('bulletin-archive.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : Promise.reject()).then(data => {
+      const cur = data.current;
+      if (!cur || !cur.date || !cur.number) return;
+      const [y, m, d] = cur.date.split('-');
+      const row = $('#v7-new-listen');
+      if (row) {
+        row.href = 'bulletin-audio-' + y + m + d + '-' + cur.number + (hk ? '-hk' : '') + '.html';
+        $('strong', row).textContent = say('世界新闻 第 ' + cur.number + ' 期', '世界新聞 第 ' + cur.number + ' 期');
+      }
+      newsFlip.set([{
+        tag: say('要闻', '要聞'), dark: true,
+        text: say('世界新闻联播第 ' + cur.number + ' 期（' + Number(m) + '月' + Number(d) + '日）已更新。', '世界新聞聯播第 ' + cur.number + ' 期（' + Number(m) + '月' + Number(d) + '日）已更新。'),
+        href: 'bulletin-audio-' + y + m + d + '-' + cur.number + (hk ? '-hk' : '') + '.html'
+      }, ...reminders]);
+    }).catch(() => {});
+  }
+
+  // 天气（Open-Meteo，悉尼，免费免 key）：今天、明天、后天三页；取不到整张卡不显示
+  const weatherWord = code => {
+    if (code === 0) return '晴';
+    if (code === 1) return say('大致晴', '大致晴');
+    if (code === 2) return say('多云', '多雲');
+    if (code === 3) return say('阴', '陰');
+    if (code === 45 || code === 48) return say('有雾', '有霧');
+    if (code >= 51 && code <= 57) return '毛毛雨';
+    if (code >= 80 && code <= 82) return say('阵雨', '陣雨');
+    if (code >= 61 && code <= 67) return '下雨';
+    if ((code >= 71 && code <= 77) || code === 85 || code === 86) return '有雪';
+    if (code >= 95) return '雷雨';
+    return '';
+  };
+  const rainy = code => (code >= 51 && code <= 67) || (code >= 80 && code <= 82) || code >= 95;
+  // 提醒只用固定句子＋天气数字，不让 AI 自由写（见《今日问候自动化》）
+  function reminder(d) {
+    if (d.rainProb >= 50 || rainy(d.code)) return say('可能下雨，带把伞，路滑慢走。', '可能下雨，帶把傘，路滑慢走。');
+    if (d.max >= 30) return say('天很热，多喝水，中午少出门。', '天很熱，多喝水，中午少出門。');
+    if (d.wind >= 40) return say('风大，出门注意安全。', '風大，出門注意安全。');
+    if (d.min <= 10) return say('偏冷，早晚记得加衣服。', '偏冷，早晚記得加衣服。');
+    if (d.uv >= 8) return say('太阳毒，出门戴帽子。', '太陽毒，出門戴帽子。');
+    return say('天气不错，出门走走，晒晒太阳。', '天氣不錯，出門走走，晒晒太陽。');
+  }
+  async function loadWeather() {
+    const cacheKey = 'dingge-v7-weather3';
+    const cached = store.get(cacheKey, null);
+    const stamp = Date.now();
+    if (cached && stamp - cached.t < 30 * 60 * 1000 && cached.day === (now ? now.day : '')) return cached.d;
+    const url = 'https://api.open-meteo.com/v1/forecast?latitude=-33.8688&longitude=151.2093'
+      + '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max,wind_speed_10m_max'
+      + '&timezone=Australia%2FSydney&forecast_days=3';
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 6000);
+    try {
+      const response = await fetch(url, {signal: controller.signal});
+      if (!response.ok) throw new Error('weather ' + response.status);
+      const daily = (await response.json()).daily;
+      const days = [0, 1, 2].map(i => ({
+        code: daily.weather_code[i], max: Math.round(daily.temperature_2m_max[i]), min: Math.round(daily.temperature_2m_min[i]),
+        rainProb: daily.precipitation_probability_max[i] ?? 0, uv: daily.uv_index_max[i] ?? 0, wind: daily.wind_speed_10m_max[i] ?? 0
+      }));
+      if (!days.every(d => [d.code, d.max, d.min].every(Number.isFinite))) throw new Error('weather data');
+      store.set(cacheKey, {t: stamp, day: now ? now.day : '', d: days});
+      return days;
+    } finally { clearTimeout(timer); }
+  }
+  if (flipWeather && now) {
+    loadWeather().then(days => {
+      const labels = [say('今天', '今天'), say('明天', '明天'), say('后天', '後天')];
+      const pages = days.map((d, i) => ({
+        tag: labels[i],
+        text: say('悉尼 ', '悉尼 ') + d.min + '–' + d.max + '° ' + weatherWord(d.code) + say('。', '。') + reminder(d)
+      }));
+      makeFlip(flipWeather, pages);
+      flipWeather.hidden = false;
+      flipHint.hidden = false;
+    }).catch(() => { /* 取不到天气：这张卡不显示，不留空框 */ });
+  }
+
+
+  /* ---------- 1b. 点头像：今日一句语音（富叔，固定模板的片段按日期和天气接起来播） ---------- */
+  const avatar = $('#welcome-play');
+  const avatarStatus = $('#welcome-status');
+  if (avatar && avatarStatus && now) {
+    const idleText = say('点头像，听我说几句', '點頭像，聽我說幾句');
+    const player = new Audio();      // 整段只用一个播放器：手机上点一下之后，后面几段才能接着播
+    let list = [];
+    let step = 0;
+    let running = false;
+    let waitingWeather = false;
+    let pendingWeather = false;
+    let token = 0;
+    const pad = n => String(n).padStart(2, '0');
+    const wxKey = code => code === 0 ? 'clear' : code === 1 ? 'mostly' : code === 2 ? 'cloudy' : (code === 45 || code === 48) ? 'fog'
+      : (code >= 51 && code <= 57) ? 'drizzle' : (code >= 80 && code <= 82) ? 'showers' : (code >= 61 && code <= 67) ? 'rain' : code >= 95 ? 'storm' : 'overcast';
+    const tipKey = d => (d.rainProb >= 50 || rainy(d.code)) ? 'rain' : d.max >= 30 ? 'hot' : d.wind >= 40 ? 'wind' : d.min <= 10 ? 'cold' : d.uv >= 8 ? 'uv' : 'fine';
+    const clip = key => 'daily/' + key + '.mp3';
+    function ui(on) {
+      avatar.setAttribute('aria-pressed', on ? 'true' : 'false');
+      avatar.setAttribute('aria-label', on ? say('停止播放叮哥的话', '停止播放叮哥的話') : say('播放叮哥的话', '播放叮哥的話'));
+      avatarStatus.textContent = on ? say('再点一下停止', '再點一下停止') : idleText;
+    }
+    function stop() {
+      token++; running = false; waitingWeather = false; pendingWeather = false; player.pause(); ui(false);
+    }
+    function playNext(my) {
+      if (my !== token) return;
+      if (step >= list.length) { if (pendingWeather) { waitingWeather = true; return; } stop(); return; }
+      player.src = list[step++];
+      player.play().catch(() => failAndFallback(my));
+    }
+    function failAndFallback(my) {
+      if (my !== token) return;
+      // 片段读不出来：退回原来的欢迎词，不让点头像没反应
+      const old = $('#welcome-audio');
+      stop();
+      if (old) { avatarStatus.textContent = say('声音未加载，请稍后再试', '聲音未載入，請稍後再試'); }
+    }
+    player.addEventListener('ended', () => playNext(token));
+    player.addEventListener('error', () => failAndFallback(token));
+    document.addEventListener('click', event => {
+      if (!event.target.closest('#welcome-play')) return;
+      event.stopImmediatePropagation();
+      event.preventDefault();
+      if (running) { stop(); return; }
+      running = true;
+      const my = ++token;
+      ui(true);
+      avatar.classList.remove('welcome-wave'); void avatar.offsetWidth; avatar.classList.add('welcome-wave');
+      document.dispatchEvent(new Event('dingge:welcome-play'));
+      // 先同步放第一段（日期），保证在点击这一下里开始播；天气的片段等取到了再接上
+      list = [clip('date-' + pad(now.month) + pad(now.day)), clip('week-' + '日一二三四五六'.indexOf(now.week))];
+      step = 0;
+      const weatherClips = loadWeather().then(days => {
+        const d = days[0];
+        return [clip('wx-' + wxKey(d.code)), clip('max-' + Math.max(-5, Math.min(50, d.max))), clip('tip-' + tipKey(d)), clip('close')];
+      }).catch(() => [clip('close')]);
+      pendingWeather = true;
+      playNext(my);
+      weatherClips.then(more => {
+        if (my !== token) return;
+        list = list.concat(more);
+        pendingWeather = false;
+        if (waitingWeather) { waitingWeather = false; playNext(my); }
+      });
+    }, true);
+    avatar.addEventListener('animationend', () => avatar.classList.remove('welcome-wave'));
+    document.addEventListener('visibilitychange', () => { if (document.hidden && running) stop(); });
+  }
+
+  /* ---------- 2. 换地方弹层＋搜索 ---------- */
+  const sheet = $('#v7-sheet');
+  if (sheet) {
+    const openButton = $('#v7-place-open');
+    const closeButton = $('#v7-sheet-close');
+    const input = $('#v7-place-search');
+    const note = $('#v7-place-note');
+    const moreDetails = $('#more-places');
+    const nameEl = $('#v7-place-name');
+    const tiles = Array.from(sheet.querySelectorAll('[data-place]'));
+    let pendingTask = null;
+    let opener = null;
+
+    // 每个地点能搜到的别名和邮编（邮编是公开信息；没有自己按钮的郊区并到所属大区）
+    const EXTRA = {
+      chatswood: '2067 chatswood 车士活 車士活 北岸',
+      'ryde-eastwood': '2122 2112 2113 2114 eastwood ryde marsfield macquarie denistone 伊士活 莱德 萊德',
+      'georges-river': '2220 2217 2209 2222 2218 2221 hurstville kogarah beverly penshurst allawah carss 好市围 好市圍 乔治河 喬治河',
+      'inner-west': '2134 burwood 宝活 寶活 内西 內西',
+      city: '2000 sydney cbd haymarket 市中心 禧市',
+      west: '2150 2154 2166 2144 parramatta castle cabramatta auburn 西区 西區',
+      epping: '2121', carlingford: '2118', strathfield: '2135', campsie: '2194', ashfield: '2131', rhodes: '2138',
+      haymarket: '2000', parramatta: '2150', 'castle-hill': '2154', cabramatta: '2166', ryde: '2112', auburn: '2144'
+    };
+    const haystack = new Map(tiles.map(tile => [tile, (tile.textContent + ' ' + (tile.dataset.mapPlace || '') + ' ' + (tile.dataset.guideName || '') + ' ' + (EXTRA[tile.dataset.place] || '')).toLowerCase()]));
+
+    function filterTiles() {
+      const words = input.value.toLowerCase().split(/[\s,，、]+/).filter(Boolean);
+      let shown = 0;
+      let shownInMore = 0;
+      for (const tile of tiles) {
+        const match = !words.length || words.every(word => haystack.get(tile).includes(word));
+        tile.hidden = !match;
+        if (match) { shown++; if (moreDetails.contains(tile)) shownInMore++; }
+      }
+      if (words.length && !shown) {
+        for (const tile of tiles) tile.hidden = false;
+        note.textContent = say('这一带还没收录，先选附近的。', '這一帶還沒收錄，先選附近的。');
+      } else {
+        note.textContent = '';
+        if (words.length && shownInMore) moreDetails.open = true;
+      }
+    }
+    input.addEventListener('input', filterTiles);
+
+    function labelOf(tile) { return tile ? tile.querySelector('span').textContent : ''; }
+    const pressed = () => sheet.querySelector('[data-place][aria-pressed="true"]');
+    function syncBar() {
+      const tile = pressed();
+      nameEl.textContent = tile ? labelOf(tile) : say('还没选', '還沒選');
+      openButton.textContent = (tile ? say('换地方', '換地方') : say('选地方', '選地方')) + ' ›';
+      renderRecent();
+    }
+    new MutationObserver(syncBar).observe(sheet, {subtree: true, attributes: true, attributeFilter: ['aria-pressed']});
+
+    function trapKeys(event) {
+      if (event.key === 'Escape') { closeSheet(); return; }
+      if (event.key !== 'Tab') return;
+      const focusable = Array.from(sheet.querySelectorAll('button, input, summary, a[href]')).filter(el => !el.hidden && el.offsetParent !== null);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
+    function openSheet(fromButton, message) {
+      opener = fromButton || openButton;
+      input.value = '';
+      filterTiles();
+      note.textContent = message || '';
+      sheet.hidden = false;
+      document.documentElement.classList.add('v7-sheet-open');
+      document.addEventListener('keydown', trapKeys);
+      $('#v7-sheet-title').focus();
+    }
+    function closeSheet() {
+      sheet.hidden = true;
+      document.documentElement.classList.remove('v7-sheet-open');
+      document.removeEventListener('keydown', trapKeys);
+      pendingTask = null;
+      if (opener) opener.focus({preventScroll: true});
+    }
+    openButton.addEventListener('click', () => openSheet(openButton));
+    closeButton.addEventListener('click', closeSheet);
+    sheet.addEventListener('click', event => { if (event.target === sheet) closeSheet(); });
+
+    // 选好地点后自动关掉；如果是因为点了某件事才弹出来的，选完接着帮他找
+    sheet.addEventListener('click', event => {
+      if (!event.target.closest('[data-place]')) return;
+      const task = pendingTask;
+      pendingTask = null;
+      sheet.hidden = true;
+      document.documentElement.classList.remove('v7-sheet-open');
+      document.removeEventListener('keydown', trapKeys);
+      if (task) task.click();
+      else openButton.focus({preventScroll: true});
+    });
+
+    // 没选地点就点了“事情”：弹出地点选择，不再只是一行小字
+    document.addEventListener('click', event => {
+      const task = event.target.closest('[data-ai-task]');
+      if (!task || pressed()) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      openSheet(task, say('先选您在哪一带，再帮您找。', '先選您在哪一帶，再幫您找。'));
+      pendingTask = task;
+    }, true);
+
+    /* ---------- 3. 上次找的（最近 3 次，只存在本机） ---------- */
+    const recentKey = 'dingge-v7-recent';
+    const recentBox = $('#v7-recent');
+    const recentList = $('#v7-recent-list');
+    function renderRecent() {
+      if (!recentBox) return;
+      const rows = store.get(recentKey, []).filter(row => row && $('[data-place="' + row.p + '"]', sheet) && $('[data-ai-task="' + row.t + '"]'));
+      recentList.replaceChildren(...rows.map(row => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'v7-chip';
+        button.dataset.p = row.p;
+        button.dataset.t = row.t;
+        button.textContent = '↺ ' + labelOf($('[data-place="' + row.p + '"]', sheet)) + '·' + $('[data-ai-task="' + row.t + '"]').textContent.trim();
+        return button;
+      }));
+      recentBox.hidden = !rows.length;
+    }
+    document.addEventListener('click', event => {
+      const task = event.target.closest('[data-ai-task]');
+      const tile = pressed();
+      if (!task || !tile) return;
+      const rows = store.get(recentKey, []).filter(row => !(row.p === tile.dataset.place && row.t === task.dataset.aiTask));
+      rows.unshift({p: tile.dataset.place, t: task.dataset.aiTask});
+      store.set(recentKey, rows.slice(0, 3));
+      renderRecent();
+      track('找事情', {地点: tile.dataset.place, 事情: task.dataset.aiTask});
+    });
+    recentList.addEventListener('click', event => {
+      const chip = event.target.closest('.v7-chip');
+      if (!chip) return;
+      const tile = $('[data-place="' + chip.dataset.p + '"]', sheet);
+      if (tile && !(pressed() && pressed() === tile)) tile.click();
+      const task = $('[data-ai-task="' + chip.dataset.t + '"]');
+      if (task) task.click();
+      track('上次找的');
+    });
+
+    window.addEventListener('load', syncBar);
+    syncBar();
+  }
+
+  /* ---------- 3b. 首页／进门视图：首页只放问候、合作位、四扇门、今天有什么新的、有事打这里；
+     点进某一扇门，才显示对应的老内容，顶上出现横向目录 ---------- */
+  const main = $('main.guide-home');
+  if (main) {
+    const groups = {
+      find: ['#v7-find', '#finder-answer', '.guide-home>.other-search', '.guide-home>a.orange-entry', '#family'],
+      listen: ['#dingge-bulletin', '.guide-home>.program-reminder-entry', '.guide-home>.happy-time-entry'],
+      results: ['.guide-home>.guide-results']
+    };
+    for (const [name, selectors] of Object.entries(groups)) {
+      for (const el of document.querySelectorAll(selectors.join(','))) el.classList.add('v7-grp-' + name);
+    }
+    const tabs = $('#v7-tabs');
+    const appViews = ['events', 'benefits', 'health', 'care', 'travel', 'services', 'contacts', 'faq', 'saved'];
+    const viewOf = hash => {
+      const h = hash.replace(/^#/, '');
+      if (!h) return 'home';
+      if (['find', 'v7-find', 'finder', 'family', 'ai-help', 'search'].includes(h)) return 'find';
+      if (h === 'lingqu') return 'ling';
+      if (['listen', 'dingge-bulletin', 'bulletin'].includes(h)) return 'listen';
+      if (appViews.includes(h)) return 'results';
+      return 'home';
+    };
+    function applyView(scroll) {
+      const view = viewOf(location.hash);
+      main.dataset.view = view;
+      if (tabs) {
+        tabs.hidden = view === 'home';
+        for (const link of tabs.querySelectorAll('[data-tab]')) {
+          const current = view === 'results' && location.hash === '#benefits' ? 'ling' : view;
+          if (link.dataset.tab === current) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
+        }
+      }
+      if (location.hash === '#family') { const family = $('#family'); if (family) family.open = true; }
+      if (scroll) window.scrollTo(0, 0);
+    }
+    window.addEventListener('hashchange', () => applyView(true));
+    applyView(false);
+  }
+
+  /* ---------- 4. 点击统计（Umami 事件；页面上写好 data-umami-event 的不重复记） ---------- */
+  document.addEventListener('dingge:welcome-play', () => track('今日一句播放'));
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href]');
+    if (!link || link.dataset.umamiEvent) return;
+    const href = link.getAttribute('href') || '';
+    if (/^tel:/i.test(href)) track('打电话', {号码: href.slice(4)});
+    else if (/google\.[a-z.]+\/maps|maps\.apple\.com|\/maps\//i.test(href)) track('怎么去');
+  });
+})();

@@ -1,0 +1,241 @@
+/* 首页改版 第一批（2026-12-12）。颜色沿用 header-v4.css：鲜橙 #F45B0A、米白 #FFF9F0、深棕 #4B2C1C/#6E3A1C，宋体标题。
+   文字用 rem，这样“大字”按钮（根字号放大）对它们也有效。 */
+:root{--v7-orange:#F45B0A;--v7-orange-d:#B64003;--v7-brown:#4B2C1C;--v7-brown2:#6E3A1C;--v7-cream:#FFF9F0;--v7-peach:#FDEEDC;--v7-line:#E6D3BA;--v7-edge:#D9C3A5}
+.guide-home{font-size:1rem}
+
+/* 凸起：白卡片底部 3px 阴影；橙色按钮深橙阴影；按下下沉 */
+.v7-card{background:#fff;border:1px solid var(--v7-line);border-radius:16px;box-shadow:0 3px 0 var(--v7-edge)}
+.v7-btn{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:56px;padding:.6rem 1rem;border:0;border-radius:14px;background:var(--v7-orange);color:#fff;font:inherit;font-weight:800;font-size:1.15rem;text-decoration:none;box-shadow:0 4px 0 var(--v7-orange-d);cursor:pointer;transition:transform .12s,box-shadow .12s}
+.v7-btn:active,.v7-card-press:active{transform:translateY(3px);box-shadow:0 1px 0 var(--v7-orange-d)}
+.v7-card-press{transition:transform .12s,box-shadow .12s}
+.v7-card-press:active{box-shadow:0 0 0 var(--v7-edge)}
+@media(prefers-reduced-motion:reduce){.v7-btn,.v7-card-press{transition:none}}
+
+/* 问候区 */
+.v7-hero{margin:10px 0 12px;padding:16px 14px 14px;background:var(--v7-peach);border:1px solid #F0D9BC;border-radius:22px;color:var(--v7-brown)}
+.v7-hero-top{display:flex;align-items:center;gap:14px}
+.v7-avatar{position:relative;flex:none;width:92px;height:92px;padding:0;margin:0;border:0;border-radius:50%;background:none;cursor:pointer;overflow:visible}
+.v7-avatar img{display:block;width:100%;height:100%;box-sizing:border-box;border:3px solid var(--v7-orange);border-radius:50%;object-fit:cover;background:#fff}
+.v7-play{position:absolute;right:-3px;bottom:-1px;display:grid;place-items:center;width:32px;height:32px;border:2px solid var(--v7-peach);border-radius:50%;background:var(--v7-orange);color:#fff;font-size:.8rem;line-height:1;box-shadow:0 2px 0 var(--v7-orange-d)}
+.v7-play::before{content:"▶";margin-left:2px}
+.v7-avatar[aria-pressed=true] .v7-play::before{content:"■";margin-left:0}
+.v7-avatar:focus-visible{outline:3px solid var(--v7-brown);outline-offset:4px}
+.v7-avatar.welcome-wave{animation:welcome-wave .7s ease-in-out 1}
+.v7-hero-text{min-width:0;flex:1}
+.v7-dayline{margin:0 0 10px;font-size:1rem;font-weight:700;letter-spacing:0;line-height:1.4;color:var(--v7-brown2)}
+.v7-hero h1{margin:0;font:800 clamp(2rem,9vw,2.5rem)/1.15 "Songti SC","Songti TC","STSong",serif;color:var(--v7-brown);letter-spacing:.02em}
+.v7-hero #welcome-status{display:block;margin-top:4px;font-size:1.02rem;line-height:1.4;font-weight:700;color:#C2410C}
+.v7-tip{display:flex;align-items:flex-start;gap:10px;margin:14px 0 0;padding:12px 14px;font-size:1.1rem;line-height:1.55;color:var(--v7-brown)}
+.v7-tip-tag{flex:none;margin-top:2px;padding:1px 10px;border-radius:8px;background:#FBD9BC;color:#B64003;font-size:.95rem;font-weight:800}
+
+/* 合作位（公益版） */
+.v7-partner{margin:0 0 14px}
+.v7-partner-card{display:flex;align-items:center;gap:10px;padding:10px 12px;color:var(--v7-brown);text-decoration:none}
+.v7-partner-tag{flex:none;padding:2px 9px;border-radius:8px;background:#EBDCC4;color:var(--v7-brown2);font-size:.9rem;font-weight:800;white-space:nowrap}
+.v7-partner-text{flex:1;min-width:0}
+.v7-partner-text strong{display:block;font-size:1.06rem;line-height:1.35}
+.v7-partner-text small{display:block;font-size:.95rem;line-height:1.4;color:#6B4A36}
+.v7-partner-go{flex:none;font-size:1rem;font-weight:800;color:var(--v7-orange-d)}
+.v7-partner-join{display:block;margin:6px 4px 0;text-align:right;font-size:1rem;line-height:1.6;color:#7A5640;text-decoration:none}
+.v7-partner-join:hover{text-decoration:underline}
+
+/* 我在：××　换地方 */
+.v7-placebar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;padding:8px 8px 8px 14px;font-size:1.1rem;color:var(--v7-brown)}
+.v7-placebar b{font-size:1.25rem;font-weight:800;margin-left:.15em}
+.v7-placebar button{flex:none;min-height:44px;padding:0 16px;border:2px solid var(--v7-orange);border-radius:12px;background:var(--v7-cream);color:var(--v7-orange-d);font:inherit;font-size:1.05rem;font-weight:800;box-shadow:0 3px 0 #E7B28F;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.v7-placebar button:active{transform:translateY(2px);box-shadow:0 1px 0 #E7B28F}
+.v7-recent{margin:0 0 8px;font-size:1rem;color:var(--v7-brown2)}
+.v7-recent>span{display:block;margin:0 0 4px;font-weight:700}
+.v7-recent-list{display:flex;flex-wrap:wrap;gap:8px}
+.tile-finder .v7-chip{min-height:44px;padding:4px 14px;border:1px solid var(--v7-line);border-radius:999px;background:#fff;color:var(--v7-brown);font:inherit;font-size:1.02rem;font-weight:700;box-shadow:0 3px 0 var(--v7-edge);cursor:pointer}
+.tile-finder .v7-chip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--v7-edge)}
+.tile-finder .v7-step{margin:.55rem 0 .35rem;font-size:1.25rem}
+
+/* 换地方弹层 */
+html.v7-sheet-open{overflow:hidden}
+.v7-sheet-backdrop{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(46,28,16,.55)}
+.v7-sheet{box-sizing:border-box;width:100%;max-width:560px;max-height:88vh;overflow:auto;padding:14px 14px 22px;border-radius:22px 22px 0 0;background:var(--v7-cream);color:var(--v7-brown);box-shadow:0 -6px 24px rgba(46,28,16,.25)}
+.v7-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.v7-sheet-head h2{margin:0;font:800 1.45rem/1.3 "Songti SC","Songti TC","STSong",serif}
+.v7-sheet-head h2:focus{outline:0}
+.v7-sheet-head button{min-height:44px;padding:0 16px;border:1px solid var(--v7-line);border-radius:12px;background:#fff;color:var(--v7-brown);font:inherit;font-size:1.05rem;font-weight:700;box-shadow:0 3px 0 var(--v7-edge);cursor:pointer}
+.v7-sheet input[type=search]{box-sizing:border-box;width:100%;height:60px;padding:0 16px;border:2px solid var(--v7-edge);border-radius:14px;background:#fff;color:var(--v7-brown);font:inherit;font-size:1.15rem}
+.v7-sheet input[type=search]:focus{outline:3px solid #F9C39C;border-color:var(--v7-orange)}
+.v7-place-note{min-height:1.4em;margin:8px 2px;font-size:1.02rem;font-weight:700;color:#B64003}
+.v7-place-note:empty{display:none}
+.v7-sheet .place-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.v7-sheet .place-tiles button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:58px;padding:4px 2px;border:1px solid #C5B49E;border-radius:12px;background:#fff;color:var(--v7-brown);font:inherit;font-weight:700;line-height:1.25;box-shadow:0 3px 0 #D3BC9C;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.v7-sheet .place-tiles button small{font-size:.8rem;font-weight:600;overflow-wrap:anywhere}
+.v7-sheet .place-tiles button:active{transform:translateY(2px);box-shadow:0 1px 0 #D3BC9C}
+.v7-sheet .place-tiles [aria-pressed=true]{background:#5A3C27;color:#FFF8EB;border-color:#5A3C27;box-shadow:0 3px 0 #2E1C10}
+.v7-sheet [data-place][hidden]{display:none}
+.v7-sheet .finder-more-choices{margin-top:12px}
+.v7-sheet .finder-more-choices summary{font-size:1.05rem;font-weight:700;color:var(--v7-brown2)}
+
+/* 有事打这里 */
+.v7-sos{margin:14px 0 12px;padding:14px;background:#fff;border:1px solid var(--v7-line);border-radius:18px;box-shadow:0 3px 0 var(--v7-edge);color:var(--v7-brown)}
+.v7-sos h2{margin:0 0 10px;font:800 1.35rem/1.3 "Songti SC","Songti TC","STSong",serif}
+.v7-call{display:flex;align-items:center;gap:14px;box-sizing:border-box;min-height:68px;margin-top:10px;padding:8px 16px;border-radius:14px;color:#fff;text-decoration:none;transition:transform .12s,box-shadow .12s}
+.v7-call b{flex:none;min-width:5.2rem;font:800 1.9rem/1 "PingFang SC",sans-serif;letter-spacing:.02em}
+.v7-call span{font-size:1.08rem;line-height:1.4;font-weight:700}
+.v7-call-000{background:#C62828;box-shadow:0 4px 0 #8E1B1B}
+.v7-call-131{background:var(--v7-orange);box-shadow:0 4px 0 var(--v7-orange-d)}
+.v7-call:active{transform:translateY(3px)}
+.v7-call-000:active{box-shadow:0 1px 0 #8E1B1B}.v7-call-131:active{box-shadow:0 1px 0 var(--v7-orange-d)}
+.v7-sos p{margin:10px 2px 0;font-size:1rem;line-height:1.5;color:#6B4A36}
+
+/* 合作页 */
+.partner-page{max-width:640px;margin:0 auto;padding:6px 14px 30px;color:var(--v7-brown);font-size:1.08rem;line-height:1.7}
+.partner-page .back{margin:6px 0 12px}
+.partner-page h1{margin:0 0 10px;font:800 clamp(1.7rem,7.4vw,2.2rem)/1.3 "Songti SC","Songti TC","STSong",serif;color:var(--v7-brown)}
+.partner-page h2{margin:0 0 8px;font:800 1.35rem/1.35 "Songti SC","Songti TC","STSong",serif}
+.partner-page section{margin:16px 0}
+.partner-page ul{margin:6px 0;padding-left:1.3em}
+.partner-page .partner-points{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.partner-points li{padding:12px 14px;font-weight:700}
+.partner-points small{display:block;font-weight:400;font-size:1rem;color:#6B4A36}
+.partner-ok,.partner-no{padding:12px 14px;border-radius:14px}
+.partner-ok{background:#fff;border:1px solid var(--v7-line);box-shadow:0 3px 0 var(--v7-edge)}
+.partner-no{margin-top:10px;background:#F6E7E3;border:1px solid #E4C2BA;color:#7A2A1C}
+.partner-dark{padding:16px;border-radius:18px;background:var(--v7-brown);color:#FFF3E2}
+.partner-dark h2{color:#FFD9B0}
+.partner-dark p{margin:0}
+.partner-contact .v7-btn{margin:12px 0 8px}
+.partner-contact small{display:block;font-size:1rem;line-height:1.6;color:#6B4A36}
+
+@media(max-width:360px){.v7-hero-top{gap:10px}.v7-avatar{width:78px;height:78px}.v7-partner-go{display:none}}
+
+/* ===== 按设计稿 V1 重做（2026-12-12 第二轮） ===== */
+/* 头部：小橙叮＋站名，繁體／大字靠右，不要山水横幅 */
+body.home-v7 .art-banner{display:none}
+body.home-v7>header{display:flex!important;flex-direction:row!important;flex-wrap:nowrap;align-items:center;gap:10px;padding:10px 2px 4px!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+body.home-v7>header .brand-logo{flex:none;width:60px!important;height:60px!important;translate:0 0!important;transform:none!important}
+body.home-v7>header .brand{flex:1;min-width:0;width:auto!important;justify-content:flex-start!important;translate:0 0!important;font-size:1.2rem!important}
+body.home-v7>header .brand .wordmark{display:block;width:100%;max-width:190px;height:auto}
+body.home-v7>header .options{flex:none;margin:0!important;translate:0 0!important;gap:0}
+body.home-v7>header .options a,body.home-v7>header .options button{font-size:1.02rem!important;color:var(--v7-brown2)!important;padding:0 8px!important;min-width:0!important}
+
+/* 问候卡 */
+.v7-hero{margin:6px 0 12px;padding:16px 14px 12px}
+.v7-dayline{margin:0 0 2px;font:400 1.05rem/1.4 "Kaiti SC","Kaiti TC",STKaiti,KaiTi,"Songti SC",serif;color:var(--v7-brown2);letter-spacing:.04em}
+.v7-hero h1{font-weight:500;font-size:clamp(2.1rem,9.5vw,2.6rem)}
+.v7-hero #welcome-status{font-family:"Kaiti SC","Kaiti TC",STKaiti,KaiTi,serif;font-weight:700;font-size:1.1rem}
+.v7-warm{margin:12px 2px 12px;font:400 1.22rem/1.85 "Kaiti SC","Kaiti TC",STKaiti,KaiTi,"Songti SC",serif;color:var(--v7-brown);letter-spacing:.03em}
+.v7-flip{display:flex;align-items:flex-start;gap:12px;margin:0 0 10px;padding:12px 14px;font-size:1.1rem;line-height:1.55;color:var(--v7-brown);cursor:pointer;transition:transform .25s}
+.v7-flip-tag{flex:none;margin-top:2px;padding:1px 10px;border-radius:8px;background:#FBD9BC;color:#B64003;font-size:.98rem;font-weight:800;white-space:nowrap}
+.v7-flip-tag-dark{background:var(--v7-brown);color:#FFF3E2}
+.v7-flip-text{flex:1;min-width:0;font-family:"Kaiti SC","Kaiti TC",STKaiti,KaiTi,"Songti SC",serif;font-size:1.12rem}
+.v7-flip-text a{color:var(--v7-orange-d);font-weight:800;white-space:nowrap}
+.v7-flip-count{flex:none;font-size:.95rem;color:#8B7560}
+.v7-flip:focus-visible{outline:3px solid var(--v7-brown);outline-offset:3px}
+.v7-flip.v7-flipping{animation:v7-flip .5s ease-in-out}
+@keyframes v7-flip{0%{transform:perspective(600px) rotateX(0)}50%{transform:perspective(600px) rotateX(90deg)}100%{transform:perspective(600px) rotateX(0)}}
+.v7-flip-hint{margin:0 4px;text-align:right;font-size:1rem;color:#8B7560;letter-spacing:.04em}
+@media(prefers-reduced-motion:reduce){.v7-flip.v7-flipping{animation:none}}
+
+/* 合作位（设计稿一行样式） */
+.v7-partner-card{display:flex;align-items:center;gap:10px;padding:8px 10px}
+.v7-thumb{flex:none;width:52px;height:52px;border-radius:12px;background:repeating-linear-gradient(135deg,#F2E4CF 0 8px,#F9F0E2 8px 16px)}
+.v7-partner-name{flex:1;min-width:0;font-size:1.05rem;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v7-sample{flex:none;padding:1px 8px;border:1.5px dashed var(--v7-orange-d);border-radius:8px;color:var(--v7-orange-d);font-size:.92rem;font-weight:700}
+.v7-partner-cap{margin:6px 4px 0;text-align:right;font-size:.95rem;line-height:1.6;color:#7A5640}
+.v7-partner-cap a{color:#7A5640}
+
+/* 四扇门 */
+.v7-doors{margin:0 0 14px}
+.v7-doors-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 2px 10px}
+.v7-doors-head h2{margin:0;font:800 1.55rem/1.3 "Songti SC","Songti TC","STSong",serif;color:var(--v7-brown)}
+.v7-doors-head span{font-size:1rem;color:#7A5640}
+.v7-doors-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.v7-door{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:12px;color:var(--v7-brown);text-decoration:none;border-radius:20px}
+.v7-door-mark{display:grid;place-items:center;width:62px;height:62px;border-radius:16px;background:var(--v7-orange);color:#fff;font:900 2.3rem/1 "Songti SC","Songti TC","STSong",serif;box-shadow:0 3px 0 var(--v7-orange-d)}
+.v7-door-text strong{display:block;font-size:1.2rem;line-height:1.3}
+.v7-door-text small{display:block;font-size:.95rem;line-height:1.4;color:#6B4A36}
+
+/* 页面下半部分的旧条目：统一成米白凸起卡片，不再是绿色 */
+body.home-v7 .tile-finder{background:#fff;border:1px solid var(--v7-line);border-radius:18px;box-shadow:0 3px 0 var(--v7-edge)}
+body.home-v7 .guide-home>.compact,body.home-v7 .guide-home>.other-search,body.home-v7 .guide-home>#dingge-bulletin,body.home-v7 .guide-home>.happy-time-entry,body.home-v7 .guide-home>.program-reminder-entry,body.home-v7 .guide-home>details.compact,body.home-v7 .guide-home>a.compact{background:#fff!important;border:1px solid var(--v7-line)!important;border-radius:16px!important;box-shadow:0 3px 0 var(--v7-edge)!important;color:var(--v7-brown)!important}
+body.home-v7 .guide-home>.compact summary,body.home-v7 .guide-home>.compact strong,body.home-v7 .guide-home>.compact a,body.home-v7 .guide-home>#dingge-bulletin h2,body.home-v7 .guide-home>#dingge-bulletin strong{color:var(--v7-brown)!important}
+body.home-v7 .guide-home>.compact small,body.home-v7 .guide-home>#dingge-bulletin small{color:#6B4A36!important}
+body.home-v7 .entry-symbol{background:#FDEEDC!important;color:var(--v7-orange-d)!important}
+body.home-v7 .entry-direction{border-color:var(--v7-edge)!important;color:var(--v7-brown2)!important}
+body.home-v7 .guide-home>*{scroll-margin-top:10px}
+body.home-v7 .guide-home>#dingge-bulletin{background-image:none!important}
+
+/* ===== 设计稿下半屏（2026-12-12 第三轮） ===== */
+/* 视图：首页只显示 v7-grp-home；进门后显示对应分组，顶上出现目录 */
+.guide-home[data-view="home"]>.v7-grp-find,
+.guide-home[data-view="home"]>.v7-grp-listen,
+.guide-home[data-view="home"]>.v7-grp-results,
+.guide-home[data-view="home"]>.v7-grp-ling,
+.guide-home[data-view="find"]>.v7-grp-home,
+.guide-home[data-view="find"]>.v7-grp-listen,
+.guide-home[data-view="find"]>.v7-grp-results,
+.guide-home[data-view="find"]>.v7-grp-ling,
+.guide-home[data-view="listen"]>.v7-grp-home,
+.guide-home[data-view="listen"]>.v7-grp-find,
+.guide-home[data-view="listen"]>.v7-grp-results,
+.guide-home[data-view="listen"]>.v7-grp-ling,
+.guide-home[data-view="results"]>.v7-grp-home,
+.guide-home[data-view="results"]>.v7-grp-find,
+.guide-home[data-view="results"]>.v7-grp-listen,
+.guide-home[data-view="results"]>.v7-grp-ling,
+.guide-home[data-view="ling"]>.v7-grp-home,
+.guide-home[data-view="ling"]>.v7-grp-find,
+.guide-home[data-view="ling"]>.v7-grp-listen,
+.guide-home[data-view="ling"]>.v7-grp-results{display:none!important}
+.guide-home>.v7-grp-find+.v7-grp-find,.guide-home>.v7-grp-listen+.v7-grp-listen{margin-top:10px}
+.v7-tabs{position:sticky;top:0;z-index:20;display:flex;gap:8px;padding:8px 2px;margin:0 0 8px;background:var(--v7-cream);border-bottom:1px solid var(--v7-line)}
+.v7-tabs[hidden]{display:none}
+.v7-tabs a{flex:1;display:grid;place-items:center;min-height:46px;border:1px solid var(--v7-line);border-radius:14px;background:#fff;color:var(--v7-brown);font:800 1.1rem/1 "Songti SC","Songti TC","STSong",serif;text-decoration:none;box-shadow:0 3px 0 var(--v7-edge)}
+.v7-tabs a[aria-current=page]{background:var(--v7-orange);border-color:var(--v7-orange-d);color:#fff;box-shadow:0 3px 0 var(--v7-orange-d)}
+.v7-tabs a:active{transform:translateY(2px)}
+.guide-home>.v7-tabs{margin-inline:-2px}
+/* tabs 在 main 里的第一个，进门视图下它要显示 */
+.guide-home[data-view="home"]>.v7-tabs{display:none!important}
+
+/* 四扇门：图标在左、名字在右，下面一句说明＋橙色小字 */
+.v7-door{gap:6px;padding:14px 12px 12px;border-radius:20px}
+.v7-door-top{display:flex;align-items:center;gap:10px;width:100%}
+.v7-door-top strong{font-size:1.18rem;line-height:1.3;color:var(--v7-brown)}
+.v7-door-mark{flex:none;width:58px;height:58px;font-size:2.1rem}
+.v7-door-sub{display:block;margin-top:4px;font-size:1.02rem;line-height:1.4;color:var(--v7-brown)}
+.v7-door-cap{display:block;font-size:.95rem;line-height:1.4;font-weight:800;color:#B64003}
+
+/* 今天有什么新的 */
+.v7-news{margin:0 0 14px}
+.v7-news h2{margin:0 2px 10px;font:800 1.4rem/1.3 "Songti SC","Songti TC","STSong",serif;color:var(--v7-brown)}
+.v7-new-list{overflow:hidden;border-radius:18px}
+.v7-new-row{display:flex;align-items:center;gap:12px;padding:12px 14px;color:var(--v7-brown);text-decoration:none;border-top:1px solid #EFE2CE}
+.v7-new-row:first-child{border-top:0}
+.v7-new-row:active{background:#FDF3E4}
+.v7-new-mark{flex:none;display:grid;place-items:center;width:44px;height:44px;border:2px solid var(--v7-orange);border-radius:12px;color:var(--v7-orange-d);font:900 1.4rem/1 "Songti SC","Songti TC","STSong",serif}
+.v7-new-text{flex:1;min-width:0}
+.v7-new-text strong{display:block;font-size:1.1rem;line-height:1.4}
+.v7-new-text small{display:block;font-size:1rem;line-height:1.4;color:#6B4A36}
+.v7-new-go{flex:none;font-size:1.6rem;color:var(--v7-orange-d)}
+
+/* 有事打这里：两个按钮并排 */
+.v7-sos{background:none;border:0;box-shadow:none;padding:0 0 4px;margin:0 0 12px}
+.v7-sos h2{margin:0 2px 10px;font:800 1.4rem/1.3 "Songti SC","Songti TC","STSong",serif}
+.v7-sos-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.v7-sos .v7-call{flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;margin:0;min-height:84px;padding:10px 14px}
+.v7-sos .v7-call b{min-width:0;font-size:1.7rem}
+.v7-sos .v7-call span{font-size:.98rem;line-height:1.35}
+.v7-sos .v7-call-131{background:#fff;color:var(--v7-brown);border:1.5px solid var(--v7-edge);box-shadow:0 4px 0 var(--v7-edge)}
+.v7-sos .v7-call-131:active{box-shadow:0 1px 0 var(--v7-edge)}
+.v7-sos p{margin:10px 2px 0;font-size:.98rem}
+.v7-door-sub{font-size:.98rem}.v7-door-cap{font-size:.88rem;letter-spacing:-.01em}
+.v7-tabs a{white-space:nowrap}.v7-tabs a[data-tab=home]{flex:1.5}
+.partner-qr{display:flex;align-items:center;gap:14px;padding:12px 14px;margin:6px 0 0}.partner-qr img{flex:none;width:132px;height:128px;image-rendering:auto}.partner-qr p{margin:0;font-size:1.02rem;line-height:1.6}
+
+/* 领：福利补助页 */
+.v7-ling h2{margin:0 0 6px;font:800 1.55rem/1.3 "Songti SC","Songti TC","STSong",serif;color:var(--v7-brown)}
+.v7-ling-lead{margin:0 2px 8px;font-size:1.05rem;line-height:1.7;color:#6B4A36}
+.v7-ling h3{margin:16px 2px 8px;font:800 1.2rem/1.3 "Songti SC","Songti TC","STSong",serif;color:var(--v7-brown2)}
+.v7-ling-list{display:grid;gap:10px}
+.v7-ling-card{display:block;padding:12px 14px;color:var(--v7-brown);text-decoration:none}
+.v7-ling-card strong{display:block;font-size:1.12rem;line-height:1.45}
+.v7-ling-card span{display:block;margin-top:4px;font-size:1rem;line-height:1.6;color:#5B3F2D}
+.v7-ling-card em{display:block;margin-top:6px;font-style:normal;font-weight:800;color:var(--v7-orange-d)}
+.v7-ling-all{display:block;margin:16px 0 0;padding:14px;text-align:center;font-weight:800;font-size:1.1rem;color:var(--v7-orange-d);text-decoration:none}

@@ -265,6 +265,10 @@ for (const card of cards) {
   let counted = false;
   let lastTime;
   let lastWall;
+  // 访问统计（Umami）：记开始播放和播完，只记集名，不记个人信息
+  let v7Counted = false;
+  audio.addEventListener("playing", () => { if (!v7Counted) { v7Counted = true; try { window.umami && window.umami.track("开心时光-播放", {集: title}); } catch {} } });
+  audio.addEventListener("ended", () => { try { window.umami && window.umami.track("开心时光-播完", {集: title}); } catch {} v7Counted = false; });
   audio.addEventListener("playing", () => {
     lastTime = audio.currentTime;
     lastWall = performance.now();

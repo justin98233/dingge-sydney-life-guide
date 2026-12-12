@@ -5,35 +5,8 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-TIMEZONE:Australia/Sydney
 BEGIN:VEVENT
-UID:community-connect-burwood-20261210@dingge-sydney-life-guide
-DTSTAMP:20261210T204411Z
-DTSTART:20261210T223000Z
-DTEND:20261211T013000Z
-SUMMARY:CASS 社區聯絡角（寶活圖書館，中文社工面談）
-LOCATION:Burwood Library and Community Hub\, 2 Conder Street\, Burwood NSW
-  2134
-DESCRIPTION:遇到個人、法律或社會方面的難處，可以在圖
- 書館當面和 CASS 中文社工談。出發前請先打電話向主辦
- 方確認時間，主辦方可能臨時改期或取消。詳情和電話
- 見：https://dingge-guide.pages.dev/guide-community-connect-burwood-hk.h
- tml
-URL:https://dingge-guide.pages.dev/guide-community-connect-burwood-hk.html
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:CASS 社區聯絡角（寶活圖書館，中文社工面談）
- （明天）
-TRIGGER:-P1D
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:CASS 社區聯絡角（寶活圖書館，中文社工面談）
- （1 小時後開始）
-TRIGGER:-PT1H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:community-connect-burwood-20270114@dingge-sydney-life-guide
-DTSTAMP:20261210T204411Z
+DTSTAMP:20261212T035438Z
 DTSTART:20270114T223000Z
 DTEND:20270115T013000Z
 SUMMARY:CASS 社區聯絡角（寶活圖書館，中文社工面談）
