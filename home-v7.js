@@ -179,7 +179,7 @@
     const wxKey = code => code === 0 ? 'clear' : code === 1 ? 'mostly' : code === 2 ? 'cloudy' : (code === 45 || code === 48) ? 'fog'
       : (code >= 51 && code <= 57) ? 'drizzle' : (code >= 80 && code <= 82) ? 'showers' : (code >= 61 && code <= 67) ? 'rain' : code >= 95 ? 'storm' : 'overcast';
     const tipKey = d => (d.rainProb >= 50 || rainy(d.code)) ? 'rain' : d.max >= 30 ? 'hot' : d.wind >= 40 ? 'wind' : d.min <= 10 ? 'cold' : d.uv >= 8 ? 'uv' : 'fine';
-    const clip = key => 'daily/' + key + '.mp3';
+    const clip = key => 'daily/' + key + '.mp3?v=me1';   // 2026-12-12 换成 Justin 自己的声音；再换声音时改这个版本号，手机才会重新下载
     function ui(on) {
       avatar.setAttribute('aria-pressed', on ? 'true' : 'false');
       avatar.setAttribute('aria-label', on ? say('停止播放叮哥的话', '停止播放叮哥的話') : say('播放叮哥的话', '播放叮哥的話'));
