@@ -360,3 +360,19 @@ body.home-v7 .guide-home>.happy-time-entry{display:none!important}
 .v7-register>span{font-size:1rem;line-height:1.6;color:#6B4A33}
 .v7-register-btns{display:flex;gap:8px;margin-top:4px}
 .v7-register-btns .v7-btn{flex:1;min-height:52px;font-size:1.02rem;padding:.4rem .5rem}
+
+
+/* 首页要闻：不轮播；先看两条摘要，再按需进入音频页。 */
+.v7-topnews{margin:0 0 10px;padding:14px 16px;color:var(--v7-brown)}
+.v7-topnews[hidden]{display:none}
+.v7-topnews-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.v7-topnews-head h2{font-size:1.28rem;margin:0}
+#v7-topnews-edition,.v7-topnews-meta{color:#74533e;font-size:.9rem}
+#v7-topnews-list{margin:.15rem 0 .8rem;padding-left:1.45rem}
+#v7-topnews-list li{padding:.65rem 0}
+#v7-topnews-list li+li{border-top:1px solid #ead6c3}
+#v7-topnews-list li::marker{font-weight:700}
+#v7-topnews-list h3{font-size:1.1rem;line-height:1.45;margin:0 0 .15rem}
+#v7-topnews-list p{font-size:1.02rem;line-height:1.6;margin:.15rem 0 0}
+.v7-topnews-play{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:5px 12px;border-radius:8px;background:#FBD9BC;color:#843107;font-weight:750;text-decoration:underline;text-underline-offset:.14em}
+.v7-topnews-play:focus-visible{outline:3px solid var(--v7-brown);outline-offset:3px}

@@ -19,27 +19,35 @@
   const flipNews = $('#v7-flip-news');
   const flipHint = $('#v7-flip-hint');
 
+  let homeBrief = null;
   function sydneyNow() {
     try {
       const parts = new Intl.DateTimeFormat('en-AU', {
-        timeZone: 'Australia/Sydney', hour: 'numeric', hourCycle: 'h23', month: 'numeric', day: 'numeric', weekday: 'short'
+        timeZone: 'Australia/Sydney', year: 'numeric', hour: 'numeric', hourCycle: 'h23', month: 'numeric', day: 'numeric', weekday: 'short'
       }).formatToParts(new Date());
       const pick = type => parts.find(part => part.type === type)?.value;
       const week = {Sun: '日', Mon: '一', Tue: '二', Wed: '三', Thu: '四', Fri: '五', Sat: '六'}[pick('weekday')];
-      return {hour: Number(pick('hour')) % 24, month: Number(pick('month')), day: Number(pick('day')), week};
+      return {iso: [pick('year'),pick('month').padStart(2,'0'),pick('day').padStart(2,'0')].join('-'), hour: Number(pick('hour')) % 24, month: Number(pick('month')), day: Number(pick('day')), week};
     } catch { return null; }
   }
-  const now = sydneyNow();
-  if (now) {
+  let now = sydneyNow();
+  let warmClips = [];
+  function drawGreeting() {
+    warmClips = [];
+    if (!now) { if (warmEl) warmEl.hidden = true; return; }
     if (dayLine) dayLine.textContent = now.month + '月' + now.day + '日 星期' + now.week;
     if (greetingEl) greetingEl.textContent = now.hour < 12 ? '早上好！' : now.hour < 18 ? '下午好！' : '晚上好！';
     try {
       const lib = JSON.parse($('#v7-warm-data').textContent);
       const season = [12, 1, 2].includes(now.month) ? 'summer' : now.month <= 5 ? 'autumn' : now.month <= 8 ? 'winter' : 'spring';
       const extra = (now.week === '六' || now.week === '日') ? lib.weekend : now.week === '一' ? lib.monday : '';
-      warmEl.textContent = lib[season][now.day % lib[season].length] + extra;
+      const slot = now.day % lib[season].length;
+      warmEl.textContent = [lib[season][slot], extra].filter(Boolean).join(' ');
+      warmClips = ['warm-' + season + '-' + slot];
+      if (extra) warmClips.push(now.week === '一' ? 'warm-monday' : 'warm-weekend');
     } catch { warmEl.hidden = true; }
-  } else if (warmEl) warmEl.hidden = true;
+  }
+  drawGreeting();
 
   // 翻页卡：只在点的时候翻，不自动轮播（老人读到一半不会被换走）
   function makeFlip(el, initialPages) {
@@ -77,28 +85,60 @@
   }
 
   const reminders = [
-    {tag: say('提醒', '提醒'), text: say('听不懂英语的电话，先打 131 450，请免费口译员帮您接通。', '聽不懂英語的電話，先打 131 450，請免費口譯員幫您接通。')},
-    {tag: say('提醒', '提醒'), text: say('遇到危险，先打 000。页面最下面有电话按钮。', '遇到危險，先打 000。頁面最下面有電話按鈕。')}
+    {tag: say('提醒', '提醒'), text: say('紧急情况直接拨 000；非紧急办事口译拨 131 450。', '緊急情況直接撥 000；非緊急辦事口譯撥 131 450。')},
+    {tag: say('提醒', '提醒'), text: say('紧急情况直接拨 000，不会英语也不要挂断。', '緊急情況直接撥 000，不會英語也不要掛斷。')}
   ];
-  const newsFlip = flipNews ? makeFlip(flipNews, reminders) : null;
+  if (flipNews) makeFlip(flipNews, reminders);
   if (flipNews) flipHint.hidden = false;
 
-  // 要闻：只放已发布的世界新闻联播（日期和期号来自 bulletin-archive.json），不自己编新闻
-  if (newsFlip) {
-    fetch('bulletin-archive.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : Promise.reject()).then(data => {
-      const cur = data.current;
-      if (!cur || !cur.date || !cur.number) return;
-      const [y, m, d] = cur.date.split('-');
+  // 首页要闻只从线上已发布的当期数据取前两条，不读草稿、不另编。
+  const topNews = $('#v7-topnews');
+  if (topNews) {
+    fetch('bulletin-data.json', {cache: 'no-cache'}).then(r => {
+      if (!r.ok) throw new Error('bulletin');
+      return r.json();
+    }).then(data => {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(data.date || '') || !/^\d+$/.test(data.number || '')) return;
+      const compact = data.date.replace(/-/g,'');
+      if (data.share !== 'bulletin-audio-' + compact + '-' + data.number + '.html') return;
+      const href = hk ? data.share.replace(/\.html$/,'-hk.html') : data.share;
+      const [, month, day] = data.date.split('-');
+      const rows = (hk ? data.hk : data.sc);
+      if (!Array.isArray(rows)) return;
+      const selected = rows.slice(0, 2);
+      if (selected.length !== 2 || !selected.every(r => Array.isArray(r) && [r[0], r[2],r[3]].every(v => typeof v === 'string' && v.trim()) && Array.isArray(r[4]) && r[4].length === 4 && r[4].every(Number.isFinite))) return;
+      const items = selected.map(([area, , title, summary, scores]) => {
+        const li = document.createElement('li');
+        const heading = document.createElement('h3');
+        heading.textContent = title;
+        const meta = document.createElement('span');
+        meta.className = 'v7-topnews-meta';
+        meta.textContent = area + ' · ' + scores.reduce((a, b) => a + b, 0) + ' 分';
+        const p = document.createElement('p');
+        p.textContent = summary;
+        li.append(heading, meta, p);
+        return li;
+      });
+      $('#v7-topnews-list').replaceChildren(...items);
+      const statusEl = $('#v7-topnews-edition');
+      function markEditionDate() {
+        const current = sydneyNow();
+        const label = current && current.iso !== data.date ? say('最近一期 · ', '最近一期 · ') : '';
+        statusEl.textContent = label + Number(month) + '月' + Number(day) + '日 · 第 ' + data.number + ' 期';
+      }
+      markEditionDate();
+      window.addEventListener('pageshow', markEditionDate);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) markEditionDate(); });
+      if (data.homeBrief === 'home-brief-' + compact + '-' + data.number + '.mp3') {
+        homeBrief = {date: data.date, audio: data.homeBrief};
+      }
+      $('#v7-topnews-listen').href = href;
       const row = $('#v7-new-listen');
       if (row) {
-        row.href = 'bulletin-audio-' + y + m + d + '-' + cur.number + (hk ? '-hk' : '') + '.html';
-        $('strong', row).textContent = say('世界新闻 第 ' + cur.number + ' 期', '世界新聞 第 ' + cur.number + ' 期');
+        row.href = href;
+        $('strong', row).textContent = say('世界新闻', '世界新聞') + ' 第 ' + data.number + ' 期';
       }
-      newsFlip.set([{
-        tag: say('要闻', '要聞'), dark: true,
-        text: say('世界新闻联播第 ' + cur.number + ' 期（' + Number(m) + '月' + Number(d) + '日）已更新。', '世界新聞聯播第 ' + cur.number + ' 期（' + Number(m) + '月' + Number(d) + '日）已更新。'),
-        href: 'bulletin-audio-' + y + m + d + '-' + cur.number + (hk ? '-hk' : '') + '.html'
-      }, ...reminders]);
+      topNews.hidden = false;
     }).catch(() => {});
   }
 
@@ -163,11 +203,11 @@
   }
 
 
-  /* ---------- 1b. 点头像：今日一句语音（富叔，固定模板的片段按日期和天气接起来播） ---------- */
+  /* ---------- 1b. 点头像：播同日同一期短播；缺音频则只播不含日期的季节问候和可用天气 ---------- */
   const avatar = $('#welcome-play');
   const avatarStatus = $('#welcome-status');
   if (avatar && avatarStatus && now) {
-    const idleText = say('点头像，听我说几句', '點頭像，聽我說幾句');
+    const idleText = say('点头像，听叮哥读这段话', '點頭像，聽叮哥讀這段話');
     const player = new Audio();      // 整段只用一个播放器：手机上点一下之后，后面几段才能接着播
     let list = [];
     let step = 0;
@@ -175,11 +215,10 @@
     let waitingWeather = false;
     let pendingWeather = false;
     let token = 0;
-    const pad = n => String(n).padStart(2, '0');
     const wxKey = code => code === 0 ? 'clear' : code === 1 ? 'mostly' : code === 2 ? 'cloudy' : (code === 45 || code === 48) ? 'fog'
       : (code >= 51 && code <= 57) ? 'drizzle' : (code >= 80 && code <= 82) ? 'showers' : (code >= 61 && code <= 67) ? 'rain' : code >= 95 ? 'storm' : 'overcast';
     const tipKey = d => (d.rainProb >= 50 || rainy(d.code)) ? 'rain' : d.max >= 30 ? 'hot' : d.wind >= 40 ? 'wind' : d.min <= 10 ? 'cold' : d.uv >= 8 ? 'uv' : 'fine';
-    const clip = key => 'daily/' + key + '.mp3?v=me1';   // 2026-12-12 换成 Justin 自己的声音；再换声音时改这个版本号，手机才会重新下载
+    const clip = key => 'daily/' + key + '.mp3?v=' + (key.startsWith('warm-') ? 'c2-warm1' : 'me1');   // 2026-12-12 换成 Justin 自己的声音；再换声音时改这个版本号，手机才会重新下载
     function ui(on) {
       avatar.setAttribute('aria-pressed', on ? 'true' : 'false');
       avatar.setAttribute('aria-label', on ? say('停止播放叮哥的话', '停止播放叮哥的話') : say('播放叮哥的话', '播放叮哥的話'));
@@ -201,21 +240,29 @@
       stop();
       if (old) { avatarStatus.textContent = say('声音未加载，请稍后再试', '聲音未載入，請稍後再試'); }
     }
-    player.addEventListener('ended', () => playNext(token));
+    player.addEventListener('ended', () => { if (running) playNext(token); });
     player.addEventListener('error', () => failAndFallback(token));
     document.addEventListener('click', event => {
       if (!event.target.closest('#welcome-play')) return;
       event.stopImmediatePropagation();
       event.preventDefault();
       if (running) { stop(); return; }
+      now = sydneyNow();
+      if (!now) return;
+      drawGreeting();
       running = true;
       const my = ++token;
       ui(true);
       avatar.classList.remove('welcome-wave'); void avatar.offsetWidth; avatar.classList.add('welcome-wave');
       document.dispatchEvent(new Event('dingge:welcome-play'));
-      // 先同步放第一段（日期），保证在点击这一下里开始播；天气的片段等取到了再接上
-      list = [clip('date-' + pad(now.month) + pad(now.day)), clip('week-' + '日一二三四五六'.indexOf(now.week))];
       step = 0;
+      if (homeBrief && homeBrief.date === now.iso) {
+        list = [homeBrief.audio];
+        playNext(my);
+        return;
+      }
+      list = warmClips.map(clip); // no date/weekday splice and never play an older issue as today
+      if (!list.length) { stop(); return; }
       const weatherClips = loadWeather().then(days => {
         const d = days[0];
         return [clip('wx-' + wxKey(d.code)), clip('max-' + Math.max(-5, Math.min(50, d.max))), clip('tip-' + tipKey(d)), clip('close')];
@@ -229,6 +276,13 @@
         if (waitingWeather) { waitingWeather = false; playNext(my); }
       });
     }, true);
+    // The full bulletin uses a DOM audio element; cancel the separate avatar player and its pending weather request.
+    const bulletinAudio = $('#bulletin-audio');
+    if (bulletinAudio) {
+      bulletinAudio.addEventListener('play', () => { if (running) stop(); });
+      document.addEventListener('dingge:welcome-play', () => { if (!bulletinAudio.paused) bulletinAudio.pause(); });
+    }
+    window.addEventListener('pagehide', () => { if (running) stop(); });
     avatar.addEventListener('animationend', () => avatar.classList.remove('welcome-wave'));
     document.addEventListener('visibilitychange', () => { if (document.hidden && running) stop(); });
   }
