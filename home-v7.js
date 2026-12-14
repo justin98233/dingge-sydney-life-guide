@@ -20,6 +20,7 @@
   const flipHint = $('#v7-flip-hint');
 
   let homeBrief = null;
+  let homeGreeting = null;
   function sydneyNow() {
     try {
       const parts = new Intl.DateTimeFormat('en-AU', {
@@ -42,7 +43,7 @@
       const season = [12, 1, 2].includes(now.month) ? 'summer' : now.month <= 5 ? 'autumn' : now.month <= 8 ? 'winter' : 'spring';
       const extra = (now.week === '六' || now.week === '日') ? lib.weekend : now.week === '一' ? lib.monday : '';
       const slot = now.day % lib[season].length;
-      warmEl.textContent = [lib[season][slot], extra].filter(Boolean).join(' ');
+      warmEl.textContent = homeGreeting && homeGreeting.date === now.iso ? homeGreeting.text : [lib[season][slot], extra].filter(Boolean).join(' ');
       warmClips = ['warm-' + season + '-' + slot];
       if (extra) warmClips.push(now.week === '一' ? 'warm-monday' : 'warm-weekend');
     } catch { warmEl.hidden = true; }
@@ -123,14 +124,22 @@
       const statusEl = $('#v7-topnews-edition');
       function markEditionDate() {
         const current = sydneyNow();
+        if (current) { now = current; drawGreeting(); }
         const label = current && current.iso !== data.date ? say('最近一期 · ', '最近一期 · ') : '';
         statusEl.textContent = label + Number(month) + '月' + Number(day) + '日 · 第 ' + data.number + ' 期';
       }
       markEditionDate();
       window.addEventListener('pageshow', markEditionDate);
       document.addEventListener('visibilitychange', () => { if (!document.hidden) markEditionDate(); });
-      if (data.homeBrief === 'home-brief-' + compact + '-' + data.number + '.mp3') {
+      const briefStem = 'home-brief-' + compact + '-' + data.number;
+      if ([briefStem + '.mp3', briefStem + '-wx1.mp3'].includes(data.homeBrief)) {
         homeBrief = {date: data.date, audio: data.homeBrief};
+        const copy = data.homeGreeting?.[hk ? 'hk' : 'sc'];
+        if (typeof copy === 'string' && copy.trim() && copy.length <= 180 && !/[<>]/.test(copy)) {
+          homeGreeting = {date:data.date,text:copy};
+          now = sydneyNow();
+          drawGreeting();
+        }
       }
       $('#v7-topnews-listen').href = href;
       const row = $('#v7-new-listen');
@@ -207,7 +216,7 @@
   const avatar = $('#welcome-play');
   const avatarStatus = $('#welcome-status');
   if (avatar && avatarStatus && now) {
-    const idleText = say('点头像，听叮哥读这段话', '點頭像，聽叮哥讀這段話');
+    const idleText = say('叮哥跟您聊两句', '叮哥跟您聊兩句');
     const player = new Audio();      // 整段只用一个播放器：手机上点一下之后，后面几段才能接着播
     let list = [];
     let step = 0;
