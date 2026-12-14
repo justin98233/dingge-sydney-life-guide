@@ -257,7 +257,7 @@
       document.dispatchEvent(new Event('dingge:welcome-play'));
       step = 0;
       if (homeBrief && homeBrief.date === now.iso) {
-        list = [homeBrief.audio];
+        list = [homeBrief.audio + '?v=short2'];
         playNext(my);
         return;
       }
