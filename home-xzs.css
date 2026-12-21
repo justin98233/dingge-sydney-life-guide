@@ -1,0 +1,233 @@
+/* 首页「新中式宣纸」（2026-12-21 变更单）：宣纸米白底、墨色字，朱砂红只给印章和重点标签。
+   只作用在首页 body.home-v7，放在 home-v7.css 之后加载；想退回旧风格，去掉 build.py 里这一行 link 即可。
+   字体仍只用三种：问候区楷体、标题宋体、正文系统黑体。 */
+body.home-v7{
+--v7-orange:#c8352b;--v7-orange-d:#a32420;--v7-brown:#1F1A16;--v7-brown2:#5B4E42;
+--v7-cream:#f6f0e4;--v7-peach:#fdfaf2;--v7-line:rgba(60,45,30,.16);--v7-edge:rgba(60,45,30,.16);
+--xzs-red:#c8352b;--xzs-red-text:#8F1B15;--xzs-dim:#5B4E42;--xzs-paper:linear-gradient(180deg,#fdfaf2,#f7f1e4);
+background:#f6f0e4}
+/* 面板：纸卡片，细边，不再有底部凸起阴影，圆角小 */
+body.home-v7 .v7-card{background:var(--xzs-paper);border:1px solid var(--v7-line);border-radius:10px;box-shadow:0 1px 2px rgba(80,60,40,.08)}
+body.home-v7 .v7-hero{background:var(--xzs-paper);border:1px solid var(--v7-line);border-radius:12px;box-shadow:0 1px 2px rgba(80,60,40,.08);color:var(--v7-brown)}
+body.home-v7 .v7-dayline{color:var(--xzs-dim)}
+body.home-v7 .v7-hero #welcome-status{color:var(--xzs-red-text)}
+body.home-v7 .v7-avatar img{border-color:#f6f0e4;box-shadow:0 0 0 2px var(--xzs-red)}
+body.home-v7 .v7-play{border-color:#f6f0e4;background:var(--xzs-red);box-shadow:none;border-radius:5px}
+/* 重点标签：朱砂底；要闻标签墨色底 */
+body.home-v7 .v7-flip-tag,body.home-v7 .v7-new-change b{background:var(--xzs-red);color:#FFF6E6;border-radius:5px}
+body.home-v7 .v7-flip-tag-dark{background:#1F1A16;color:#f6f0e4}
+body.home-v7 .v7-flip-text a,body.home-v7 .v7-door-cap,body.home-v7 .v7-partner-go{color:var(--xzs-red-text)}
+body.home-v7 .v7-flip-count,body.home-v7 .v7-flip-hint{color:var(--xzs-dim)}
+body.home-v7 .v7-topnews-play{background:rgba(200,53,43,.12);color:var(--xzs-red-text)}
+/* 合作位：一行方卡，标签用墨色小章 */
+body.home-v7 .v7-partner-card{border-radius:8px}
+body.home-v7 .v7-partner-tag{background:#1F1A16;color:#f6f0e4;border-radius:5px}
+body.home-v7 .v7-partner-text small,body.home-v7 .v7-partner-join{color:var(--xzs-dim)}
+/* 四扇门：找 领 听 享 做成朱砂方章 */
+body.home-v7 .v7-door{border-radius:10px}
+body.home-v7 .v7-door-mark,body.home-v7 .v7-quiz-open b,body.home-v7 .v7-enjoy-seal{background:linear-gradient(150deg,#e24a3c,#c8352b 55%,#a32420);color:#FFF6E6;border-radius:5px;box-shadow:inset 0 0 0 2px rgba(255,246,230,.55)}
+body.home-v7 .v7-door-mark{transition:transform .2s}
+body.home-v7 .v7-door:active .v7-door-mark{transform:scale(.88) rotate(-4deg)}
+body.home-v7 .v7-doors-head span,body.home-v7 .v7-door-text small{color:var(--xzs-dim)}
+/* 今天有什么新的、有事打这里 */
+body.home-v7 .v7-new-list{border-radius:10px}
+body.home-v7 .v7-new-row{border-top-color:var(--v7-line)}
+body.home-v7 .v7-new-row:active{background:rgba(255,255,255,.6)}
+body.home-v7 .v7-new-mark{border-color:var(--xzs-red);border-radius:5px;color:var(--xzs-red-text)}
+body.home-v7 .v7-new-go{color:var(--xzs-red-text)}
+body.home-v7 .v7-new-text small{color:var(--xzs-dim)}
+body.home-v7 .v7-call{border-radius:10px}
+body.home-v7 .v7-call-000{background:linear-gradient(150deg,#d93a30,#b3261e 45%,#7e1a15);box-shadow:0 2px 6px rgba(120,20,15,.35)}
+body.home-v7 .v7-sos .v7-call-131{background:var(--xzs-paper);color:#1F1A16;border:1px solid var(--v7-line);box-shadow:0 1px 2px rgba(80,60,40,.08)}
+body.home-v7 .v7-sos .v7-call-131 b{color:var(--xzs-red-text)}
+body.home-v7 .v7-sos p{color:var(--xzs-dim)}
+/* 其余按钮和旧条目统一成纸卡片 */
+body.home-v7 .v7-btn{background:linear-gradient(150deg,#e24a3c,#c8352b 55%,#a32420);border-radius:10px;box-shadow:none}
+body.home-v7 .tile-finder,body.home-v7 .guide-home>.compact,body.home-v7 .guide-home>.other-search,body.home-v7 .guide-home>#dingge-bulletin,body.home-v7 .guide-home>details.compact,body.home-v7 .guide-home>a.compact{background:var(--xzs-paper)!important;border-radius:10px!important;box-shadow:0 1px 2px rgba(80,60,40,.08)!important}
+body.home-v7 .entry-symbol{background:rgba(200,53,43,.1)!important;color:var(--xzs-red-text)!important}
+body.home-v7 .v7-tabs{background:#f6f0e4}
+body.home-v7 .v7-tabs .v7-tab-grid a b{border-color:var(--xzs-red);color:var(--xzs-red);border-radius:5px}
+body.home-v7 .v7-tabs .v7-tab-grid a[aria-current=page]{background:rgba(200,53,43,.1)}
+body.home-v7 .v7-tabs .v7-tab-grid a[aria-current=page] b{background:var(--xzs-red);color:#FFF6E6}
+/* 底部四个工具 */
+body.home-v7 .home-utilities.v7-grp-home{border-top-color:var(--v7-line)}
+body.home-v7 .home-utilities .family-actions>*{color:var(--xzs-red-text)!important}
+/* 右上角淡淡的“福”字暗印，不动、不挡点击 */
+body.home-v7::before{content:"福";position:fixed;right:-30px;top:60px;z-index:0;font:900 300px/1 "Songti SC","Songti TC","Noto Serif SC",serif;color:rgba(179,38,30,.06);pointer-events:none}
+body.home-v7 .guide-home,body.home-v7>header{position:relative;z-index:1}
+
+/* ===== 动效（只在系统没开“减弱动态效果”时才有；都很轻，只用 transform／opacity） ===== */
+@media (prefers-reduced-motion:no-preference){
+@keyframes xzs-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes xzs-sweep{0%{transform:translateX(-130%) skewX(-18deg);opacity:0}8%{opacity:1}38%{transform:translateX(330%) skewX(-18deg);opacity:1}39%,100%{transform:translateX(330%) skewX(-18deg);opacity:0}}
+@keyframes xzs-pulse{0%{transform:scale(.94);opacity:.7}100%{transform:scale(1.38);opacity:0}}
+@keyframes xzs-drift{0%,100%{transform:translate(0,0)}50%{transform:translate(-26px,18px)}}
+@keyframes xzs-ink{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,30px) scale(1.2)}}
+@keyframes xzs-nudge{0%,60%,100%{transform:translateX(0)}78%{transform:translateX(6px)}90%{transform:translateX(1px)}}
+@keyframes xzs-dot{0%{box-shadow:0 0 0 0 rgba(200,53,43,.55)}100%{box-shadow:0 0 0 10px rgba(200,53,43,0)}}
+/* 进场：从上到下依次淡入 */
+body.home-v7 .guide-home[data-view="home"]>.v7-grp-home{animation:xzs-rise .8s cubic-bezier(.2,.8,.2,1) backwards}
+body.home-v7 .guide-home>.v7-partner{animation-delay:.1s!important}
+body.home-v7 .guide-home>.v7-doors{animation-delay:.2s!important}
+body.home-v7 .guide-home>.v7-sos{animation-delay:.3s!important}
+body.home-v7 .guide-home>.v7-news{animation-delay:.4s!important}
+body.home-v7 .guide-home>.home-utilities{animation-delay:.5s!important}
+/* 朱砂方章：隔几秒一道反光，四个错开 */
+body.home-v7 .v7-door-mark{position:relative;overflow:hidden}
+body.home-v7 .v7-door-mark::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.7),transparent);animation:xzs-sweep 5s ease-in-out infinite}
+body.home-v7 .v7-doors-grid>.v7-door:nth-child(2) .v7-door-mark::after{animation-delay:.6s}
+body.home-v7 .v7-doors-grid>.v7-door:nth-child(3) .v7-door-mark::after{animation-delay:1.2s}
+body.home-v7 .v7-doors-grid>.v7-door:nth-child(4) .v7-door-mark::after{animation-delay:1.8s}
+/* 头像：两圈声波扩散，提示可以点 */
+body.home-v7 .v7-avatar::before,body.home-v7 .v7-avatar::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--xzs-red);opacity:0;pointer-events:none;animation:xzs-pulse 2.8s ease-out infinite}
+body.home-v7 .v7-avatar::after{animation-delay:1.4s}
+body.home-v7 .v7-avatar[aria-pressed=true]::before,body.home-v7 .v7-avatar[aria-pressed=true]::after{animation-duration:1.2s}
+/* 背景：墨晕慢慢飘，“福”字缓漂 */
+body.home-v7::before{animation:xzs-drift 40s ease-in-out infinite}
+body.home-v7::after{content:"";position:fixed;left:-90px;top:38%;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(122,106,88,.16),transparent 68%);z-index:0;pointer-events:none;animation:xzs-ink 22s ease-in-out infinite}
+/* 小提示：箭头轻推，红点扩散 */
+body.home-v7 .v7-new-go,body.home-v7 .v7-partner-go{display:inline-block;animation:xzs-nudge 2.6s ease-in-out infinite}
+body.home-v7 #v7-new-listen .v7-new-mark{animation:xzs-dot 1.8s ease-out infinite}
+/* 按下：卡片微微下沉 */
+body.home-v7 .v7-card-press:active,body.home-v7 .v7-call:active{transform:translateY(2px) scale(.985)}
+}
+
+/* ===== 按设计稿合并后的问候区 ===== */
+body.home-v7 .v7-hero{display:flex;flex-direction:column;gap:12px;padding:18px 16px 14px}
+body.home-v7 .v7-hero h1{margin:0;font:400 2.1rem/1.25 "Kaiti SC","Kaiti TC",STKaiti,KaiTi,"Songti SC",serif;background:linear-gradient(100deg,#1f1a16 0%,#5a4a3a 28%,#1f1a16 48%,#7a6450 72%,#1f1a16 100%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+body.home-v7 .v7-dayline{margin:0;font-size:1.1rem}
+body.home-v7 .v7-warm{margin:0;font-size:1.25rem;line-height:1.7}
+body.home-v7 .v7-hint{display:flex;align-items:center;gap:8px;margin-top:2px}
+body.home-v7 .v7-hint #welcome-status{margin:0;font-size:1rem}
+.xzs-eq{display:inline-flex;align-items:flex-end;gap:2px;height:14px}
+.xzs-eq b{width:3px;height:100%;border-radius:2px;background:var(--xzs-red-text);transform:scaleY(.6);transform-origin:bottom}
+.xzs-temp{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.66);box-shadow:inset 0 0 0 1px var(--v7-line)}
+.xzs-temp[hidden]{display:none}
+.xzs-sun{flex:none;width:44px;height:44px}
+.xzs-roll{display:inline-flex;align-items:center;font:900 2.75rem/1 "Songti SC","Songti TC","Noto Serif SC",serif;font-variant-numeric:tabular-nums;color:#1F1A16}
+.xzs-digit{display:inline-block;height:1em;overflow:hidden}
+.xzs-col{display:flex;flex-direction:column}
+.xzs-col span{display:block;height:1em;line-height:1em}
+.xzs-temp-meta{display:flex;flex-direction:column;gap:2px}
+.xzs-temp-meta b{font-size:1.1rem;color:#1F1A16}
+.xzs-temp-meta span{font-size:1rem;color:var(--xzs-dim)}
+.xzs-flips{display:flex;flex-direction:column;gap:8px}
+.xzs-tabs{display:flex;gap:8px}
+.xzs-tab{flex:1;min-height:48px;border:0;border-radius:10px;background:rgba(255,255,255,.66);box-shadow:inset 0 0 0 1px var(--v7-line);font:900 1.15rem "Songti SC","Songti TC","Noto Serif SC",serif;color:#1F1A16;cursor:pointer}
+.xzs-tab.on{background:linear-gradient(150deg,#e24a3c,#c8352b 55%,#a32420);color:#FFF6E6;box-shadow:none}
+.xzs-flips [hidden]{display:none!important}
+body.home-v7 .xzs-flips .v7-flip{margin:0}
+body.home-v7 .xzs-flips .v7-topnews{margin:0 0 8px}
+body.home-v7 .v7-flip-hint{margin:0;text-align:right}
+/* 四扇门：去掉第三行小字，和设计稿一样只有印章、标题、一句话 */
+body.home-v7 .v7-door-cap{display:none}
+body.home-v7 .v7-door{min-height:112px}
+/* 合作位缩略图 */
+body.home-v7 .v7-thumb{flex:none;width:40px;height:40px;border-radius:9px;background:linear-gradient(120deg,#2b2622,#7a6a58,#1f1a16,#a39580,#2b2622);background-size:300% 100%}
+/* 点门盖章、说话边缘光、墨晕 */
+.xzs-doorfx{position:fixed;inset:0;z-index:60;display:grid;place-items:center;pointer-events:none}
+.xzs-doorfx span{display:grid;place-items:center;width:90px;height:90px;border-radius:10px;background:linear-gradient(150deg,#e24a3c,#c8352b 55%,#a32420);color:#FFF6E6;font:900 56px/1 "Songti SC","Songti TC","Noto Serif SC",serif;box-shadow:inset 0 0 0 3px rgba(255,246,230,.55);animation:xzs-seal .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes xzs-seal{0%{transform:scale(.5);opacity:0}35%{transform:scale(1.1);opacity:1}100%{transform:scale(9);opacity:0}}
+.xzs-edge{position:fixed;inset:0;z-index:55;pointer-events:none;border:5px solid #c8352b;box-shadow:inset 0 0 22px rgba(200,53,43,.55);animation:xzs-edgein .5s ease both}
+.xzs-edge[hidden]{display:none}
+@keyframes xzs-edgein{from{opacity:0}}
+.xzs-blob{position:fixed;z-index:0;border-radius:50%;filter:blur(46px);opacity:.12;pointer-events:none}
+.xzs-blob-a{width:260px;height:260px;left:-60px;top:70px;background:#7a6a58;animation:xzs-ink 14s ease-in-out infinite}
+.xzs-blob-b{width:300px;height:300px;right:-110px;top:420px;background:#c8352b;animation:xzs-ink 18s ease-in-out infinite reverse}
+@media (prefers-reduced-motion:no-preference){
+@keyframes xzs-foil{to{background-position:240% 0}}
+@keyframes xzs-eqb{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+@keyframes xzs-spin2{to{transform:rotate(360deg)}}
+body.home-v7 .v7-hero h1{animation:xzs-foil 7s linear infinite}
+.xzs-eq b{animation:xzs-eqb 1.3s ease-in-out infinite;animation-delay:calc(var(--k)*-.22s)}
+.v7-avatar[aria-pressed=true]~.v7-hero-text .xzs-eq b,.v7-hero-top:has(.v7-avatar[aria-pressed=true]) .xzs-eq b{animation-duration:.55s}
+.xzs-rays{transform-origin:22px 22px;animation:xzs-spin2 18s linear infinite}
+}
+
+/* ===== 设计稿的金属质感与跟随动效（2026-12-21 Justin 要求“完全按设计的”） ===== */
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@media (prefers-reduced-motion:no-preference){
+@keyframes xzs-spin{to{--a:360deg}}
+@keyframes xzs-glint{0%{transform:skewX(-18deg) translateX(0);opacity:0}6%{opacity:1}34%{transform:skewX(-18deg) translateX(520%);opacity:1}35%,100%{transform:skewX(-18deg) translateX(520%);opacity:0}}
+@keyframes xzs-ripple{0%{transform:scale(.6);opacity:.8}100%{transform:scale(7);opacity:0}}
+@keyframes xzs-flipA{0%{opacity:0;transform:rotateX(-90deg)}60%{opacity:1;transform:rotateX(14deg)}100%{opacity:1;transform:rotateX(0)}}
+@keyframes xzs-roll-glow{0%,100%{filter:none}50%{filter:drop-shadow(0 0 6px rgba(200,53,43,.35))}}
+html{--bgx:50%;--mx:50vw;--my:30vh;--rx:0deg;--ry:0deg}
+/* 页面各块跟着鼠标（手机上是自己漂）微微转动，像设计稿里的手机 */
+body.home-v7 .guide-home>.v7-grp-home,body.home-v7>header{transform:perspective(1100px) rotateY(var(--ry)) rotateX(var(--rx));will-change:transform}
+/* 金属拉丝面板：反光带跟着鼠标走，边框有一圈光在转，隔几秒一道高光扫过 */
+body.home-v7 .v7-hero,body.home-v7 .v7-partner-card,body.home-v7 .v7-door,body.home-v7 .v7-new-list,body.home-v7 .xzs-flips .v7-flip,body.home-v7 .v7-topnews,body.home-v7 .v7-sos .v7-call-131,body.home-v7 .xzs-tab:not(.on),body.home-v7 .xzs-temp{
+position:relative;overflow:hidden;isolation:isolate;
+background:linear-gradient(112deg,transparent 28%,rgba(120,95,60,.10) 46%,transparent 64%) var(--bgx) 0/260% 100% no-repeat,repeating-linear-gradient(90deg,rgba(120,95,60,.035) 0 1px,rgba(255,255,255,.25) 1px 3px),linear-gradient(180deg,#fdfaf2,#f7f1e4)}
+body.home-v7 .v7-hero>*,body.home-v7 .v7-partner-card>*,body.home-v7 .v7-door>*,body.home-v7 .v7-new-list>*,body.home-v7 .xzs-flips .v7-flip>*,body.home-v7 .v7-topnews>*,body.home-v7 .v7-sos .v7-call-131>*,body.home-v7 .xzs-temp>*{position:relative;z-index:1}
+body.home-v7 .v7-hero::before,body.home-v7 .v7-partner-card::before,body.home-v7 .v7-door::before,body.home-v7 .v7-new-list::before,body.home-v7 .xzs-flips .v7-flip::before,body.home-v7 .v7-topnews::before,body.home-v7 .v7-sos .v7-call-131::before,body.home-v7 .xzs-tab:not(.on)::before,body.home-v7 .xzs-temp::before{
+content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;padding:1.5px;pointer-events:none;
+background:conic-gradient(from var(--a),transparent 0 60%,#c8352b 78%,transparent 92%);
+-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:xzs-spin 6s linear infinite}
+body.home-v7 .v7-hero::after,body.home-v7 .v7-partner-card::after,body.home-v7 .v7-door::after,body.home-v7 .v7-new-list::after,body.home-v7 .xzs-flips .v7-flip::after,body.home-v7 .v7-topnews::after,body.home-v7 .v7-sos .v7-call-131::after,body.home-v7 .xzs-tab:not(.on)::after,body.home-v7 .xzs-temp::after{
+content:"";position:absolute;top:0;bottom:0;left:-60%;width:46%;z-index:0;pointer-events:none;background:linear-gradient(105deg,transparent,rgba(120,95,60,.14),transparent);animation:xzs-glint 6s ease-in-out infinite}
+body.home-v7 .v7-door::before{animation-delay:-1.3s}body.home-v7 .v7-door:nth-child(2)::before{animation-delay:-2.6s}body.home-v7 .v7-door:nth-child(3)::before{animation-delay:-3.9s}body.home-v7 .v7-door:nth-child(4)::before{animation-delay:-5.2s}
+body.home-v7 .v7-door::after{animation-delay:1s}body.home-v7 .v7-door:nth-child(2)::after{animation-delay:1.7s}body.home-v7 .v7-door:nth-child(3)::after{animation-delay:2.4s}body.home-v7 .v7-door:nth-child(4)::after{animation-delay:3.1s}
+body.home-v7 .v7-new-list::after{animation-delay:2s}body.home-v7 .xzs-temp::after{animation-delay:3s}body.home-v7 .xzs-flips .v7-flip::after{animation-delay:4s}
+/* 悬停／按下 */
+body.home-v7 .v7-door,body.home-v7 .v7-partner-card,body.home-v7 .v7-call{transition:translate .28s cubic-bezier(.2,.8,.2,1),transform .28s}
+body.home-v7 .v7-door:hover,body.home-v7 .v7-partner-card:hover,body.home-v7 .v7-call:hover{translate:0 -3px}
+/* 金属字：标题和气温数字有流光 */
+body.home-v7 .v7-doors-head h2,body.home-v7 .v7-sos h2,body.home-v7 .v7-news h2,body.home-v7 .v7-door-top strong,body.home-v7 .xzs-temp-meta b{background:linear-gradient(100deg,#1f1a16 0%,#5a4a3a 28%,#1f1a16 48%,#7a6450 72%,#1f1a16 100%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:xzs-foil 7s linear infinite}
+body.home-v7 .xzs-roll{animation:xzs-roll-glow 3s ease-in-out infinite}
+/* 000：红色水波 */
+body.home-v7 .v7-call-000{position:relative;overflow:hidden;isolation:isolate}
+body.home-v7 .v7-call-000::before,body.home-v7 .v7-call-000::after{content:"";position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:2px solid rgba(255,255,255,.7);opacity:0;pointer-events:none;animation:xzs-ripple 2.6s ease-out infinite}
+body.home-v7 .v7-call-000::after{animation-delay:1.3s}
+body.home-v7 .v7-call-000>*{position:relative;z-index:1}
+/* 头像外圈金色流光环 */
+.xzs-ring{position:absolute;inset:-6px;border-radius:50%;pointer-events:none;background:conic-gradient(from var(--a),#7a4a1e,#ffeec2,#c9904e,#fff6dc,#8a5a28,#ffeec2,#7a4a1e);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));animation:xzs-spin 4s linear infinite}
+body.home-v7 .v7-avatar img{box-shadow:none}
+/* 鼠标光斑 */
+.xzs-spot{position:fixed;inset:0;z-index:30;pointer-events:none;background:radial-gradient(380px 380px at var(--mx) var(--my),rgba(255,255,255,.38),transparent 70%)}
+/* 天气／要闻翻页 */
+.xzs-flipin{animation:xzs-flipA .6s ease both;transform-origin:top center}
+.xzs-flips{perspective:700px}
+}
+
+/* ===== 合作位：鎏金缩略图＋金银流光字（2026-12-21 Justin 要求） ===== */
+body.home-v7 .v7-thumb{position:relative;overflow:hidden;width:52px;height:52px;border-radius:12px;
+background:linear-gradient(125deg,#7a4e0e 0%,#e3b04b 18%,#fff1b8 32%,#c9922c 48%,#8a5a12 60%,#f4d57a 78%,#b8801f 100%);background-size:260% 260%;
+box-shadow:inset 0 0 0 1.5px rgba(255,241,184,.85),inset 0 -4px 8px rgba(110,70,10,.45),0 2px 6px rgba(138,90,18,.35)}
+/* 金色水波：几道亮边的波纹横向流动 */
+body.home-v7 .v7-thumb::before{content:"";position:absolute;left:0;right:0;bottom:0;height:62%;
+background:radial-gradient(circle 11px at 13px 100%,transparent 9px,rgba(255,250,220,.95) 10px 12px,transparent 13px) 0 100%/26px 100% repeat-x,
+radial-gradient(circle 11px at 0 100%,transparent 9px,rgba(120,76,10,.55) 10px 12px,transparent 13px) 0 78%/26px 100% repeat-x}
+body.home-v7 .v7-thumb::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.85),transparent);transform:translateX(-140%) skewX(-18deg)}
+/* 金银流光字：深金、亮金、银白、深灰交替，缓缓流过 */
+body.home-v7 .v7-partner-text strong{font-size:1.12rem;background:linear-gradient(100deg,#6b430a 0%,#a8700f 14%,#d9a02a 26%,#6a7177 40%,#a9b0b5 50%,#6a7177 60%,#d9a02a 72%,#a8700f 86%,#6b430a 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (prefers-reduced-motion:no-preference){
+@keyframes xzs-gold{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes xzs-wave{to{background-position-x:26px,-26px}}
+@keyframes xzs-flow{to{background-position:300% 0}}
+@keyframes xzs-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes xzs-gleam{0%{transform:translateX(-140%) skewX(-18deg)}45%,100%{transform:translateX(330%) skewX(-18deg)}}
+body.home-v7 .v7-thumb{animation:xzs-gold 5s ease-in-out infinite}
+body.home-v7 .v7-thumb::before{animation:xzs-wave 2.4s linear infinite,xzs-bob 2.4s ease-in-out infinite}
+body.home-v7 .v7-thumb::after{animation:xzs-gleam 3.2s ease-in-out infinite}
+body.home-v7 .v7-partner-text strong{animation:xzs-flow 6s linear infinite}
+}
+
+/* ===== 范思哲式合作位：金色标签＋希腊回纹金边（回纹也是新中式的“回字纹”）；不再用黑色 ===== */
+body.home-v7 .v7-partner-card{border:1px solid #c9922c;box-shadow:0 1px 3px rgba(138,90,18,.25)}
+body.home-v7 .v7-partner-tag{background:linear-gradient(125deg,#8a5a12,#e3b04b 22%,#fff1b8 40%,#c9922c 58%,#8a5a12 78%,#e3b04b);background-size:240% 240%;color:#3d2404;border:1px solid #7a4e0e;border-radius:3px;letter-spacing:.12em;text-shadow:0 1px 0 rgba(255,241,184,.8);box-shadow:inset 0 0 0 1px rgba(255,241,184,.8)}
+body.home-v7 .v7-partner-go{color:#7a4e0e}
+body.home-v7 .v7-versace{position:absolute;left:0;right:0;bottom:0;height:9px;z-index:1;pointer-events:none;opacity:.9;
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='9' viewBox='0 0 18 9'%3E%3Cpath d='M0 8.5V.5h8v6H3V3.5h3M9 8.5h9' fill='none' stroke='%23b8801f' stroke-width='1.3'/%3E%3C/svg%3E") 0 0/18px 9px repeat-x}
+body.home-v7 .v7-partner-card{padding-bottom:14px}
+
+/* ===== 动效分层：平时慢、只有重点块在动；鼠标碰到或手指按住的那一块才明显 ===== */
+/* 次要面板平时不亮不转，碰到才出现 */
+body.home-v7 .v7-new-list::before,body.home-v7 .v7-new-list::after,body.home-v7 .xzs-flips .v7-flip::before,body.home-v7 .xzs-flips .v7-flip::after,body.home-v7 .v7-topnews::before,body.home-v7 .v7-topnews::after,body.home-v7 .v7-sos .v7-call-131::before,body.home-v7 .v7-sos .v7-call-131::after,body.home-v7 .xzs-tab:not(.on)::before,body.home-v7 .xzs-tab:not(.on)::after,body.home-v7 .xzs-temp::before,body.home-v7 .xzs-temp::after{opacity:0;transition:opacity .5s;animation-play-state:paused}
+body.home-v7 .v7-new-list:hover::before,body.home-v7 .v7-new-list:hover::after,body.home-v7 .xzs-flips .v7-flip:hover::before,body.home-v7 .xzs-flips .v7-flip:hover::after,body.home-v7 .v7-topnews:hover::before,body.home-v7 .v7-topnews:hover::after,body.home-v7 .v7-sos .v7-call-131:hover::before,body.home-v7 .v7-sos .v7-call-131:hover::after,body.home-v7 .xzs-tab:not(.on):hover::before,body.home-v7 .xzs-tab:not(.on):hover::after,body.home-v7 .xzs-temp:hover::before,body.home-v7 .xzs-temp:hover::after{opacity:1;animation-play-state:running}
+
+/* 今天有什么新的：点一下试听 5 秒 */
+body.home-v7 .v7-new-row.is-playing{background:rgba(200,53,43,.08)}
+body.home-v7 .v7-new-row.is-playing .v7-new-mark{background:var(--xzs-red);color:#FFF6E6}
+body.home-v7 .v7-new-row[data-armed="1"] .v7-new-text small{color:var(--xzs-red-text);font-weight:700}
+body.home-v7 .v7-new-go{min-width:1.6rem;text-align:center}
