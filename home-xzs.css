@@ -244,16 +244,29 @@ body.home-v7 [data-home-news-play].is-home-playing{outline:2px solid #8f1b15;out
 body.home-v7 [data-home-news-play].is-home-playing .v7-new-go{font-size:0}
 body.home-v7 [data-home-news-play].is-home-playing .v7-new-go::before{content:"❚❚";font-size:1.1rem}
 
-/* 触屏以页面自然滚动为先，不在滚动区上叠加鼠标跟随的变形或发光。 */
-@media (hover:none), (pointer:coarse){
-  html:has(body.home-v7),body.home-v7{height:auto;min-height:100%;overflow-x:clip;overflow-y:visible}
-  body.home-v7 .guide-home{height:auto;max-height:none;overflow:visible}
-  body.home-v7 .guide-home[data-view=home]{touch-action:pan-y pinch-zoom}
-  body.home-v7 .guide-home>.v7-grp-home,body.home-v7>header{transform:none;will-change:auto}
-  body.home-v7 .xzs-spot,body.home-v7 .xzs-blob,body.home-v7 .xzs-doorfx{display:none!important}
-  body.home-v7 .v7-card,body.home-v7 .xzs-temp,body.home-v7 .v7-call,
-  body.home-v7 .v7-card::before,body.home-v7 .v7-card::after,body.home-v7 .xzs-temp::before,body.home-v7 .xzs-temp::after,
-  body.home-v7 .v7-call::before,body.home-v7 .v7-call::after{animation:none!important;translate:none;transition:none}
+/* 手机上让浏览器滚动整个文档。不要给根节点或首页容器裁剪 overflow，
+   也不限制手势；旧版 iOS／内置网页用同一规则。保留选地点弹层的滚动锁。 */
+@media (max-width: 680px), (hover: none), (pointer: coarse) {
+  html.guide-home-page:not(.v7-sheet-open) {
+    height:auto;min-height:100%;max-height:none;overflow:visible;touch-action:auto;
+  }
+  body.home-v7,body.home-v7 .guide-home {
+    height:auto;max-height:none;overflow:visible;touch-action:auto;
+  }
+  body.home-v7 .guide-home {
+    padding-bottom:1.5rem;
+    padding-bottom:calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  }
+  /* 保留静态色彩和纹理，撤掉触屏上的整屏特效与长时间重绘。 */
+  body.home-v7::before,body.home-v7::after,
+  body.home-v7 .xzs-spot,body.home-v7 .xzs-blob,
+  body.home-v7 .xzs-doorfx,body.home-v7 .xzs-edge { display:none!important }
+  body.home-v7 .guide-home[data-view="home"] *,
+  body.home-v7 .guide-home[data-view="home"] *::before,
+  body.home-v7 .guide-home[data-view="home"] *::after {
+    animation:none!important;transition:none!important;
+  }
+  body.home-v7 .guide-home>.v7-grp-home,body.home-v7>header {transform:none;will-change:auto}
   body.home-v7 .v7-door-cap{display:block}
 }
 
