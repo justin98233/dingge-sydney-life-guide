@@ -267,6 +267,17 @@ body.home-v7 [data-home-news-play].is-home-playing .v7-new-go::before{content:"â
     animation:none!important;transition:none!important;
   }
   body.home-v7 .guide-home>.v7-grp-home,body.home-v7>header {transform:none;will-change:auto}
+  /* These cards were still separate clipped/composited layers even with
+     animations disabled. Keep the touch path on the page scroller. */
+  body.home-v7 .v7-grp-home .v7-new-list,
+  body.home-v7 .v7-grp-home .v7-topnews {
+    overflow:visible;isolation:auto;
+  }
+  body.home-v7 .v7-grp-home .v7-new-list::before,
+  body.home-v7 .v7-grp-home .v7-new-list::after,
+  body.home-v7 .v7-grp-home .v7-topnews::before,
+  body.home-v7 .v7-grp-home .v7-topnews::after {display:none}
+  body.home-v7 .xzs-flips{perspective:none}
   body.home-v7 .v7-door-cap{display:block}
 }
 

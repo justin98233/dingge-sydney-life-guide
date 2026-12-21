@@ -1,6 +1,9 @@
 'use strict';
-// Warm the full offline set after activation so push readiness is independent of it.
-if ('serviceWorker' in navigator) {
+// Do not preload the entire offline library in a regular mobile homepage tab.
+const guideInstalled = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const touchGuideHome = document.documentElement.classList.contains('guide-home-page')
+  && matchMedia('(max-width: 680px), (hover: none), (pointer: coarse)').matches;
+if ('serviceWorker' in navigator && (guideInstalled || !touchGuideHome)) {
   const warmOffline = () => navigator.serviceWorker.ready.then(registration => {
     registration.active?.postMessage({type:'warm-guide-cache'});
   }).catch(() => {});

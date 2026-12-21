@@ -4,6 +4,8 @@
   const $ = (s, r = document) => r.querySelector(s);
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mouseHover = matchMedia('(hover: hover) and (pointer: fine)');
+  const compact = matchMedia('(max-width: 680px)');
+  const desktopFX = () => mouseHover.matches && !compact.matches;
   const isTouch = e => e?.pointerType === 'touch' || !mouseHover.matches;
   if (!document.body.classList.contains('home-v7')) return;
 
@@ -14,12 +16,12 @@
     tabs.forEach(t => { const on = t.dataset.pane === name; t.classList.toggle('on', on); t.setAttribute('aria-pressed', String(on)); });
     Object.entries(panes).forEach(([k, el]) => { if (el) el.hidden = k !== name; });
     const cur = panes[name] && panes[name].querySelector('.v7-flip:not([hidden])');
-    if (cur && !still) { cur.classList.remove('xzs-flipin'); void cur.offsetWidth; cur.classList.add('xzs-flipin'); }
+    if (cur && !still && desktopFX()) { cur.classList.remove('xzs-flipin'); void cur.offsetWidth; cur.classList.add('xzs-flipin'); }
   }
   tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.pane)));
   const fw = $('#v7-flip-weather');
   // 天气取不到时（卡片一直是隐藏的），自动停在“要闻”，不留空框
-  setTimeout(() => { if (fw && fw.hidden) show('news'); }, 6000);
+  setTimeout(() => { if (desktopFX() && fw && fw.hidden) show('news'); }, 6000);
 
   // 2. 大号气温：从天气卡第一页读“悉尼 16–25° 晴”，最高温数字滚动
   const box = $('#xzs-temp'), roll = $('#xzs-roll');
@@ -38,7 +40,7 @@
       for (let k = 0; k < 20; k++) { const c = document.createElement('span'); c.textContent = k % 10; col.append(c); }
       win.append(col); roll.append(win);
       const end = 'translateY(' + (-(10 + Number(d))) + 'em)';
-      if (still) { col.style.transform = end; return; }
+      if (still || !desktopFX()) { col.style.transform = end; return; }
       col.style.transform = 'translateY(0)';
       setTimeout(() => { col.style.transition = 'transform ' + (1.6 + i * .7) + 's cubic-bezier(.16,.84,.3,1)'; col.style.transform = end; }, 250);
     });
@@ -48,7 +50,7 @@
   if (fw) { new MutationObserver(drawTemp).observe(fw, {attributes: true, childList: true, subtree: true, characterData: true}); drawTemp(); }
 
   // 3. 点门盖章（页内切换，不拖慢）
-  if (!still) document.querySelectorAll('.v7-door').forEach(a => a.addEventListener('click', () => {
+  if (!still && desktopFX()) document.querySelectorAll('.v7-door').forEach(a => a.addEventListener('click', () => {
     const ch = $('.v7-door-mark', a); if (!ch) return;
     const fx = document.createElement('div'); fx.className = 'xzs-doorfx'; fx.setAttribute('aria-hidden', 'true');
     fx.innerHTML = '<span></span>'; fx.firstChild.textContent = ch.textContent;
@@ -57,13 +59,13 @@
 
   // 4. 叮哥说话时，屏幕边缘发朱砂光
   const play = $('#welcome-play');
-  if (play && !still) {
+  if (play && !still && desktopFX()) {
     const edge = document.createElement('div'); edge.className = 'xzs-edge'; edge.hidden = true; edge.setAttribute('aria-hidden', 'true'); document.body.append(edge);
     new MutationObserver(() => { edge.hidden = play.getAttribute('aria-pressed') !== 'true'; }).observe(play, {attributes: true, attributeFilter: ['aria-pressed']});
   }
 
   // 6. 鼠标光斑、面板反光和页面微转：跟着鼠标走；鼠标不动或在手机上，光自己漂
-  if (!still && mouseHover.matches) {
+  if (!still && desktopFX()) {
     const root = document.documentElement;
     const spot = document.createElement('div'); spot.className = 'xzs-spot'; spot.setAttribute('aria-hidden', 'true'); document.body.append(spot);
     const ring = document.createElement('span'); ring.className = 'xzs-ring'; ring.setAttribute('aria-hidden', 'true'); if (play) play.prepend(ring);
@@ -88,7 +90,7 @@
   }
 
   // 7. 速度分层：循环动画平时放慢到约 4 成；鼠标碰到或手指按住的那一块加速到明显
-  if (!still && mouseHover.matches && document.getAnimations) {
+  if (!still && desktopFX() && document.getAnimations) {
     const SLOW = .4, FAST = 2.4;
     const hot = '.v7-hero,.v7-door,.v7-partner-card,.v7-new-list,.v7-sos .v7-call,.xzs-temp,.xzs-flips,.v7-topnews';
     const setRate = (anims, r) => anims.forEach(a => { try { a.updatePlaybackRate(r); } catch (e) { a.playbackRate = r; } });
@@ -152,5 +154,5 @@
   })();
 
   // 5. 背景墨晕
-  if (!still && mouseHover.matches) ['a', 'b'].forEach(k => { const d = document.createElement('i'); d.className = 'xzs-blob xzs-blob-' + k; d.setAttribute('aria-hidden', 'true'); document.body.prepend(d); });
+  if (!still && desktopFX()) ['a', 'b'].forEach(k => { const d = document.createElement('i'); d.className = 'xzs-blob xzs-blob-' + k; d.setAttribute('aria-hidden', 'true'); document.body.prepend(d); });
 })();
