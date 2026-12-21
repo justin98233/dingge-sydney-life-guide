@@ -68,3 +68,10 @@
 h1,h2,h3,h4,.quote,body>header .brand,.news-brand{font-family:"DinggeTitleSerif","STSongti-SC-Black","Songti SC","Noto Serif SC",serif!important;font-weight:900!important}
 /* 站名标志可点回首页（2026-12-10） */
 a.news-brand,a.hero-brand{text-decoration:none;cursor:pointer}
+
+/* 新闻正文沿用首页的浅拉丝银与细鎏金；不增加动效。 */
+body.news-listen main{
+  background:linear-gradient(120deg,#fdfbf7,#f1eee8 46%,#fcf9f2);
+  border-color:#b9a582;
+  box-shadow:inset 0 1px #fff,0 2px 8px #624d2021;
+}

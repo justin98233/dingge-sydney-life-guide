@@ -231,3 +231,43 @@ body.home-v7 .v7-new-row.is-playing{background:rgba(200,53,43,.08)}
 body.home-v7 .v7-new-row.is-playing .v7-new-mark{background:var(--xzs-red);color:#FFF6E6}
 body.home-v7 .v7-new-row[data-armed="1"] .v7-new-text small{color:var(--xzs-red-text);font-weight:700}
 body.home-v7 .v7-new-go{min-width:1.6rem;text-align:center}
+
+/* 当期要闻始终在天气下面；阅读链接与点播分开。 */
+body.home-v7 #v7-topnews{margin:0}
+body.home-v7 #v7-topnews .v7-topnews-head{position:static}
+body.home-v7 #v7-topnews .v7-topnews-play{position:static;display:inline-flex;min-height:44px;align-items:center}
+body.home-v7 #v7-topnews .v7-topnews-play::after{content:"";position:absolute;inset:0;z-index:2}
+body.home-v7 #v7-topnews:focus-within{outline:2px solid #8f1b15;outline-offset:2px}
+body.home-v7 .v7-home-audio-status{margin:0 .25rem;color:var(--xzs-dim);font-size:.9rem}
+body.home-v7 .v7-home-audio-status:empty{display:none}
+body.home-v7 [data-home-news-play].is-home-playing{outline:2px solid #8f1b15;outline-offset:-3px}
+body.home-v7 [data-home-news-play].is-home-playing .v7-new-go{font-size:0}
+body.home-v7 [data-home-news-play].is-home-playing .v7-new-go::before{content:"❚❚";font-size:1.1rem}
+
+/* 触屏以页面自然滚动为先，不在滚动区上叠加鼠标跟随的变形或发光。 */
+@media (hover:none), (pointer:coarse){
+  html:has(body.home-v7),body.home-v7{height:auto;min-height:100%;overflow-x:clip;overflow-y:visible}
+  body.home-v7 .guide-home{height:auto;max-height:none;overflow:visible}
+  body.home-v7 .guide-home[data-view=home]{touch-action:pan-y pinch-zoom}
+  body.home-v7 .guide-home>.v7-grp-home,body.home-v7>header{transform:none;will-change:auto}
+  body.home-v7 .xzs-spot,body.home-v7 .xzs-blob,body.home-v7 .xzs-doorfx{display:none!important}
+  body.home-v7 .v7-card,body.home-v7 .xzs-temp,body.home-v7 .v7-call,
+  body.home-v7 .v7-card::before,body.home-v7 .v7-card::after,body.home-v7 .xzs-temp::before,body.home-v7 .xzs-temp::after,
+  body.home-v7 .v7-call::before,body.home-v7 .v7-call::after{animation:none!important;translate:none;transition:none}
+  body.home-v7 .v7-door-cap{display:block}
+}
+
+/* 入口内页只留拉丝银和一线鎏金，不沿用首页旋转、追光。 */
+body.home-v7 .guide-home[data-view]:not([data-view=home]){
+  --xzs-inner-silver:linear-gradient(112deg,#fcfaf4 0%,#f2efea 48%,#fdfbf6 100%);
+  --xzs-inner-gold:#ae8c50;
+}
+body.home-v7 .guide-home[data-view]:not([data-view=home]) .v7-tabs{
+  background:linear-gradient(105deg,#faf7f0,#ecebe7 48%,#fbf8f1);border-bottom:1px solid var(--xzs-inner-gold)
+}
+body.home-v7 .guide-home[data-view]:not([data-view=home]) .v7-tabs a:not([aria-current]){
+  background:var(--xzs-inner-silver);box-shadow:none
+}
+body.home-v7 .guide-home[data-view]:not([data-view=home]) :is(.v7-card,.v7-newscard,.tile-finder,.v7-short,.v7-placebar,.v7-ling-card,.detail){
+  background:var(--xzs-inner-silver);border-color:#b9a582;box-shadow:inset 0 1px #fff8,0 1px 2px #51412012
+}

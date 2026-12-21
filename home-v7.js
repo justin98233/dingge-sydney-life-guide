@@ -21,6 +21,8 @@
 
   let homeBrief = null;
   let homeGreeting = null;
+  let publishedHomeIssue = null;
+  let loadingHomeIssue = true;
   function sydneyNow() {
     try {
       const parts = new Intl.DateTimeFormat('en-AU', {
@@ -94,6 +96,64 @@
 
   // 首页要闻只从线上已发布的当期数据取前两条，不读草稿、不另编。
   const topNews = $('#v7-topnews');
+  const archive = 'bulletin-archive' + (hk ? '-hk' : '') + '.html';
+  const homeAudio = topNews ? new Audio() : null;
+  const mobileInput = () => matchMedia('(hover: none), (pointer: coarse)').matches;
+  const audioStatus = $('#v7-home-audio-status');
+  function announceAudio(message) { if (audioStatus) audioStatus.textContent = message; }
+  const homeNewsLinks = [...document.querySelectorAll('[data-home-news-play]')];
+  if (homeAudio) {
+    homeAudio.preload = 'none';
+    const idle = () => homeNewsLinks.forEach(link => {
+      link.classList.remove('is-home-playing');
+      link.removeAttribute('aria-label');
+    });
+    function stopHomeAudio() { homeAudio.pause(); idle(); }
+    homeAudio.addEventListener('pause', idle);
+    homeAudio.addEventListener('ended', () => { idle(); announceAudio(''); });
+    homeAudio.addEventListener('error', () => {
+      idle();
+      announceAudio(say('音频暂时无法播放，可点「今日要闻」阅读。', '音頻暫時無法播放，可點「今日要聞」閱讀。'));
+    });
+    document.addEventListener('dingge:welcome-play', stopHomeAudio);
+    document.addEventListener('dingge:preview-play', stopHomeAudio);
+    window.addEventListener('hashchange', stopHomeAudio);
+    window.addEventListener('pagehide', stopHomeAudio);
+    for (const link of homeNewsLinks) link.addEventListener('click', event => {
+      if (!(mobileInput() || event.pointerType === 'touch') || event.defaultPrevented ||
+          event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if (loadingHomeIssue) {
+        announceAudio(say('正在读取今日新闻，请稍后再点播放。', '正在讀取今日新聞，請稍後再點播放。'));
+        return;
+      }
+      const current = sydneyNow();
+      if (!publishedHomeIssue || !current || publishedHomeIssue.date !== current.iso) {
+        stopHomeAudio();
+        location.assign(publishedHomeIssue?.href || archive);
+        return;
+      }
+      if (!publishedHomeIssue.audio) { location.assign(publishedHomeIssue.href); return; }
+      if (!homeAudio.paused) { stopHomeAudio(); announceAudio(''); return; }
+      document.dispatchEvent(new Event('dingge:home-bulletin-play'));
+      const source = new URL(publishedHomeIssue.audio, location.href).href;
+      if (homeAudio.src !== source) homeAudio.src = source;
+      homeAudio.play().then(() => {
+        if (homeAudio.paused) return;
+        homeNewsLinks.forEach(el => {
+          el.classList.add('is-home-playing');
+          el.setAttribute('aria-label', say('暂停今日世界新闻', '暫停今日世界新聞'));
+        });
+        announceAudio(say('正在播放今日新闻。再点一下可暂停。', '正在播放今日新聞。再點一下可暫停。'));
+        track('听-播放');
+      }).catch(err => {
+        if (err?.name === 'AbortError') return;
+        idle();
+        announceAudio(say('音频暂时无法播放，可点「今日要闻」阅读。', '音頻暫時無法播放，可點「今日要聞」閱讀。'));
+      });
+    });
+  }
   if (topNews) {
     fetch('bulletin-data.json', {cache: 'no-cache'}).then(r => {
       if (!r.ok) throw new Error('bulletin');
@@ -104,6 +164,8 @@
       if (data.share !== 'bulletin-audio-' + compact + '-' + data.number + '.html') return;
       const href = hk ? data.share.replace(/\.html$/,'-hk.html') : data.share;
       const [, month, day] = data.date.split('-');
+      const audioFile = typeof data.audio === 'string' && new RegExp('^bulletin-' + compact + '(?:-[a-zA-Z0-9]+)*[.]mp3$').test(data.audio) ? data.audio : null;
+      publishedHomeIssue = {date: data.date, href, audio: audioFile};
       const rows = (hk ? data.hk : data.sc);
       if (!Array.isArray(rows)) return;
       const selected = rows.slice(0, 2);
@@ -120,13 +182,37 @@
         li.append(heading, meta, p);
         return li;
       });
-      $('#v7-topnews-list').replaceChildren(...items);
+      const listEl = $('#v7-topnews-list');
       const statusEl = $('#v7-topnews-edition');
+      const readLink = $('#v7-topnews-listen');
+      const row = $('#v7-new-listen');
+      const door = $('.v7-door[data-home-news-play]');
+      listEl.replaceChildren(...items);
       function markEditionDate() {
         const current = sydneyNow();
         if (current) { now = current; drawGreeting(); }
-        const label = current && current.iso !== data.date ? say('最近一期 · ', '最近一期 · ') : '';
-        statusEl.textContent = label + Number(month) + '月' + Number(day) + '日 · 第 ' + data.number + ' 期';
+        const today = current?.iso === data.date;
+        listEl.hidden = !today;
+        statusEl.textContent = today
+          ? Number(month) + '月' + Number(day) + '日 · 第 ' + data.number + ' 期'
+          : say('今日尚未更新', '今日尚未更新');
+        const lastDate = Number(month) + '月' + Number(day) + '日';
+        const olderText = say('查看最近一期（', '查看最近一期（') + lastDate + '）';
+        readLink.href = href;
+        readLink.textContent = today ? say('读这一期 ›','讀這一期 ›') : olderText + ' ›';
+        if (mobileInput() && door) {
+          door.href = href;
+          $('.v7-door-cap', door).textContent = today && audioFile
+            ? say('点一下，听今天的新闻','點一下，聽今天的新聞')
+            : today ? say('查看今日新闻','查看今日新聞') : say('今日尚未更新 · ','今日尚未更新 · ') + olderText;
+        }
+        if (row) {
+          row.href = mobileInput() ? readLink.href : href;
+          $('strong', row).textContent = say('世界新闻', '世界新聞') + (today ? say(' · 今日', ' · 今日') : say(' · 最近一期', ' · 最近一期'));
+          if (mobileInput()) $('small', row).textContent = today && audioFile
+            ? say('点一下，听今天的新闻','點一下，聽今天的新聞')
+            : today ? say('点进去看今日新闻','點進去看今日新聞') : say('今日尚未更新 · ','今日尚未更新 · ') + olderText;
+        }
       }
       markEditionDate();
       window.addEventListener('pageshow', markEditionDate);
@@ -141,14 +227,11 @@
           drawGreeting();
         }
       }
-      $('#v7-topnews-listen').href = href;
-      const row = $('#v7-new-listen');
-      if (row) {
-        row.href = href;
-        $('strong', row).textContent = say('世界新闻', '世界新聞') + ' 第 ' + data.number + ' 期';
-      }
-      topNews.hidden = false;
-    }).catch(() => {});
+    }).catch(() => {}).finally(() => {
+      loadingHomeIssue = false;
+      if (!publishedHomeIssue) $('#v7-topnews-edition').textContent = say('今日要闻暂未加载','今日要聞暫未載入');
+      if (!homeAudio || homeAudio.paused) announceAudio('');
+    });
   }
 
   // 天气（Open-Meteo，悉尼，免费免 key）：今天、明天、后天三页；取不到整张卡不显示
@@ -291,6 +374,7 @@
       bulletinAudio.addEventListener('play', () => { if (running) stop(); });
       document.addEventListener('dingge:welcome-play', () => { if (!bulletinAudio.paused) bulletinAudio.pause(); });
     }
+    document.addEventListener('dingge:home-bulletin-play', () => { if (running) stop(); });
     window.addEventListener('pagehide', () => { if (running) stop(); });
     avatar.addEventListener('animationend', () => avatar.classList.remove('welcome-wave'));
     document.addEventListener('visibilitychange', () => { if (document.hidden && running) stop(); });

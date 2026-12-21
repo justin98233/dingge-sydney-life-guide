@@ -3,6 +3,8 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mouseHover = matchMedia('(hover: hover) and (pointer: fine)');
+  const isTouch = e => e?.pointerType === 'touch' || !mouseHover.matches;
   if (!document.body.classList.contains('home-v7')) return;
 
   // 1. 天气／要闻切换
@@ -61,12 +63,12 @@
   }
 
   // 6. 鼠标光斑、面板反光和页面微转：跟着鼠标走；鼠标不动或在手机上，光自己漂
-  if (!still) {
+  if (!still && mouseHover.matches) {
     const root = document.documentElement;
     const spot = document.createElement('div'); spot.className = 'xzs-spot'; spot.setAttribute('aria-hidden', 'true'); document.body.append(spot);
     const ring = document.createElement('span'); ring.className = 'xzs-ring'; ring.setAttribute('aria-hidden', 'true'); if (play) play.prepend(ring);
     let px = 50, py = 30, cx = 50, cy = 30, last = -1e9, raf = 0;
-    addEventListener('pointermove', e => { px = Math.max(0, Math.min(100, e.clientX / innerWidth * 100)); py = Math.max(0, Math.min(100, e.clientY / innerHeight * 100)); last = performance.now(); }, {passive: true});
+    addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; px = Math.max(0, Math.min(100, e.clientX / innerWidth * 100)); py = Math.max(0, Math.min(100, e.clientY / innerHeight * 100)); last = performance.now(); }, {passive: true});
     addEventListener('pointerleave', () => { last = -1e9; });
     const loop = now => {
       const t = now / 2000, idle = now - last > 2500;
@@ -86,7 +88,7 @@
   }
 
   // 7. 速度分层：循环动画平时放慢到约 4 成；鼠标碰到或手指按住的那一块加速到明显
-  if (!still && document.getAnimations) {
+  if (!still && mouseHover.matches && document.getAnimations) {
     const SLOW = .4, FAST = 2.4;
     const hot = '.v7-hero,.v7-door,.v7-partner-card,.v7-new-list,.v7-sos .v7-call,.xzs-temp,.xzs-flips,.v7-topnews';
     const setRate = (anims, r) => anims.forEach(a => { try { a.updatePlaybackRate(r); } catch (e) { a.playbackRate = r; } });
@@ -96,7 +98,7 @@
     let cur = null;
     const enter = el => { if (cur === el) return; leave(); cur = el; inside(el).forEach(a => { if (a.effect.getTiming().iterations === Infinity) { a.__hot = 1; a.updatePlaybackRate(FAST); } }); };
     const leave = () => { if (!cur) return; inside(cur).forEach(a => { a.__hot = 0; if (a.effect.getTiming().iterations === Infinity) a.updatePlaybackRate(SLOW); }); cur = null; };
-    document.addEventListener('pointerover', e => { const el = e.target.closest && e.target.closest(hot); if (el) enter(el); else leave(); }, {passive: true});
+    document.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const el = e.target.closest && e.target.closest(hot); if (el) enter(el); else leave(); }, {passive: true});
     document.addEventListener('pointerup', () => setTimeout(leave, 900), {passive: true});
     document.addEventListener('pointercancel', leave, {passive: true});
   }
@@ -111,6 +113,7 @@
     const hk = /-hk\.html/.test(location.pathname);
     const T = (sc, tc) => hk ? tc : sc;
     rows.forEach(r => {
+      if (isTouch() && r.dataset.preview !== 'preview-pension.mp3') return;
       const sub = r.querySelector('small'); r.dataset.hint = r.dataset.hint || '点一下，听一听';
       const go = r.querySelector('.v7-new-go'); if (go) go.textContent = '▶';
       if (sub) sub.textContent = r.dataset.hint === '点进去看一下' ? T('点进去看一下', '點進去看一下') : T('点一下，听 5 秒', '點一下，聽 5 秒');
@@ -125,10 +128,15 @@
       row.dataset.armed = armed ? '1' : '';
     }
     rows.forEach(row => row.addEventListener('click', async e => {
+      if (isTouch(e) && row.dataset.preview !== 'preview-pension.mp3') {
+        if (active) stop(active, false);
+        return;
+      }
       if (row.dataset.armed === '1' && !row.classList.contains('is-playing')) return;   // 已经听过：这一下就是进去
       e.preventDefault();
       if (active === row && row.classList.contains('is-playing')) { stop(row, true); return; }
       if (active && active !== row) stop(active, false);
+      document.dispatchEvent(new Event('dingge:preview-play'));
       const w = document.querySelector('#welcome-audio'); if (w) w.pause();
       active = row;
       row.classList.add('is-playing');
@@ -138,9 +146,11 @@
       try { await audio.play(); } catch (err) { stop(row, true); return; }
       guard = setTimeout(() => stop(row, true), 14000);   // 保险：最长 14 秒
     }));
+    document.addEventListener('dingge:home-bulletin-play', () => { if (active) stop(active, false); });
+    document.addEventListener('dingge:welcome-play', () => { if (active) stop(active, false); });
     audio.addEventListener('ended', () => { if (active) stop(active, true); });
   })();
 
   // 5. 背景墨晕
-  if (!still) ['a', 'b'].forEach(k => { const d = document.createElement('i'); d.className = 'xzs-blob xzs-blob-' + k; d.setAttribute('aria-hidden', 'true'); document.body.prepend(d); });
+  if (!still && mouseHover.matches) ['a', 'b'].forEach(k => { const d = document.createElement('i'); d.className = 'xzs-blob xzs-blob-' + k; d.setAttribute('aria-hidden', 'true'); document.body.prepend(d); });
 })();
