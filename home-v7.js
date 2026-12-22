@@ -569,6 +569,7 @@
     }
     const tabs = $('#v7-tabs');
     const tools = $('#guide-tools');
+    let syncToolsPosition = () => {};
     if (tools && tabs) {
       const jump = document.createElement('button');
       jump.type = 'button';
@@ -582,14 +583,52 @@
         tools.scrollIntoView({block:'end',inline:'nearest',behavior:'instant'});
       };
       const updates = $('.v7-new-list', main);
+      let afterUpdates;
       if (updates) {
-        const afterUpdates = jump.cloneNode(true);
+        afterUpdates = jump.cloneNode(true);
         afterUpdates.textContent = say('往下看 · 常用工具 ↓','往下看 · 常用工具 ↓');
         updates.after(afterUpdates);
         afterUpdates.addEventListener('click', scrollToTools);
       }
       tabs.after(jump);
       jump.addEventListener('click', scrollToTools);
+
+      const mobile = window.matchMedia('(max-width:680px), (hover:none) and (pointer:coarse)');
+      const news = updates?.closest('.v7-news');
+      if (news?.parentElement === main && tools.parentElement === main) {
+        const homePosition = document.createComment('guide-tools-footer');
+        tools.before(homePosition);
+        const intro = $('.intro-key', tools);
+        const introPosition = document.createComment('guide-intro');
+        intro?.before(introPosition);
+        const footerIntro = document.createElement('section');
+        footerIntro.className = 'home-utilities dg-four-tools';
+        const introRow = document.createElement('div');
+        introRow.className = 'family-actions';
+        footerIntro.append(introRow);
+        let moved = false;
+        syncToolsPosition = () => {
+          const shouldMove = mobile.matches && main.dataset.view === 'home';
+          if (moved === shouldMove) return;
+          moved = shouldMove;
+          if (shouldMove) {
+            news.before(tools);
+            if (intro) {
+              homePosition.before(footerIntro);
+              introRow.append(intro);
+            }
+          } else {
+            homePosition.after(tools);
+            if (intro) introPosition.after(intro);
+            footerIntro.remove();
+          }
+          jump.style.display = shouldMove ? 'none' : '';
+          if (afterUpdates) afterUpdates.style.display = shouldMove ? 'none' : '';
+        };
+        if (mobile.addEventListener) mobile.addEventListener('change', syncToolsPosition);
+        else if (mobile.addListener) mobile.addListener(syncToolsPosition);
+      }
+
       const installLink = $('#home-install', tools);
       const installGuide = $('#install-guide', tools);
       if (installLink && installGuide) {
@@ -630,6 +669,7 @@
       const view = viewOf(location.hash);
       const before = main.dataset.view || 'home';
       main.dataset.view = view;
+      syncToolsPosition();
       const dir = Math.sign(posOf(view) - posOf(before));
       if (dir && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         main.dataset.slide = dir > 0 ? 'r' : 'l';
