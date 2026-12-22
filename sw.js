@@ -22,7 +22,8 @@ self.addEventListener('notificationclick', event => {
 });
 const STARTUP = ['index.html', 'index-hk.html', 'style.css', 'app.js', 'notifications.js', 'brand-logo-hm.svg', 'icon-192-hm.png', 'icon-512-hm.png'];
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(STARTUP)).then(() => self.skipWaiting()));
+  const fresh = STARTUP.map(path => new Request(new URL(path, self.registration.scope), {cache: 'reload'}));
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(fresh)).then(() => self.skipWaiting()));
 });
 let warming;
 self.addEventListener('message', event => {
@@ -65,14 +66,18 @@ async function bulletinLatest(req) {
 async function networkFirst(req) {
   const cache = await caches.open(CACHE);
   try {
-    const res = await fetch(req);
-    if (res && res.ok) cache.put(req, res.clone());
+    // Force revalidation even when a previous release sent a long HTTP-cache lifetime.
+    const res = await fetch(req, {cache: 'no-cache'});
+    if (res && res.ok) {
+      try { await cache.put(req, res.clone()); } catch {}
+    }
     return res;
   } catch (error) {
     const hit = await cache.match(req, {ignoreSearch: true});
     if (hit) return hit;
     if (req.mode === 'navigate') {
-      const home = await cache.match('index.html');
+      const isTraditional = new URL(req.url).pathname.endsWith('/index-hk.html');
+      const home = await cache.match(isTraditional ? 'index-hk.html' : 'index.html');
       if (home) return home;
     }
     throw error;
