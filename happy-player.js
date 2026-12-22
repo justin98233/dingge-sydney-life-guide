@@ -58,8 +58,6 @@ document.body.insertAdjacentHTML("beforeend", `
 <p class="share-slogan">${tr("听个笑话，开心一下。","聽個笑話，開心一下。")}</p>
 <p class="share-purpose">${tr("原创逗乐音频，点开就能听。","原創逗樂音頻，點開就能聽。")}</p>
 <h3 id="share-episode-name"></h3><p id="share-description"></p>
-<div class="share-actions dg-share-destinations" role="group" aria-label="${tr("选择转发方式","選擇轉發方式")}"><button type="button" id="wechat-share">${tr("微信","微信")}</button><a id="sms-share" class="happy-time-back">${tr("手机短信","手機短訊")}</a></div>
-<p class="share-help">${tr("微信通过手机的分享菜单选择；短信会打开信息草稿。","微信透過手機的分享選單選擇；短訊會開啟訊息草稿。")}</p>
 <div class="wechat-preview"><div><strong class="card-title"></strong><p class="card-description"></p><small>dingge-guide.pages.dev</small></div><img class="card-cover" alt=""></div>
 <div class="share-actions"><a id="share-open" class="happy-time-back">${tr("打开收听页","開啟收聽頁")}</a><button type="button" id="copy-link">${tr("复制链接","複製連結")}</button></div>
 <details class="share-other"><summary>${tr("复制链接等其他方式","複製連結等其他方式")}</summary><label for="share-link">${tr("这集的链接","這集的連結")}</label><input id="share-link" readonly></details><p id="share-status" role="status"></p></div></dialog>`);
@@ -324,15 +322,19 @@ for (const feature of main.querySelectorAll('.happy-time-video')) {
   shareCards.push(feature);
 }
 for (const card of shareCards) {
-  card.querySelector(".share-episode").addEventListener("click", () => {
+  card.querySelector(".share-episode").addEventListener("click", async () => {
     const url = new URL(`share-${card.id}${hk ? "-hk" : ""}.html`, 'https://dingge-guide.pages.dev/');
-    history.replaceState(null, "", location.pathname + location.search + "#" + card.id);
     shareLink.value = url.href;
     shareTitle = `${tr("开心时光","開心時光")}｜${card.querySelector("h3").textContent}`;
     shareDescription = card.dataset.description || "";
-    const isApple = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    const smsJoin = isApple ? '&' : '?';
-    document.querySelector('#sms-share').href = 'sms:' + smsJoin + 'body=' + encodeURIComponent(shareTitle + '\n' + url.href);
+    if (typeof navigator.share === "function") {
+      try {
+        await navigator.share({title: shareTitle, url: url.href});
+        return;
+      } catch (error) {
+        if (error?.name === "AbortError") return;
+      }
+    }
     document.querySelector("#share-title").textContent = tr("开心时光", "開心時光");
     document.querySelector("#share-episode-name").textContent = card.querySelector("h3").textContent;
     document.querySelector("#share-description").textContent = shareDescription;
@@ -344,8 +346,8 @@ for (const card of shareCards) {
       image.alt = shareTitle;
     }
     document.querySelector(".share-other").open = false;
-    shareStatus.textContent = "";
-    shareDialog.showModal();
+    shareStatus.textContent = tr("无法打开系统分享，可复制链接。","無法開啟系統分享，可複製連結。");
+    if (!shareDialog.open) shareDialog.showModal();
   });
 }
 document.querySelector("#copy-link").addEventListener("click", async () => {
@@ -358,24 +360,6 @@ document.querySelector("#copy-link").addEventListener("click", async () => {
     shareLink.select();
     shareStatus.textContent = hk ? "請複製上方已選取的連結" : "请复制上方已选取的链接";
   }
-});
-document.querySelector("#wechat-share").addEventListener("click", async () => {
-  if (/MicroMessenger/i.test(navigator.userAgent)) {
-    const atEpisode = location.pathname === new URL(shareLink.value).pathname;
-    shareStatus.textContent = atEpisode
-      ? tr("点微信右上角「···」，再选「发送给朋友」。","點微信右上角「···」，再選「傳送給朋友」。")
-      : tr("先打开下方收听页，再点微信右上角「···」发送给朋友。","先開啟下方收聽頁，再點微信右上角「···」傳送給朋友。");
-    return;
-  }
-  if (typeof navigator.share === "function") {
-    try {
-      await navigator.share({title: shareTitle, url: shareLink.value});
-      return;
-    } catch (error) {
-      if (error.name === "AbortError") return;
-    }
-  }
-  shareStatus.textContent = tr("这个浏览器未打开分享菜单。请用下方「复制链接」，到微信粘贴发送。","這個瀏覽器未開啟分享選單。請用下方「複製連結」，到微信貼上傳送。");
 });
 function locateEpisode() {
   const target = cards.find(card => "#" + card.id === location.hash);

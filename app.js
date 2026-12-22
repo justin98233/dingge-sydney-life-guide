@@ -538,23 +538,13 @@ function setupGuideShare(button, url) {
   const tip = one('#share-tip');
   const copy = one('#copy');
   if (!button || !panel || !field || !tip || !copy) return;
-  const inWeChat = /MicroMessenger/i.test(navigator.userAgent);
   const direct = one('#direct-copy');
-  if (!direct) return; // A cached pre-upgrade page must not wire the new controls incorrectly.
+  if (!direct) return;
   field.value = url;
   tip.setAttribute('role','status');
   copy.hidden = true;
-  // 只留微信和手机短信（Justin 2026-12-08）：不提供邮件，也不提示“浏览器不能分享”。
-  const mobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const sms = document.createElement('a');
-  // 发给朋友带上口号（Justin 2026-12-08）
   const slogan = say('帮你照顾老人，帮老人照顾自己。','幫你照顧老人，幫老人照顧自己。');
-  sms.href = 'sms:?&body=' + encodeURIComponent(document.title + '\n' + slogan + '\n' + url);
-  sms.className = 'action';
-  sms.textContent = say('用手机短信发送','用手機短訊發送');
-  sms.hidden = true;
-  panel.append(sms);
-  function show(message, {manual=false, text=false}={}) {
+  function show(message, {manual=false}={}) {
     panel.hidden = false;
     button.setAttribute('aria-expanded','true');
     tip.textContent = message;
@@ -562,25 +552,19 @@ function setupGuideShare(button, url) {
     field.hidden = !manual;
     const label = panel.querySelector('label[for="share-url"]');
     if (label) label.hidden = !manual;
-    sms.hidden = !text;
   }
   button.setAttribute('aria-controls',panel.id);
   button.setAttribute('aria-expanded','false');
   button.onclick = async () => {
-    if (inWeChat) {
-      show(say('请点微信右上角「···」→「发送给朋友」。','請點微信右上角「···」→「傳送給朋友」。'));
-      return;
-    }
     if (typeof navigator.share === 'function') {
       try {
-        await navigator.share({title:document.title,text:document.title + '\n' + slogan,url});
+        await navigator.share({title:document.title,text:slogan,url});
         return;
       } catch (error) {
-        if (error.name === 'AbortError') return; // 读者自己关掉分享菜单，不再提示
+        if (error?.name === 'AbortError') return;
       }
     }
-    if (mobile) { show('', {text:true}); return; }
-    direct.click();
+    show(say('无法打开系统分享，可复制链接。','無法開啟系統分享，可複製連結。'), {manual:true});
   };
   direct.onclick = async () => {
     let copied = false;

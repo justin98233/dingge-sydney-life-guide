@@ -847,15 +847,10 @@
     });
     $('#v7-help-self').addEventListener('click', () => { $('#v7-ling-list-title').scrollIntoView({behavior: 'smooth', block: 'start'}); track('领-自己办'); });
     const family = $('#v7-help-family');
-    family.addEventListener('click', async () => {
-      track('领-让子女帮办');
-      const url = new URL('index' + (hk ? '-hk' : '') + '.html#lingqu', location.href).href;
-      try {
-        if (navigator.share) { await navigator.share({title: document.title, url}); return; }
-        await navigator.clipboard.writeText(url);
-        $('small', family).textContent = say('已复制链接，发给家人就行', '已複製連結，發給家人就行');
-      } catch {}
-    });
+    nativeShareWithFallback(family, () => ({
+      title: document.title,
+      url: new URL('index' + (hk ? '-hk' : '') + '.html#lingqu', location.href).href
+    }), () => track('领-让子女帮办'));
   }
 
   /* ---------- 3c3. “享”页：一两分钟乐一乐，页内直接播放（一次只播一条） ---------- */
@@ -876,12 +871,67 @@
     });
   }
 
+  function nativeShareWithFallback(button, getPayload, onTap) {
+    const hint = document.createElement('span');
+    hint.setAttribute('role', 'status');
+    const backup = document.createElement('button');
+    backup.type = 'button';
+    backup.textContent = say('复制链接', '複製連結');
+    const field = document.createElement('input');
+    field.type = 'url'; field.readOnly = true; field.style.maxWidth = '100%';
+    field.setAttribute('aria-label', say('要分享的链接', '要分享的連結'));
+    hint.hidden = backup.hidden = field.hidden = true;
+    button.after(hint, backup, field);
+    const show = msg => { hint.hidden = false; hint.textContent = msg; };
+    backup.addEventListener('click', async () => {
+      const payload = getPayload();
+      if (!payload) return;
+      try {
+        await navigator.clipboard.writeText(payload.url);
+        field.hidden = true;
+        show(say('链接已复制。', '連結已複製。'));
+      } catch {
+        field.value = payload.url; field.hidden = false;
+        field.focus(); field.select();
+        show(say('请复制下方链接。', '請複製下方連結。'));
+      }
+    });
+    button.addEventListener('click', async (event) => {
+      if (button.tagName === 'A') event.preventDefault();
+      const payload = getPayload();
+      if (!payload) {
+        show(say('链接还在加载，请稍后再点。', '連結還在載入，請稍後再點。'));
+        return;
+      }
+      hint.hidden = backup.hidden = field.hidden = true;
+      onTap?.();
+      if (typeof navigator.share === 'function') {
+        try { await navigator.share(payload); return; }
+        catch (error) { if (error?.name === 'AbortError') return; }
+      }
+      backup.hidden = false;
+      show(say('无法打开系统分享，可复制链接。', '無法開啟系統分享，可複製連結。'));
+    });
+    return () => { hint.hidden = true; };
+  }
+
+  for (const link of document.querySelectorAll('.v7-short-page')) {
+    const url = new URL(link.href, location.href);
+    if (!/^share-happy-time-[a-z0-9-]+\.html$/.test(url.pathname.split('/').pop())) continue;
+    const title = (link.getAttribute('aria-label') || link.textContent).match(/《([^》]+)》/)?.[1];
+    if (title) {
+      link.setAttribute('aria-label', say('转发《', '轉發《') + title + '》');
+      nativeShareWithFallback(link, () => ({title: say('开心时光', '開心時光') + '｜' + title, url: url.href}));
+    }
+  }
+
   /* ---------- 3d. “听”页的大播放卡：播放最新一期世界新闻 ---------- */
   const newsPlay = $('#v7-news-play');
   if (newsPlay) {
     const fill = $('#v7-news-fill'), title = $('#v7-news-title'), text = $('#v7-news-text'), share = $('#v7-news-share');
     const audio = new Audio();
-    let ready = false, shareUrl = '';
+    let ready = false, shareUrl = '', shareTitle = '';
+    const clearShareLoading = nativeShareWithFallback(share, () => shareUrl ? {title: shareTitle, url: shareUrl} : null, () => track('听-发给朋友'));
     fetch('bulletin-data.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
       audio.preload = 'metadata';
       audio.src = d.audio;
@@ -890,6 +940,8 @@
       const page = hk ? d.share.replace(/\.html$/, '-hk.html') : d.share;
       text.href = page;
       shareUrl = new URL(page, location.href).href;
+      shareTitle = say('叮哥｜世界新闻联播', '叮哥｜世界新聞聯播') + ' · ' + title.textContent;
+      clearShareLoading();
     }).catch(() => { newsPlay.disabled = true; });
     audio.addEventListener('loadedmetadata', () => {
       if (Number.isFinite(audio.duration)) title.textContent += ' · ' + say('约 ', '約 ') + Math.max(1, Math.round(audio.duration / 60)) + say(' 分钟', ' 分鐘');
@@ -903,15 +955,7 @@
       if (audio.paused) { audio.play().then(() => { newsPlay.textContent = '❚❚'; newsPlay.setAttribute('aria-label', say('暂停', '暫停')); track('听-播放'); }).catch(() => {}); }
       else audio.pause();
     });
-    share.addEventListener('click', async () => {
-      if (!shareUrl) return;
-      track('听-发给朋友');
-      try {
-        if (navigator.share) { await navigator.share({title: document.title, url: shareUrl}); return; }
-        await navigator.clipboard.writeText(shareUrl);
-        share.textContent = say('已复制链接', '已複製連結');
-      } catch {}
-    });
+
   }
 
   /* ---------- 4. 点击统计（Umami 事件；页面上写好 data-umami-event 的不重复记） ---------- */

@@ -36,7 +36,7 @@
     let url;
     try {
       url=new URL(link.href);
-      if(url.origin!==location.origin||!/\/bulletin-audio-\d{8}-\d+(?:-hk)?\.html$/.test(url.pathname))return;
+      if((url.origin!==location.origin && url.origin!=='https://dingge-guide.pages.dev')||!/\/bulletin-audio-\d{8}-\d+(?:-hk)?\.html$/.test(url.pathname))return;
     }catch{return;}
     if(control.hasAttribute('data-news-copy')){
       try{
@@ -49,16 +49,10 @@
       }
       return;
     }
-    if(/MicroMessenger/i.test(navigator.userAgent)){
-      status.textContent=group.dataset.newsShare==='landing'
-        ? t('点微信右上角「···」，再选「发送给朋友」。','點微信右上角「···」，再選「傳送給朋友」。')
-        : t('先打开下方的本期收听页，再点微信右上角「···」转发。','先開啟下方的本期收聽頁，再點微信右上角「···」轉發。');
-      return;
-    }
     if(typeof navigator.share==='function'){
-      try{await navigator.share({title:group.dataset.shareTitle,text:group.dataset.shareTitle+'\n'+t('帮你照顾老人，帮老人照顾自己。','幫你照顧老人，幫老人照顧自己。'),url:url.href});return;}
+      try{await navigator.share({title:group.dataset.shareTitle,text:t('帮你照顾老人，帮老人照顾自己。','幫你照顧老人，幫老人照顧自己。'),url:url.href});return;}
       catch(error){if(error?.name==='AbortError')return;}
     }
-    status.textContent=t('浏览器没有打开分享菜单。可以复制本期链接，再发给朋友。','瀏覽器沒有開啟分享選單。可以複製本期連結，再傳給朋友。');
+    status.textContent=t('无法打开系统分享，可复制本期链接。','無法開啟系統分享，可複製本期連結。');
   });
 })();
