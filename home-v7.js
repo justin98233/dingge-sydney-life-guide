@@ -20,6 +20,7 @@
   let homeBrief = null;
   let homeGreeting = null;
   let publishedHomeIssue = null;
+  let refreshCompactUpdates = () => {};
   let loadingHomeIssue = true;
   function sydneyNow() {
     try {
@@ -176,7 +177,9 @@
       const href = hk ? data.share.replace(/\.html$/,'-hk.html') : data.share;
       const [, month, day] = data.date.split('-');
       const audioFile = typeof data.audio === 'string' && new RegExp('^bulletin-' + compact + '(?:-[a-zA-Z0-9]+)*[.]mp3$').test(data.audio) ? data.audio : null;
-      publishedHomeIssue = {date: data.date, href, audio: audioFile};
+      const publishedAt = typeof data.publishedAt === 'string' && data.publishedAt.startsWith(data.date + 'T') && Number.isFinite(Date.parse(data.publishedAt))
+        ? data.publishedAt : data.date;
+      publishedHomeIssue = {date: data.date, publishedAt, href, audio: audioFile};
       const rows = (hk ? data.hk : data.sc);
       if (!Array.isArray(rows)) return;
       const selected = rows.slice(0, 2);
@@ -205,6 +208,7 @@
         const current = sydneyNow();
         if (current) { now = current; drawGreeting(); }
         const today = current?.iso === data.date;
+        refreshCompactUpdates();
         listEl.hidden = !today;
         if (row) row.classList.toggle('dg-fresh-issue', today);
         statusEl.textContent = today
@@ -252,6 +256,7 @@
       }
     }).catch(() => {}).finally(() => {
       loadingHomeIssue = false;
+      refreshCompactUpdates();
       if (!publishedHomeIssue) $('#v7-topnews-edition').textContent = say('今日要闻暂未加载','今日要聞暫未載入');
       if (!homeAudio || homeAudio.paused) announceAudio('');
     });
@@ -607,9 +612,60 @@
         introRow.className = 'family-actions';
         footerIntro.append(introRow);
         let moved = false;
+        const candidates = [...updates.querySelectorAll(':scope > .v7-new-row[data-dg-kind]')];
+        if (intro && candidates.length) {
+          const first = document.createElement('a');
+          first.className = 'v7-new-row dg-first-visit';
+          first.href = intro.href;
+          const badge = document.createElement('b');
+          badge.className = 'v7-new-mark';
+          badge.setAttribute('aria-hidden','true');
+          badge.textContent = '初';
+          const title = document.createElement('strong');
+          title.textContent = say('第一次来？看看怎么用','第一次來？看看怎麼用');
+          const copy = document.createElement('span');
+          copy.className = 'v7-new-text';
+          copy.append(title);
+          const arrow = $('.v7-new-go', candidates[0])?.cloneNode(true);
+          first.append(badge,copy);
+          if (arrow) first.append(arrow);
+          refreshCompactUpdates = () => {
+            const compact = mobile.matches && main.dataset.view === 'home';
+            if (!compact) {
+              if (first.isConnected) {
+                first.remove();
+                for (const row of candidates) {
+                  row.style.removeProperty('display');
+                  updates.append(row);
+                }
+              }
+              return;
+            }
+            const date = sydneyNow()?.iso;
+            const ranked = candidates.flatMap(row => {
+              const published = row.id === 'v7-new-listen' ? publishedHomeIssue?.publishedAt : row.dataset.dgUpdated;
+              if (!date || typeof published !== 'string' || published.slice(0,10) !== date) return [];
+              if (published === date) return [{row,time:0}];
+              // Explicit dates are local Sydney publication timestamps, not page mtime.
+              const time = Date.parse(published);
+              return Number.isFinite(time) && time <= Date.now() ? [{row,time}] : [];
+            }).sort((a,b) => b.time - a.time).slice(0,2).map(x => x.row);
+            const keep = new Set(ranked);
+            for (const row of candidates) {
+              if (keep.has(row)) row.style.removeProperty('display');
+              else row.style.display = 'none';
+            }
+            const desired = [...ranked,first];
+            if (desired.some((row,i) => updates.children[i] !== row)) {
+              for (const row of [...desired,...candidates.filter(row => !keep.has(row))]) updates.append(row);
+            }
+          };
+          // The former footer link becomes the fixed third mobile row.
+          footerIntro.style.display = 'none';
+        }
         syncToolsPosition = () => {
           const shouldMove = mobile.matches && main.dataset.view === 'home';
-          if (moved === shouldMove) return;
+          if (moved === shouldMove) { refreshCompactUpdates(); return; }
           moved = shouldMove;
           if (shouldMove) {
             news.before(tools);
@@ -624,6 +680,7 @@
           }
           jump.style.display = shouldMove ? 'none' : '';
           if (afterUpdates) afterUpdates.style.display = shouldMove ? 'none' : '';
+          refreshCompactUpdates();
         };
         if (mobile.addEventListener) mobile.addEventListener('change', syncToolsPosition);
         else if (mobile.addListener) mobile.addListener(syncToolsPosition);
