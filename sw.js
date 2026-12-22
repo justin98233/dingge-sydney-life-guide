@@ -43,7 +43,7 @@ self.addEventListener('fetch', event => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;  // 统计脚本等外部请求不管
-  if (/\/(?:bulletin-\d{8}(?:-voice\d+)?|home-brief-\d{8}-\d+(?:-wx1)?)\.mp3$/.test(url.pathname)) return; // Stream audio with the browser's native Range handling.
+  if (/\/(?:bulletin-\d{8}(?:-voice\d+)?|home-brief-\d{8}-\d+(?:-wx1)?|guide-mygov-forgot-password)\.mp3$/.test(url.pathname)) return; // Stream audio with the browser's native Range handling.
   if (url.pathname.endsWith('/bulletin-data.json')) {
     event.respondWith(bulletinLatest(req));
     return;
