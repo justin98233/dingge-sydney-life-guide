@@ -9,26 +9,34 @@
   const isTouch = e => e?.pointerType === 'touch' || !mouseHover.matches;
   if (!document.body.classList.contains('home-v7')) return;
 
-  // 1. 天气／要闻切换
-  const panes = {weather: $('#xzs-pane-weather'), news: $('#xzs-pane-news')};
-  const tabs = [...document.querySelectorAll('.xzs-tab')];
-  function show(name) {
-    tabs.forEach(t => { const on = t.dataset.pane === name; t.classList.toggle('on', on); t.setAttribute('aria-pressed', String(on)); });
-    Object.entries(panes).forEach(([k, el]) => { if (el) el.hidden = k !== name; });
-    const cur = panes[name] && panes[name].querySelector('.v7-flip:not([hidden])');
-    if (cur && !still && desktopFX()) { cur.classList.remove('xzs-flipin'); void cur.offsetWidth; cur.classList.add('xzs-flipin'); }
+  // Homepage entrances are local, once per visit, and only when visible.
+  const home = $('.guide-home');
+  const seen = new WeakSet();
+  function oneEntrance(el, name, at = .4) {
+    if (!el || still || !('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting || entry.intersectionRatio < at || document.hidden ||
+          home?.dataset.view !== 'home' || seen.has(el)) return;
+      seen.add(el);
+      el.classList.add(name);
+      observer.disconnect();
+      if (name !== 'dg-wheel-in') setTimeout(() => el.classList.remove(name), 1150);
+      // The reel also returns to the exact same resting value when its animation ends.
+      else setTimeout(() => el.classList.remove(name), 1200);
+    }, {threshold: at});
+    observer.observe(el);
   }
-  tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.pane)));
-  const fw = $('#v7-flip-weather');
-  // 天气取不到时（卡片一直是隐藏的），自动停在“要闻”，不留空框
-  setTimeout(() => { if (desktopFX() && fw && fw.hidden) show('news'); }, 6000);
+  oneEntrance($('header .brand .wm-title'), 'dg-word-in');
+  oneEntrance($('.v7-partner-card'), 'dg-silk-in', .65);
+  oneEntrance($('.v7-new-list'), 'dg-pages-in', .52);
 
-  // 2. 大号气温：从天气卡第一页读“悉尼 16–25° 晴”，最高温数字滚动
+  const fw = $('#v7-flip-weather');
+  // Record the actual Sydney forecast digits first. The visual reel starts and ends on that value.
   const box = $('#xzs-temp'), roll = $('#xzs-roll');
   function drawTemp() {
     const text = fw && $('.v7-flip-text', fw) ? $('.v7-flip-text', fw).textContent : '';
     const m = text.match(/(\d+)\s*[–-]\s*(\d+)°\s*([^。]+)/);
-    if (!m || !box || box.dataset.done) return;
+    if (!m || !box || !roll || box.dataset.done) return;
     box.dataset.done = '1';
     $('#xzs-temp-title').textContent = '悉尼 今天 ' + m[3].trim();
     $('#xzs-temp-sub').textContent = '最低 ' + m[1] + '°';
@@ -38,14 +46,14 @@
       const win = document.createElement('span'); win.className = 'xzs-digit'; win.setAttribute('aria-hidden', 'true');
       const col = document.createElement('span'); col.className = 'xzs-col';
       for (let k = 0; k < 20; k++) { const c = document.createElement('span'); c.textContent = k % 10; col.append(c); }
+      col.style.setProperty('--dg-wheel-start', (-Number(d)) + 'em');
+      col.style.setProperty('--dg-wheel-end', (-(10 + Number(d))) + 'em');
+      col.style.setProperty('--dg-wheel-delay', (i * 55) + 'ms');
       win.append(col); roll.append(win);
-      const end = 'translateY(' + (-(10 + Number(d))) + 'em)';
-      if (still || !desktopFX()) { col.style.transform = end; return; }
-      col.style.transform = 'translateY(0)';
-      setTimeout(() => { col.style.transition = 'transform ' + (1.6 + i * .7) + 's cubic-bezier(.16,.84,.3,1)'; col.style.transform = end; }, 250);
     });
     const deg = document.createElement('span'); deg.textContent = '°'; deg.setAttribute('aria-hidden', 'true'); roll.append(deg);
     box.hidden = false;
+    oneEntrance(box, 'dg-wheel-in', .6);
   }
   if (fw) { new MutationObserver(drawTemp).observe(fw, {attributes: true, childList: true, subtree: true, characterData: true}); drawTemp(); }
 
@@ -68,7 +76,6 @@
   if (!still && desktopFX()) {
     const root = document.documentElement;
     const spot = document.createElement('div'); spot.className = 'xzs-spot'; spot.setAttribute('aria-hidden', 'true'); document.body.append(spot);
-    const ring = document.createElement('span'); ring.className = 'xzs-ring'; ring.setAttribute('aria-hidden', 'true'); if (play) play.prepend(ring);
     let px = 50, py = 30, cx = 50, cy = 30, last = -1e9, raf = 0;
     addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; px = Math.max(0, Math.min(100, e.clientX / innerWidth * 100)); py = Math.max(0, Math.min(100, e.clientY / innerHeight * 100)); last = performance.now(); }, {passive: true});
     addEventListener('pointerleave', () => { last = -1e9; });
@@ -117,7 +124,7 @@
     rows.forEach(r => {
       if (isTouch() && r.dataset.preview !== 'preview-pension.mp3') return;
       const sub = r.querySelector('small'); r.dataset.hint = r.dataset.hint || '点一下，听一听';
-      const go = r.querySelector('.v7-new-go'); if (go) go.textContent = '▶';
+      const go = r.querySelector('.v7-new-go'); if (go) go.dataset.icon = 'play';
       if (sub) sub.textContent = r.dataset.hint === '点进去看一下' ? T('点进去看一下', '點進去看一下') : T('点一下，听 5 秒', '點一下，聽 5 秒');
       r.dataset.idle = sub ? sub.textContent : '';
     });
@@ -125,7 +132,7 @@
       clearTimeout(guard); audio.pause();
       if (!row) return;
       row.classList.remove('is-playing');
-      const go = row.querySelector('.v7-new-go'); if (go) go.textContent = armed ? '›' : '▶';
+      const go = row.querySelector('.v7-new-go'); if (go) go.dataset.icon = armed ? 'arrow' : 'play';
       const sub = row.querySelector('small'); if (sub) sub.textContent = armed ? T('再点一下，进去看', '再點一下，進去看') : row.dataset.idle;
       row.dataset.armed = armed ? '1' : '';
     }
@@ -142,7 +149,7 @@
       const w = document.querySelector('#welcome-audio'); if (w) w.pause();
       active = row;
       row.classList.add('is-playing');
-      const go = row.querySelector('.v7-new-go'); if (go) go.textContent = '■';
+      const go = row.querySelector('.v7-new-go'); if (go) go.dataset.icon = 'stop';
       const sub = row.querySelector('small'); if (sub) sub.textContent = T('正在说…', '正在說…');
       audio.src = row.dataset.preview; audio.currentTime = 0;
       try { await audio.play(); } catch (err) { stop(row, true); return; }

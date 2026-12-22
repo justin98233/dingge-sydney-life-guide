@@ -16,8 +16,6 @@
   const dayLine = $('#v7-dayline');
   const warmEl = $('#v7-warm');
   const flipWeather = $('#v7-flip-weather');
-  const flipNews = $('#v7-flip-news');
-  const flipHint = $('#v7-flip-hint');
 
   let homeBrief = null;
   let homeGreeting = null;
@@ -83,16 +81,28 @@
     el.addEventListener('keydown', event => {
       if ((event.key === 'Enter' || event.key === ' ') && !event.target.closest('a')) { event.preventDefault(); next(); }
     });
+    // Rotate only in view. Pause while a reader focuses, hovers, or is on another page.
+    if (!still && typeof IntersectionObserver !== 'undefined') {
+      let inView = false;
+      let autoTimer;
+      const cancel = () => clearTimeout(autoTimer);
+      const schedule = () => {
+        cancel();
+        if (!inView || document.hidden || el.matches(":focus-visible") ||
+            Boolean(el.querySelector(":focus-visible")) || el.matches(':hover') && matchMedia('(hover:hover)').matches) return;
+        autoTimer = setTimeout(() => {
+          if (inView && !document.hidden && !el.hidden && !el.closest('[hidden]')) next();
+          schedule();
+        }, el.id === 'v7-flip-weather' ? 8000 : 10500);
+      };
+      new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; schedule(); }, { threshold: .7 }).observe(el);
+      ['blur','pointerleave','click'].forEach(name => el.addEventListener(name,schedule));
+      ['focusin','pointerenter'].forEach(name => el.addEventListener(name,cancel));
+      document.addEventListener('visibilitychange',schedule);
+    }
     paint();
     return {set(newPages) { pages = newPages; index = 0; paint(); }, get pages() { return pages; }};
   }
-
-  const reminders = [
-    {tag: say('提醒', '提醒'), text: say('紧急情况直接拨 000；非紧急办事口译拨 131 450。', '緊急情況直接撥 000；非緊急辦事口譯撥 131 450。')},
-    {tag: say('提醒', '提醒'), text: say('紧急情况直接拨 000，不会英语也不要挂断。', '緊急情況直接撥 000，不會英語也不要掛斷。')}
-  ];
-  if (flipNews) makeFlip(flipNews, reminders);
-  if (flipNews) flipHint.hidden = false;
 
   // 首页要闻只从线上已发布的当期数据取前两条，不读草稿、不另编。
   const topNews = $('#v7-topnews');
@@ -101,7 +111,8 @@
   const mobileInput = () => matchMedia('(hover: none), (pointer: coarse)').matches;
   const audioStatus = $('#v7-home-audio-status');
   function announceAudio(message) { if (audioStatus) audioStatus.textContent = message; }
-  const homeNewsLinks = [...document.querySelectorAll('[data-home-news-play]')];
+  const pointsPlay = $('[data-points-play]');
+  const homeNewsLinks = [...document.querySelectorAll('[data-home-news-play],[data-points-play]')];
   if (homeAudio) {
     homeAudio.preload = 'none';
     const idle = () => homeNewsLinks.forEach(link => {
@@ -120,7 +131,7 @@
     window.addEventListener('hashchange', stopHomeAudio);
     window.addEventListener('pagehide', stopHomeAudio);
     for (const link of homeNewsLinks) link.addEventListener('click', event => {
-      if (!(mobileInput() || event.pointerType === 'touch') || event.defaultPrevented ||
+      if (!(link === pointsPlay || mobileInput() || event.pointerType === 'touch') || event.defaultPrevented ||
           event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       event.stopImmediatePropagation();
@@ -169,17 +180,19 @@
       const rows = (hk ? data.hk : data.sc);
       if (!Array.isArray(rows)) return;
       const selected = rows.slice(0, 2);
-      if (selected.length !== 2 || !selected.every(r => Array.isArray(r) && [r[0], r[2],r[3]].every(v => typeof v === 'string' && v.trim()) && Array.isArray(r[4]) && r[4].length === 4 && r[4].every(Number.isFinite))) return;
-      const items = selected.map(([area, , title, summary, scores]) => {
+      if (selected.length !== 2 || !selected.every(r => Array.isArray(r) && typeof r[2] === 'string' && r[2].trim())) return;
+      const items = selected.map((item, index) => {
         const li = document.createElement('li');
         const heading = document.createElement('h3');
-        heading.textContent = title;
-        const meta = document.createElement('span');
-        meta.className = 'v7-topnews-meta';
-        meta.textContent = area + ' · ' + scores.reduce((a, b) => a + b, 0) + ' 分';
-        const p = document.createElement('p');
-        p.textContent = summary;
-        li.append(heading, meta, p);
+        heading.textContent = item[2];
+        const link = document.createElement('a');
+        link.href = href;
+        link.className = 'v7-points-story';
+        const number = document.createElement('span');
+        number.className = 'dg-point-number';
+        number.textContent = index + 1;
+        link.append(number, heading);
+        li.append(link);
         return li;
       });
       const listEl = $('#v7-topnews-list');
@@ -193,13 +206,18 @@
         if (current) { now = current; drawGreeting(); }
         const today = current?.iso === data.date;
         listEl.hidden = !today;
+        if (row) row.classList.toggle('dg-fresh-issue', today);
         statusEl.textContent = today
           ? Number(month) + '月' + Number(day) + '日 · 第 ' + data.number + ' 期'
           : say('今日尚未更新', '今日尚未更新');
         const lastDate = Number(month) + '月' + Number(day) + '日';
         const olderText = say('查看最近一期（', '查看最近一期（') + lastDate + '）';
-        readLink.href = href;
-        readLink.textContent = today ? say('读这一期 ›','讀這一期 ›') : olderText + ' ›';
+        readLink.href = today ? href : archive;
+        readLink.textContent = today ? say('读这一期 ›','讀這一期 ›') : say('查看往期 ›','查看往期 ›');
+        $('#v7-points-hint').hidden = !today;
+        readLink.hidden = today;
+        $('#v7-points-archive').hidden = !today;
+        pointsPlay.hidden = !(today && audioFile);
         if (mobileInput() && door) {
           door.href = href;
           $('.v7-door-cap', door).textContent = today && audioFile
@@ -207,8 +225,13 @@
             : today ? say('查看今日新闻','查看今日新聞') : say('今日尚未更新 · ','今日尚未更新 · ') + olderText;
         }
         if (row) {
-          row.href = mobileInput() ? readLink.href : href;
-          $('strong', row).textContent = say('世界新闻', '世界新聞') + (today ? say(' · 今日', ' · 今日') : say(' · 最近一期', ' · 最近一期'));
+          if (!mobileInput()) {
+            const label = say('今天的新鲜事，点进去看一下','今天的新鮮事，點進去看一下');
+            row.dataset.idle = today ? label : olderText;
+            if (!row.dataset.armed && !row.classList.contains('is-playing')) $('small',row).textContent = row.dataset.idle;
+          }
+          row.href = href;
+          $('strong', row).textContent = say('世界新闻', '世界新聞') + (today ? ' 第 ' + data.number + ' 期' : say(' · 今日尚未更新', ' · 今日尚未更新'));
           if (mobileInput()) $('small', row).textContent = today && audioFile
             ? say('点一下，听今天的新闻','點一下，聽今天的新聞')
             : today ? say('点进去看今日新闻','點進去看今日新聞') : say('今日尚未更新 · ','今日尚未更新 · ') + olderText;
