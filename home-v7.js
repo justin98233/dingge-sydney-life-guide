@@ -405,6 +405,7 @@
 
   /* ---------- 2. 换地方弹层＋搜索 ---------- */
   const sheet = $('#v7-sheet');
+  let closeAbandonedPlaceSheet = () => {};
   if (sheet) {
     const openButton = $('#v7-place-open');
     const closeButton = $('#v7-sheet-close');
@@ -478,13 +479,14 @@
       document.addEventListener('keydown', trapKeys);
       $('#v7-sheet-title').focus();
     }
-    function closeSheet() {
+    function closeSheet(restoreFocus = true) {
       sheet.hidden = true;
       document.documentElement.classList.remove('v7-sheet-open');
       document.removeEventListener('keydown', trapKeys);
       pendingTask = null;
-      if (opener) opener.focus({preventScroll: true});
+      if (restoreFocus && opener) opener.focus({preventScroll: true});
     }
+    closeAbandonedPlaceSheet = () => closeSheet(false);
     openButton.addEventListener('click', () => openSheet(openButton));
     closeButton.addEventListener('click', closeSheet);
     sheet.addEventListener('click', event => { if (event.target === sheet) closeSheet(); });
@@ -566,6 +568,44 @@
       for (const el of document.querySelectorAll(selectors.join(','))) el.classList.add('v7-grp-' + name);
     }
     const tabs = $('#v7-tabs');
+    const tools = $('#guide-tools');
+    if (tools && tabs) {
+      const jump = document.createElement('button');
+      jump.type = 'button';
+      jump.className = 'dg-tools-jump';
+      jump.setAttribute('aria-controls','guide-tools');
+      jump.textContent = say('常用工具 ↓','常用工具 ↓');
+      const scrollToTools = () => {
+        if (sheet && !sheet.hidden) return;
+        document.documentElement.classList.remove('v7-sheet-open');
+        tools.focus({preventScroll:true});
+        tools.scrollIntoView({block:'end',inline:'nearest',behavior:'instant'});
+      };
+      const updates = $('.v7-new-list', main);
+      if (updates) {
+        const afterUpdates = jump.cloneNode(true);
+        afterUpdates.textContent = say('往下看 · 常用工具 ↓','往下看 · 常用工具 ↓');
+        updates.after(afterUpdates);
+        afterUpdates.addEventListener('click', scrollToTools);
+      }
+      tabs.after(jump);
+      jump.addEventListener('click', scrollToTools);
+      const installLink = $('#home-install', tools);
+      const installGuide = $('#install-guide', tools);
+      if (installLink && installGuide) {
+        installLink.addEventListener('click', () => {
+          if (!window.matchMedia('(max-width:680px), (hover:none) and (pointer:coarse)').matches) return;
+          requestAnimationFrame(() => {
+            const instructions = $('[data-device=ios]:not([hidden])', installGuide);
+            if (installGuide.hidden || !instructions) return;
+            installGuide.setAttribute('tabindex', '-1');
+            installGuide.focus({preventScroll:true});
+            const topInset = tabs.getBoundingClientRect().height + (window.visualViewport?.offsetTop || 0);
+            window.scrollBy({top:installGuide.getBoundingClientRect().top - topInset - 8,behavior:'instant'});
+          });
+        });
+      }
+    }
     const appViews = ['events', 'benefits', 'health', 'care', 'travel', 'services', 'contacts', 'faq', 'saved'];
     const viewOf = hash => {
       const h = hash.replace(/^#/, '');
@@ -609,8 +649,18 @@
       if (location.hash === '#family') { const family = $('#family'); if (family) family.open = true; }
       if (scroll) window.scrollTo(0, 0);
     }
-    window.addEventListener('hashchange', () => applyView(true));
+    function restoreScrollState() {
+      const root = document.documentElement;
+      if (!sheet || sheet.hidden) root.classList.remove('v7-sheet-open');
+      else if (main.dataset.view !== 'find') {
+        // A phone can go back while the location dialog is still open.
+        closeAbandonedPlaceSheet();
+      }
+    }
+    window.addEventListener('hashchange', () => { applyView(true); restoreScrollState(); });
+    window.addEventListener('pageshow', event => { if (event.persisted) applyView(false); restoreScrollState(); });
     applyView(false);
+    restoreScrollState();
   }
 
   /* ---------- 3c. 左右划切换（设计稿：手指左右划也能换） ---------- */

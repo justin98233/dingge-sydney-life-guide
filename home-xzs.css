@@ -552,3 +552,17 @@ body.home-v7 .xzs-roll .xzs-col{transform:translateY(var(--dg-wheel-end,0em))}
  body.home-v7 .guide-home[data-view=home] .v7-new-row:nth-child(2){--dg-page:1}
  body.home-v7 .guide-home[data-view=home] .v7-new-row:nth-child(3){--dg-page:2}
 }
+
+/* Small-screen access: the four real tools belong at the end of every view. */
+body.home-v7 .dg-tools-jump{display:none}
+@media(max-width:680px),(hover:none) and (pointer:coarse){
+ body.home-v7 .guide-home>.home-utilities.dg-four-tools:not([hidden]){display:block!important;transform:none;overflow:visible;scroll-margin-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+ body.home-v7 .guide-home>.dg-four-tools .family-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ body.home-v7 .guide-home>.dg-four-tools .family-actions>:is(.v7-key,#home-install,#share-home){
+  min-height:56px;padding:8px 5px;border:1px solid #c78642!important;border-radius:11px!important;
+  background:linear-gradient(150deg,#fffaf0 16%,#fae4c5 80%,#f2cd96)!important;color:#653713!important;
+  box-shadow:0 3px 0 #bd7e3e,0 5px 7px #7c430a26,inset 0 1px #fff!important
+ }
+ body.home-v7 .guide-home>.dg-four-tools .family-actions>.intro-key{grid-column:1/-1}
+ body.home-v7 .guide-home .dg-tools-jump{display:flex;align-items:center;justify-content:center;margin:8px 0 8px auto;padding:3px 12px;min-height:44px;color:#754016;background:#fff7e8;border:1px solid #d8a16a;border-radius:10px;font-weight:700}
+}
