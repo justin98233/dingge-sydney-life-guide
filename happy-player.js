@@ -58,12 +58,11 @@ document.body.insertAdjacentHTML("beforeend", `
 <p class="share-slogan">${tr("听个笑话，开心一下。","聽個笑話，開心一下。")}</p>
 <p class="share-purpose">${tr("原创逗乐音频，点开就能听。","原創逗樂音頻，點開就能聽。")}</p>
 <h3 id="share-episode-name"></h3><p id="share-description"></p>
-<div class="share-modes" role="group" aria-label="${tr("卡片样式","卡片樣式")}"><button type="button" data-mode="wechat" aria-pressed="true">${tr("微信卡片","微信卡片")}</button><button type="button" data-mode="sms" aria-pressed="false">${tr("短信卡片","簡訊卡片")}</button></div>
+<div class="share-actions dg-share-destinations" role="group" aria-label="${tr("选择转发方式","選擇轉發方式")}"><button type="button" id="wechat-share">${tr("微信","微信")}</button><a id="sms-share" class="happy-time-back">${tr("手机短信","手機短訊")}</a></div>
+<p class="share-help">${tr("微信通过手机的分享菜单选择；短信会打开信息草稿。","微信透過手機的分享選單選擇；短訊會開啟訊息草稿。")}</p>
 <div class="wechat-preview"><div><strong class="card-title"></strong><p class="card-description"></p><small>dingge-guide.pages.dev</small></div><img class="card-cover" alt=""></div>
-<div class="sms-preview" hidden><img class="card-cover" alt=""><strong class="card-title"></strong><small>dingge-guide.pages.dev</small></div>
-<p class="share-help">${tr("iPhone 请在 Safari 分享菜单选择微信。微信内先打开本集，再用右上角「···」发送给朋友。","iPhone 請在 Safari 分享選單選擇微信。微信內先開啟本集，再用右上角「···」傳送給朋友。")}</p>
-<div class="share-actions"><button type="button" id="system-share">${tr("发送给朋友","傳送給朋友")}</button><a id="share-open" class="happy-time-back">${tr("打开本集收听页","開啟本集收聽頁")}</a></div>
-<details class="share-other"><summary>${tr("复制链接等其他方式","複製連結等其他方式")}</summary><label for="share-link">${tr("这集的链接","這集的連結")}</label><input id="share-link" readonly><button type="button" id="copy-link">${tr("复制链接","複製連結")}</button></details><p id="share-status" role="status"></p></div></dialog>`);
+<div class="share-actions"><a id="share-open" class="happy-time-back">${tr("打开收听页","開啟收聽頁")}</a><button type="button" id="copy-link">${tr("复制链接","複製連結")}</button></div>
+<details class="share-other"><summary>${tr("复制链接等其他方式","複製連結等其他方式")}</summary><label for="share-link">${tr("这集的链接","這集的連結")}</label><input id="share-link" readonly></details><p id="share-status" role="status"></p></div></dialog>`);
 const hk = document.documentElement.lang === "zh-Hant";
 const labels = hk ? {
   ready: "點此收聽", pause: "暫停", resume: "繼續收聽", replay: "再聽一次",
@@ -309,16 +308,31 @@ const shareLink = document.querySelector("#share-link");
 const shareStatus = document.querySelector("#share-status");
 let shareTitle = "";
 let shareDescription = "";
-for (const card of cards) {
+const shareCards = [...cards];
+for (const feature of main.querySelectorAll('.happy-time-video')) {
+  if (!feature.querySelector('audio[src="happy-time-grandpas-fish.mp3"]')) continue;
+  feature.id = "happy-time-grandpas-fish";
+  feature.dataset.description = feature.previousElementSibling?.textContent.trim() || "";
+  const action = document.createElement("div");
+  action.className = "episode-footer";
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "share-episode";
+  button.textContent = tr("转发这集","轉發這集");
+  action.append(button);
+  feature.append(action);
+  shareCards.push(feature);
+}
+for (const card of shareCards) {
   card.querySelector(".share-episode").addEventListener("click", () => {
-    const url = new URL(location.href);
-    url.pathname = url.pathname.replace(/[^/]+$/, `share-${card.id}${hk ? "-hk" : ""}.html`);
-    url.search = "?v=slogan-final-20261211";
-    url.hash = card.id;
+    const url = new URL(`share-${card.id}${hk ? "-hk" : ""}.html`, 'https://dingge-guide.pages.dev/');
     history.replaceState(null, "", location.pathname + location.search + "#" + card.id);
     shareLink.value = url.href;
     shareTitle = `${tr("开心时光","開心時光")}｜${card.querySelector("h3").textContent}`;
     shareDescription = card.dataset.description || "";
+    const isApple = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const smsJoin = isApple ? '&' : '?';
+    document.querySelector('#sms-share').href = 'sms:' + smsJoin + 'body=' + encodeURIComponent(shareTitle + '\n' + url.href);
     document.querySelector("#share-title").textContent = tr("开心时光", "開心時光");
     document.querySelector("#share-episode-name").textContent = card.querySelector("h3").textContent;
     document.querySelector("#share-description").textContent = shareDescription;
@@ -326,7 +340,7 @@ for (const card of cards) {
     for (const title of document.querySelectorAll(".card-title")) title.textContent = shareTitle;
     for (const description of document.querySelectorAll(".card-description")) description.textContent = tr("听个笑话，开心一下。原创逗乐音频，点开就能听。","聽個笑話，開心一下。原創逗樂音頻，點開就能聽。") + shareDescription;
     for (const image of document.querySelectorAll(".card-cover")) {
-      image.src = `happy-slogan-${card.id}${hk ? "-hk" : ""}.png`;
+      image.src = card.id === "happy-time-grandpas-fish" ? "icon-512-hm.png" : `happy-slogan-${card.id}${hk ? "-hk" : ""}.png`;
       image.alt = shareTitle;
     }
     document.querySelector(".share-other").open = false;
@@ -339,29 +353,29 @@ document.querySelector("#copy-link").addEventListener("click", async () => {
     await navigator.clipboard.writeText(shareLink.value);
     shareStatus.textContent = hk ? "已複製連結" : "已复制链接";
   } catch {
+    document.querySelector(".share-other").open = true;
     shareLink.focus();
     shareLink.select();
     shareStatus.textContent = hk ? "請複製上方已選取的連結" : "请复制上方已选取的链接";
   }
 });
-const systemShare = document.querySelector("#system-share");
-
-systemShare.addEventListener("click", async () => {
+document.querySelector("#wechat-share").addEventListener("click", async () => {
   if (/MicroMessenger/i.test(navigator.userAgent)) {
-    shareStatus.textContent = tr("先点「打开本集收听页」，再点右上角「···」发送给朋友。", "先點「開啟本集收聽頁」，再點右上角「···」傳送給朋友。");
+    const atEpisode = location.pathname === new URL(shareLink.value).pathname;
+    shareStatus.textContent = atEpisode
+      ? tr("点微信右上角「···」，再选「发送给朋友」。","點微信右上角「···」，再選「傳送給朋友」。")
+      : tr("先打开下方收听页，再点微信右上角「···」发送给朋友。","先開啟下方收聽頁，再點微信右上角「···」傳送給朋友。");
     return;
   }
-  if (!navigator.share) {
-    document.querySelector(".share-other").open = true;
-    shareStatus.textContent = tr("请在手机打开本集收听页分享；也可复制链接。", "請在手機開啟本集收聽頁分享；也可複製連結。");
-    return;
+  if (typeof navigator.share === "function") {
+    try {
+      await navigator.share({title: shareTitle, url: shareLink.value});
+      return;
+    } catch (error) {
+      if (error.name === "AbortError") return;
+    }
   }
-  try {
-    await navigator.share({title: shareTitle, text: tr("听个笑话，开心一下。原创逗乐音频，点开就能听。","聽個笑話，開心一下。原創逗樂音頻，點開就能聽。") + "\n" + shareDescription, url: shareLink.value});
-    shareStatus.textContent = hk ? "已交給系統分享" : "已交给系统分享";
-  } catch (error) {
-    if (error.name !== "AbortError") shareStatus.textContent = hk ? "可改用複製連結" : "可改用复制链接";
-  }
+  shareStatus.textContent = tr("这个浏览器未打开分享菜单。请用下方「复制链接」，到微信粘贴发送。","這個瀏覽器未開啟分享選單。請用下方「複製連結」，到微信貼上傳送。");
 });
 function locateEpisode() {
   const target = cards.find(card => "#" + card.id === location.hash);
@@ -380,11 +394,3 @@ document.querySelector("#language").addEventListener("click", event => {
   link.hash = location.hash;
   event.currentTarget.href = link.href;
 });
-
-for (const button of document.querySelectorAll("[data-mode]")) {
-  button.addEventListener("click", () => {
-    for (const option of document.querySelectorAll("[data-mode]")) option.setAttribute("aria-pressed", option === button);
-    document.querySelector(".wechat-preview").hidden = button.dataset.mode !== "wechat";
-    document.querySelector(".sms-preview").hidden = button.dataset.mode !== "sms";
-  });
-}
