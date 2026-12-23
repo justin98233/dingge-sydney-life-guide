@@ -17,3 +17,10 @@ fieldset{padding:0;margin:1.1rem 0;border:0}legend{font-weight:750;margin-bottom
 @media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
 
 #pilot-code{display:block;width:100%;min-height:48px;margin:.4rem 0;padding:.5rem;border:1px solid var(--line);border-radius:.6rem;font:inherit;background:white;color:inherit}#test-status{font-size:.95rem;color:#743d22}.program-reminder-entry{display:flex;align-items:center;justify-content:center;min-height:48px;margin:.55rem 0;padding:.6rem;border:1px solid #d5b99a;border-radius:.8rem;background:#fff5e5;color:#713d23;text-decoration:none;font-weight:750}
+
+/* 手机页底留白：iPhone 浏览器底部的浮动工具栏、微信底栏会压住最后一行，
+   松手后又弹回去，看起来像“拉不到底”。在正文末尾留出一截，最后一行就能停在工具栏上方。 */
+@media (max-width: 680px) {
+  html { scroll-padding-bottom: 112px; }
+  html body { padding-bottom: 112px; padding-bottom: max(112px, calc(88px + env(safe-area-inset-bottom, 0px))); }
+}

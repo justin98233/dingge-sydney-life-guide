@@ -2,6 +2,13 @@
 (() => {
   const hk=document.documentElement.lang==='zh-Hant';
   const t=(s,h)=>hk?h:s;
+  if (document.querySelector('[data-news-share="landing"]')) {
+    const stopMedia = () => document.querySelectorAll('audio, video').forEach(media => {
+      if (!media.paused) media.pause();
+    });
+    window.addEventListener('pagehide', stopMedia);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stopMedia(); });
+  }
   // 新闻的“看原文”先出中文翻译（Justin 2026-12-10）；想看英文，在打开的网页上切回原文。
   // 本来是中文的网站和 PDF 直接打开；页脚关掉过“自动翻译”的人也直接打开。
   const NEWS_LINK='.news-src a, a.bulletin-original';

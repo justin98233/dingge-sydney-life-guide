@@ -11,6 +11,25 @@
     set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} }
   };
 
+  // Detached Audio objects don't emit play events on the document. Give both
+  // native and detached players the same handoff and route-exit signals.
+  const startViewMedia = player => document.dispatchEvent(new CustomEvent('dingge:media-start', {detail: player}));
+  const leaveViewMedia = () => document.dispatchEvent(new Event('dingge:media-exit'));
+  const watchViewMedia = (player, stop) => {
+    document.addEventListener('dingge:media-start', event => { if (event.detail !== player) stop(); });
+    document.addEventListener('dingge:media-exit', stop);
+  };
+  const pauseNativeMedia = except => {
+    document.querySelectorAll('audio, video').forEach(media => { if (media !== except && !media.paused) media.pause(); });
+  };
+  document.addEventListener('play', event => {
+    if (event.target instanceof HTMLMediaElement) startViewMedia(event.target);
+  }, true);
+  document.addEventListener('dingge:media-start', event => pauseNativeMedia(event.detail));
+  document.addEventListener('dingge:media-exit', () => pauseNativeMedia(null));
+  window.addEventListener('pagehide', leaveViewMedia);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) leaveViewMedia(); });
+
   /* ---------- 1. 问候、温暖的话、天气卡与要闻卡（点一下翻页） ---------- */
   const greetingEl = $('#v7-greeting');
   const dayLine = $('#v7-dayline');
@@ -129,10 +148,9 @@
     });
     document.addEventListener('dingge:welcome-play', stopHomeAudio);
     document.addEventListener('dingge:preview-play', stopHomeAudio);
-    window.addEventListener('hashchange', stopHomeAudio);
-    window.addEventListener('pagehide', stopHomeAudio);
+    watchViewMedia(homeAudio, stopHomeAudio);
     for (const link of homeNewsLinks) link.addEventListener('click', event => {
-      if (!(link === pointsPlay || mobileInput() || event.pointerType === 'touch') || event.defaultPrevented ||
+      if (document.hidden || !(link === pointsPlay || mobileInput() || event.pointerType === 'touch') || event.defaultPrevented ||
           event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       event.stopImmediatePropagation();
@@ -148,6 +166,7 @@
       }
       if (!publishedHomeIssue.audio) { location.assign(publishedHomeIssue.href); return; }
       if (!homeAudio.paused) { stopHomeAudio(); announceAudio(''); return; }
+      startViewMedia(homeAudio);
       document.dispatchEvent(new Event('dingge:home-bulletin-play'));
       const source = new URL(publishedHomeIssue.audio, location.href).href;
       if (homeAudio.src !== source) homeAudio.src = source;
@@ -363,7 +382,7 @@
     player.addEventListener('ended', () => { if (running) playNext(token); });
     player.addEventListener('error', () => failAndFallback(token));
     document.addEventListener('click', event => {
-      if (!event.target.closest('#welcome-play')) return;
+      if (document.hidden || !event.target.closest('#welcome-play')) return;
       event.stopImmediatePropagation();
       event.preventDefault();
       if (running) { stop(); return; }
@@ -374,6 +393,7 @@
       const my = ++token;
       ui(true);
       avatar.classList.remove('welcome-wave'); void avatar.offsetWidth; avatar.classList.add('welcome-wave');
+      startViewMedia(player);
       document.dispatchEvent(new Event('dingge:welcome-play'));
       step = 0;
       if (homeBrief && homeBrief.date === now.iso) {
@@ -403,9 +423,8 @@
       document.addEventListener('dingge:welcome-play', () => { if (!bulletinAudio.paused) bulletinAudio.pause(); });
     }
     document.addEventListener('dingge:home-bulletin-play', () => { if (running) stop(); });
-    window.addEventListener('pagehide', () => { if (running) stop(); });
+    watchViewMedia(player, () => { if (running) stop(); });
     avatar.addEventListener('animationend', () => avatar.classList.remove('welcome-wave'));
-    document.addEventListener('visibilitychange', () => { if (document.hidden && running) stop(); });
   }
 
   /* ---------- 2. 换地方弹层＋搜索 ---------- */
@@ -725,6 +744,7 @@
     function applyView(scroll) {
       const view = viewOf(location.hash);
       const before = main.dataset.view || 'home';
+      if (before !== view) leaveViewMedia();
       main.dataset.view = view;
       syncToolsPosition();
       const dir = Math.sign(posOf(view) - posOf(before));
@@ -863,11 +883,17 @@
     player.addEventListener('ended', () => { stopAll(); current = null; });
     player.addEventListener('pause', () => stopAll());
     player.addEventListener('error', () => { stopAll(); current = null; });
+    watchViewMedia(player, () => { player.pause(); stopAll(); });
     for (const button of shorts) button.addEventListener('click', () => {
+      if (document.hidden) return;
       if (current === button && !player.paused) { player.pause(); return; }
       stopAll();
       if (current !== button) { player.src = button.dataset.audio; current = button; }
-      player.play().then(() => { setIcon(button, true); track('享-播放', {集: button.dataset.title}); }).catch(() => { stopAll(); });
+      startViewMedia(player);
+      player.play().then(() => {
+        if (current !== button || player.paused) return;
+        setIcon(button, true); track('享-播放', {集: button.dataset.title});
+      }).catch(() => { if (current === button && player.paused) stopAll(); });
     });
   }
 
@@ -950,9 +976,16 @@
     const reset = () => { newsPlay.textContent = '▶'; newsPlay.setAttribute('aria-label', say('播放最新一期世界新闻', '播放最新一期世界新聞')); };
     audio.addEventListener('ended', () => { reset(); fill.style.width = '0'; });
     audio.addEventListener('pause', reset);
+    watchViewMedia(audio, () => { audio.pause(); reset(); });
     newsPlay.addEventListener('click', () => {
-      if (!ready) return;
-      if (audio.paused) { audio.play().then(() => { newsPlay.textContent = '❚❚'; newsPlay.setAttribute('aria-label', say('暂停', '暫停')); track('听-播放'); }).catch(() => {}); }
+      if (!ready || document.hidden) return;
+      if (audio.paused) {
+        startViewMedia(audio);
+        audio.play().then(() => {
+          if (audio.paused) return;
+          newsPlay.textContent = '❚❚'; newsPlay.setAttribute('aria-label', say('暂停', '暫停')); track('听-播放');
+        }).catch(() => {});
+      }
       else audio.pause();
     });
 

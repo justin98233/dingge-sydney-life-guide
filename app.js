@@ -33,6 +33,13 @@ function watchDeadlines(render) {
   document.addEventListener('visibilitychange',() => { if (!document.hidden) refresh(); });
   refresh();
 }
+if (!document.body.classList.contains('home-v7')) {
+  const stopMedia = () => document.querySelectorAll('audio, video').forEach(media => {
+    if (!media.paused) media.pause();
+  });
+  window.addEventListener('pagehide', stopMedia);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopMedia(); });
+}
 const savedKey = 'dingge-saved-v1';
 
 function readSaved() {

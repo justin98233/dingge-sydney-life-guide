@@ -181,3 +181,10 @@ body:not(.home-v7) :is(main>.detail, main .directory .card, main[data-finder-det
   border-color:#b9a582;
   box-shadow:inset 0 1px #fffd,0 1px 3px #624d2015;
 }
+
+/* 手机页底留白：iPhone 浏览器底部的浮动工具栏、微信底栏会压住最后一行，
+   松手后又弹回去，看起来像“拉不到底”。在正文末尾留出一截，最后一行就能停在工具栏上方。 */
+@media (max-width: 680px) {
+  html { scroll-padding-bottom: 112px; }
+  html body { padding-bottom: 112px; padding-bottom: max(112px, calc(88px + env(safe-area-inset-bottom, 0px))); }
+}

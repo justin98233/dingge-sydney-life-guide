@@ -74,6 +74,22 @@ const labels = hk ? {
 const cards = [...document.querySelectorAll(".happy-time-episode")];
 let selected;
 let action = 0;
+let pageStopped = false;
+const pageMedia = () => document.querySelectorAll('audio, video');
+function stopPageMedia() {
+  pageStopped = true;
+  action++;
+  pageMedia().forEach(media => { if (!media.paused) media.pause(); });
+  selected?.dispatchEvent(new Event('playerchange'));
+}
+window.addEventListener('pagehide', stopPageMedia);
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopPageMedia(); });
+document.addEventListener('play', event => {
+  if (!(event.target instanceof HTMLMediaElement) || event.target.paused) return;
+  if (document.hidden) { event.target.pause(); return; }
+  if (event.target.tagName === 'VIDEO') pageStopped = true;
+  pageMedia().forEach(media => { if (media !== event.target && !media.paused) media.pause(); });
+}, true);
 
 function clock(seconds) {
   const value = Math.floor(seconds || 0);
@@ -124,6 +140,8 @@ for (const card of cards) {
   }
 
   listen.addEventListener("click", async () => {
+    if (document.hidden) return;
+    pageStopped = false;
     const request = ++action;
     if (selected === card && !audio.paused && !audio.ended) {
       loading = false;
@@ -175,7 +193,7 @@ for (const card of cards) {
     });
   }
   audio.addEventListener("ended", () => {
-    if (!document.querySelector("#continuous").checked || selected !== card) return;
+    if (pageStopped || document.hidden || !document.querySelector("#continuous").checked || selected !== card) return;
     const next = cards[cards.indexOf(card) + 1];
     if (next) {
       next.querySelector(".listen").click();

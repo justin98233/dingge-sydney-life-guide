@@ -118,7 +118,7 @@
     const rows = [...document.querySelectorAll('.v7-new-row[data-preview]')];
     if (!rows.length) return;
     const audio = new Audio(); audio.preload = 'none';
-    let active = null, guard = 0;
+    let active = null, guard = 0, playToken = 0;
     const hk = /-hk\.html/.test(location.pathname);
     const T = (sc, tc) => hk ? tc : sc;
     rows.forEach(r => {
@@ -129,14 +129,18 @@
       r.dataset.idle = sub ? sub.textContent : '';
     });
     function stop(row, armed) {
-      clearTimeout(guard); audio.pause();
+      ++playToken; clearTimeout(guard); audio.pause();
       if (!row) return;
       row.classList.remove('is-playing');
       const go = row.querySelector('.v7-new-go'); if (go) go.dataset.icon = armed ? 'arrow' : 'play';
       const sub = row.querySelector('small'); if (sub) sub.textContent = armed ? T('再点一下，进去看', '再點一下，進去看') : row.dataset.idle;
       row.dataset.armed = armed ? '1' : '';
     }
+    const leavePreview = () => { if (active) stop(active, false); active = null; };
+    document.addEventListener('dingge:media-exit', leavePreview);
+    document.addEventListener('dingge:media-start', e => { if (e.detail !== audio) leavePreview(); });
     rows.forEach(row => row.addEventListener('click', async e => {
+      if (document.hidden) return;
       if (isTouch(e) && row.dataset.preview !== 'preview-pension.mp3') {
         if (active) stop(active, false);
         return;
@@ -145,6 +149,8 @@
       e.preventDefault();
       if (active === row && row.classList.contains('is-playing')) { stop(row, true); return; }
       if (active && active !== row) stop(active, false);
+      const request = ++playToken;
+      document.dispatchEvent(new CustomEvent('dingge:media-start', {detail: audio}));
       document.dispatchEvent(new Event('dingge:preview-play'));
       const w = document.querySelector('#welcome-audio'); if (w) w.pause();
       active = row;
@@ -152,8 +158,9 @@
       const go = row.querySelector('.v7-new-go'); if (go) go.dataset.icon = 'stop';
       const sub = row.querySelector('small'); if (sub) sub.textContent = T('正在说…', '正在說…');
       audio.src = row.dataset.preview; audio.currentTime = 0;
-      try { await audio.play(); } catch (err) { stop(row, true); return; }
-      guard = setTimeout(() => stop(row, true), 14000);   // 保险：最长 14 秒
+      try { await audio.play(); } catch (err) { if (request === playToken) stop(row, true); return; }
+      if (request !== playToken || audio.paused) return;
+      guard = setTimeout(() => { if (request === playToken) stop(row, true); }, 14000);   // 保险：最长 14 秒
     }));
     document.addEventListener('dingge:home-bulletin-play', () => { if (active) stop(active, false); });
     document.addEventListener('dingge:welcome-play', () => { if (active) stop(active, false); });
