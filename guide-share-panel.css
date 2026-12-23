@@ -1,0 +1,27 @@
+.dg-rich-share{box-sizing:border-box;width:min(94vw,28rem);max-width:94vw;max-height:86dvh;overflow:auto;border:1px solid #c5905a;border-radius:18px;background:#fff5e7;color:#482b1e;padding:0;box-shadow:0 15px 50px #321e2266;font:600 1rem/1.45 system-ui,sans-serif}
+.dg-rich-share::backdrop{background:#2b160d75}
+.dg-rich-main{padding:1rem;display:grid;gap:.8rem}
+.dg-rich-head{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.dg-rich-head h2{font-size:1.3rem;margin:0;color:#482b1e}
+.dg-rich-head form{margin:0}
+.dg-rich-card{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:.7rem;min-height:68px;padding:.5rem;border-radius:12px;background:#ffdfbd;color:#482b1e;text-decoration:none}
+.dg-rich-card img{width:76px;height:61px;object-fit:cover;border-radius:5px;background:#e45112;color:#fff}
+.dg-rich-card strong{overflow-wrap:anywhere}
+.dg-rich-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}
+.dg-rich-share button,.dg-rich-actions a{box-sizing:border-box;font:inherit;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center;border:1px solid #af572a;border-radius:10px;min-height:48px;padding:.35rem;background:#fff4e4;color:#482b1e;cursor:pointer}
+.dg-rich-actions button[data-dg-action="wechat"]{background:#275d43;color:#fff;border-color:#275d43}
+.dg-rich-actions a[data-dg-action="sms"]{background:#9b391a;color:#fff;border-color:#9b391a}
+.dg-rich-status{margin:0;font-size:.92rem}.dg-rich-status:empty{display:none}
+.dg-rich-url{width:100%;box-sizing:border-box}
+
+.dg-rich-art{display:grid;grid-template-areas:"art";place-items:center;background:#e45112;color:white;border-radius:6px;min-height:61px;font-size:2rem}.dg-rich-art>*{grid-area:art}.dg-rich-card img[hidden]{display:none}
+/* The home page has one low-profile share control, with a full touch target. */
+body.home-v7 .guide-home .dg-four-tools .family-actions>#share-home{
+ justify-self:end;align-self:center;width:auto!important;min-height:44px!important;
+ padding:4px 7px!important;background:transparent!important;box-shadow:none!important;
+ border:1px solid transparent!important;color:#754016!important;font-size:.91rem!important;
+ text-decoration:underline;text-underline-offset:.19em;
+}
+body.home-v7 .guide-home .dg-four-tools .family-actions>#share-home:focus-visible{
+ outline:2px solid #a54a20;outline-offset:2px
+}
