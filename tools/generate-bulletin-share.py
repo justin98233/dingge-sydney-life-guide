@@ -3,6 +3,8 @@
 from pathlib import Path
 from html import escape as esc
 import json,re
+from runpy import run_path
+transform = run_path(str(Path(__file__).with_name("share_surface.py")))["transform"]
 root=Path(__file__).resolve().parent.parent
 dpath=root/'bulletin-data.json'
 data=json.loads(dpath.read_bytes())
@@ -76,7 +78,7 @@ def page(hk):
 {stories(hk,dest)}{more(hk,dest)}
 </main></body></html>
 '''
-    (root/name).write_text(markup,encoding='utf-8')
+    (root/name).write_text(transform(markup,name),encoding='utf-8')
     return name
 sc,hk=page(False),page(True)
 data['share']=sc

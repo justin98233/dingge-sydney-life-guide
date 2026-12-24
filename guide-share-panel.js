@@ -21,8 +21,19 @@
     } catch {return null;}
   }
   const sharedPage = () => fixed(meta('url') || location.href);
+  // og:url intentionally omits fragments. For family benefits compare the live
+  // browser location instead, and treat the two Simplified homepage routes as equal.
+  const routeKey = raw => {
+    const u = fixed(raw);
+    if (!u) return '';
+    return (u.pathname === '/' ? '/index.html' : u.pathname) + u.hash;
+  };
+  const currentHere = url => routeKey(location.href) === routeKey(url);
+  const slogan = l('帮你照顾老人，帮老人照顾自己。','幫你照顧老人，幫老人照顧自己。');
+  const newsDesc = l('悉尼、澳洲、中国和全球要闻。叮哥中文播报，点开收听。','悉尼、澳洲、中國和全球要聞。叮哥中文播報，點開收聽。');
+  const happyDesc = l('听个笑话，开心一下。原创逗乐音频，点开就能听。','聽個笑話，開心一下。原創逗樂音頻，點開就能聽。');
   function data(button) {
-    let url, title = meta('title') || document.title, cover = meta('image') || coverHome;
+    let url, title = meta('title') || document.title, cover = meta('image') || coverHome, description = meta('description') || slogan;
     if (button.matches('[data-news-send],#v7-news-share')) {
       const raw = button.matches('#v7-news-share') ? document.querySelector('#v7-news-text')?.getAttribute('href') : button.closest('[data-news-share]')?.querySelector('[data-news-url]')?.getAttribute('href');
       if (!raw || raw === '#') return null;
@@ -30,7 +41,7 @@
       const bits = url?.pathname.match(/\/bulletin-audio-\d{4}(\d{2})(\d{2})-(\d+)(?:-hk)?\.html$/);
       if (!bits) return null;
       title = prefix + l('世界新闻联播','世界新聞聯播') + ' · ' + Number(bits[1]) + '月' + Number(bits[2]) + '日';
-      cover = coverNews;
+      cover = coverNews; description = newsDesc;
     } else if (button.matches('.share-episode,.v7-short-page')) {
       const card = button.closest('[id^="happy-time-"]');
       const raw = button.matches('.v7-short-page') ? button.getAttribute('href') : card?.id ? '/share-' + card.id + (hk?'-hk':'') + '.html' : null;
@@ -41,25 +52,40 @@
       const heading = card?.querySelector('h3')?.textContent?.trim() || button.getAttribute('aria-label')?.match(/《([^》]+)》/)?.[0] || title;
       title = l('开心时光','開心時光') + '｜' + heading;
       cover = id==='happy-time-grandpas-fish' ? icon : '/happy-slogan-' + id + (hk?'-hk':'') + '.png';
+      description = currentHere(url.href) ? (meta('description') || happyDesc) : happyDesc + (card?.dataset.description || '');
     } else if(button.matches('#v7-help-family')){
       url = fixed('/index' + (hk?'-hk':'') + '.html#lingqu');
       title = prefix + l('帮家人查福利','幫家人查福利');
+      description = l('养老金、优惠卡和居家服务，从这里查。','養老金、優惠卡和居家服務，從這裏查。');
     } else {
       url = button.dataset.url ? fixed(button.dataset.url) : sharedPage();
     }
     if (!url) return null;
     const art = fixed(cover)?.href || icon;
-    return {url:url.href,title,art};
+    return {url:url.href,title,description,art};
   }
   let current;
   let dialog;
   let card;
   let img;
   let hid;
+  let desc;
   let sms;
   let status;
   let field;
   function showText(s){status.textContent=s;}
+  // Use the previously approved title, summary and URL payload, not an
+  // image attachment: recipients must be able to tap through to the content.
+  const payload = () => ({title:current.title,text:current.description,url:current.url});
+  const inWeChat = () => /MicroMessenger/i.test(navigator.userAgent);
+  async function systemShare(kind) {
+    if (typeof navigator.share !== 'function') return 'unsupported';
+    showText(kind==='sms'
+      ? l('请在系统分享菜单选择「信息／短信」。','請在系統分享選單選擇「訊息／短訊」。')
+      : l('请在系统分享菜单选择微信。','請在系統分享選單選擇微信。'));
+    try { await navigator.share(payload()); return 'opened'; }
+    catch(e) { return e?.name==='AbortError' ? 'cancelled' : 'unsupported'; }
+  }
   function copyManually(msg) {
     showText(msg);
     field.hidden = false; field.value = current.url; field.focus(); field.select();
@@ -69,12 +95,12 @@
     dialog.className='dg-rich-share';
     dialog.setAttribute('aria-labelledby','dg-rich-share-title');
     dialog.innerHTML = `<div class="dg-rich-main"><div class="dg-rich-head"><h2 id="dg-rich-share-title">${l('转发给朋友','轉發給朋友')}</h2><form method="dialog"><button type="submit">${l('关闭','關閉')}</button></form></div>
-      <a class="dg-rich-card"><span class="dg-rich-art" aria-hidden="true"><span>叮</span><img alt=""></span><strong></strong></a>
+      <a class="dg-rich-card"><span class="dg-rich-art" aria-hidden="true"><span>叮</span><img alt=""></span><span class="dg-rich-copy"><strong></strong><small></small></span></a>
       <div class="dg-rich-actions"><button type="button" data-dg-action="copy">${l('复制链接','複製連結')}</button><button type="button" data-dg-action="wechat">${l('发送至微信','傳送至微信')}</button><a data-dg-action="sms">${l('发送至短信','傳送至短訊')}</a></div>
       <p role="status" class="dg-rich-status"></p>
       <input class="dg-rich-url" type="url" readonly hidden aria-label="${l('要转发的链接','要轉發的連結')}"></div>`;
     document.body.append(dialog);
-    card=dialog.querySelector('.dg-rich-card'); img=card.querySelector('img'); hid=card.querySelector('strong');
+    card=dialog.querySelector('.dg-rich-card'); img=card.querySelector('img'); hid=card.querySelector('strong'); desc=card.querySelector('small');
     sms=dialog.querySelector('[data-dg-action="sms"]'); status=dialog.querySelector('[role=status]'); field=dialog.querySelector('input');
     img.addEventListener('error',()=>{ if(img.getAttribute('src')!==icon) img.src=icon; else img.hidden=true; });
     dialog.querySelector('[data-dg-action="copy"]').addEventListener('click',async()=>{
@@ -82,17 +108,21 @@
       catch{copyManually(l('请复制已选中的链接。','請複製已選取的連結。'));}
     });
     dialog.querySelector('[data-dg-action="wechat"]').addEventListener('click',async()=>{
-      if(/MicroMessenger/i.test(navigator.userAgent)){
-        if(sharedPage()?.href===current.url) showText(l('请点微信右上角「···」→「发送给朋友」。','請點微信右上角「···」→「傳送給朋友」。'));
+      if(inWeChat()){
+        if(currentHere(current.url)) showText(l('请点微信右上角「···」→「发送给朋友」。','請點微信右上角「···」→「傳送給朋友」。'));
         else showText(l('请先点上面的卡片打开内容，再用微信右上角「···」转发。','請先點上面的卡片開啟內容，再用微信右上角「···」轉發。'));
         return;
       }
-      if(typeof navigator.share==='function'){
-        showText(l('请在系统菜单里选择「发送到微信」。','請在系統選單選擇「傳送到微信」。'));
-        try{await navigator.share({url:current.url});return;}
-        catch(e){if(e?.name==='AbortError')return;}
-      }
+      if(await systemShare('wechat') !== 'unsupported') return;
       showText(l('没有打开微信分享。请复制链接，在微信里粘贴。','沒有開啟微信分享。請複製連結，在微信貼上。'));
+    });
+    // Prefer the native rich-link flow for Messages. Keep a direct composer
+    // link on devices without Web Share, and never send to a chosen contact.
+    sms.addEventListener('click',async e=>{
+      if (inWeChat() || typeof navigator.share !== 'function') return;
+      e.preventDefault();
+      const outcome=await systemShare('sms');
+      if(outcome==='unsupported') location.href=sms.href;
     });
   }
   document.addEventListener('click',e=>{
@@ -115,7 +145,7 @@
     if(!dialog)create();
     field.hidden=true; field.value=''; showText('');
     img.hidden=false;img.src=current.art;
-    hid.textContent=current.title;card.href=current.url;
+    hid.textContent=current.title;desc.textContent=current.description;card.href=current.url;
     const apple=/iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent);
     sms.href='sms:'+(apple?'&':'?')+'body='+encodeURIComponent(current.url);
     if(!dialog.open)dialog.showModal();

@@ -4,8 +4,8 @@
 .dg-rich-head{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
 .dg-rich-head h2{font-size:1.3rem;margin:0;color:#482b1e}
 .dg-rich-head form{margin:0}
-.dg-rich-card{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:.7rem;min-height:68px;padding:.5rem;border-radius:12px;background:#ffdfbd;color:#482b1e;text-decoration:none}
-.dg-rich-card img{width:76px;height:61px;object-fit:cover;border-radius:5px;background:#e45112;color:#fff}
+.dg-rich-card{display:grid;grid-template-columns:102px minmax(0,1fr);align-items:center;gap:.7rem;min-height:68px;padding:.5rem;border-radius:12px;background:#ffdfbd;color:#482b1e;text-decoration:none}
+.dg-rich-card img{width:102px;height:54px;object-fit:contain;border-radius:5px;background:#e45112;color:#fff}
 .dg-rich-card strong{overflow-wrap:anywhere}
 .dg-rich-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}
 .dg-rich-share button,.dg-rich-actions a{box-sizing:border-box;font:inherit;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center;border:1px solid #af572a;border-radius:10px;min-height:48px;padding:.35rem;background:#fff4e4;color:#482b1e;cursor:pointer}
@@ -14,7 +14,7 @@
 .dg-rich-status{margin:0;font-size:.92rem}.dg-rich-status:empty{display:none}
 .dg-rich-url{width:100%;box-sizing:border-box}
 
-.dg-rich-art{display:grid;grid-template-areas:"art";place-items:center;background:#e45112;color:white;border-radius:6px;min-height:61px;font-size:2rem}.dg-rich-art>*{grid-area:art}.dg-rich-card img[hidden]{display:none}
+.dg-rich-art{display:grid;grid-template-areas:"art";place-items:center;background:#e45112;color:white;border-radius:6px;min-height:54px;font-size:2rem}.dg-rich-art>*{grid-area:art}.dg-rich-card img[hidden]{display:none}
 
 /* Two footer actions on one row; sharing has no separate tool tile. */
 body.home-v7 .guide-home .dg-four-tools .family-actions>.dg-footer-utilities{
@@ -32,3 +32,15 @@ body.home-v7 .guide-home .dg-four-tools .dg-footer-utilities>#share-home{
 body.home-v7 .guide-home .dg-four-tools .dg-footer-utilities>#share-home:is(:hover,:focus-visible){
  background:#f8e5ce!important;outline:2px solid #a54a20;outline-offset:2px;
 }
+
+/* One small labeled entry, above the long scrolling content. */
+body.home-v7 .v7-hero-text #share-home.dg-home-share{
+ display:inline-flex;align-items:center;gap:5px;min-height:44px;
+ padding:2px 4px;margin:0;border:0;border-radius:6px;
+ background:transparent!important;box-shadow:none!important;color:#754016!important;
+ font:700 .86rem/1.25 system-ui,sans-serif;cursor:pointer;white-space:nowrap;
+}
+body.home-v7 .v7-hero-text #share-home.dg-home-share svg{width:17px;height:17px;flex:0 0 17px}
+body.home-v7 .v7-hero-text #share-home.dg-home-share:focus-visible{outline:2px solid #a54a20;outline-offset:2px}
+.dg-rich-copy{display:grid;gap:.25rem;min-width:0}
+.dg-rich-copy small{font-weight:400;font-size:.82rem;line-height:1.35;color:#69442e;overflow-wrap:anywhere}
