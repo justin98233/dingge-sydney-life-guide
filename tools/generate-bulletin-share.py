@@ -34,6 +34,8 @@ def more(hk,dest):
 <a class="news-go primary" href="{dest}">{t('打开叮哥长者生活指南','打開叮哥長者生活指南')}</a>
 <div class="news-entries"><a href="{t('bulletin-archive.html','bulletin-archive-hk.html')}"><b>{t('查看','查看')}</b>{t('往期','往期')}</a><a href="{dest}#search"><b>{t('搜','搜')}</b>{t('我想要的','我想要的')}</a><a href="{ai}"><b>{t('找','找')}</b>{t('AI办事','AI辦事')}</a><a href="{dest}#family"><b>{t('给','給')}</b>{t('家人办事','家人辦事')}</a></div>
 <p class="news-about"><a href="{about}">{t('第一次用？先看介绍','第一次用？先看介紹')}</a></p></section>'''
+from runpy import run_path as _run
+home_hint=_run(str(__import__('pathlib').Path(__file__).resolve().parent/'home_hint.py'))['transform']
 def page(hk):
     def t(s,h):return h if hk else s
     lang=t('zh-Hans','zh-Hant'); suff=t('','-hk')
@@ -78,7 +80,7 @@ def page(hk):
 {stories(hk,dest)}{more(hk,dest)}
 </main></body></html>
 '''
-    (root/name).write_text(transform(markup,name),encoding='utf-8')
+    (root/name).write_text(home_hint(transform(markup,name),name),encoding='utf-8')
     return name
 sc,hk=page(False),page(True)
 data['share']=sc
