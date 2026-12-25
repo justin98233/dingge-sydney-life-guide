@@ -692,6 +692,30 @@ function setupHomeInstall(link) {
     refresh();
   });
   nativeButton.onclick = promptInstall;
+  const freshGuide = () => new URL((hk ? 'index-hk.html' : 'index.html') + '?install=1', 'https://dingge-guide.pages.dev/').href;
+  async function copyGuide(output) {
+    const url = freshGuide();
+    try {
+      await navigator.clipboard.writeText(url);
+      output.textContent = say('网址已复制。现在打开 Safari，粘贴到地址栏。','網址已複製。現在打開 Safari，貼到地址欄。');
+    } catch {
+      output.textContent = say('没复制成功，请在 Safari 地址栏输入：dingge-guide.pages.dev','沒複製成功，請在 Safari 地址欄輸入：dingge-guide.pages.dev');
+    }
+  }
+  panel.querySelector('[data-copy-guide]')?.addEventListener('click', () => copyGuide(status));
+  // 2026-12-09 换网址以前放的苹果桌面图标：从旧网址转来，底部会被系统工具栏挡住，要换新图标。
+  const here = new URL(location.href);
+  if (here.searchParams.has('oldicon')) {
+    here.searchParams.delete('oldicon');
+    history.replaceState(history.state, '', here);
+    const note = document.createElement('section');
+    note.className = 'old-icon-note';
+    note.innerHTML = say(
+      '<h2>这个桌面图标是旧的，请换一个新的</h2><p>用旧图标打开，页面最底下几行会被挡住。</p><ol><li>点下面的「复制指南网址」</li><li>打开 Safari（蓝色指南针图标），粘贴到地址栏</li><li>照着页面上的三步放到桌面</li></ol><button type="button">复制指南网址</button><p class="copy-msg" role="status"></p>',
+      '<h2>這個桌面圖標是舊的，請換一個新的</h2><p>用舊圖標打開，頁面最底下幾行會被擋住。</p><ol><li>點下面的「複製指南網址」</li><li>打開 Safari（藍色指南針圖標），貼到地址欄</li><li>照着頁面上的三步放到桌面</li></ol><button type="button">複製指南網址</button><p class="copy-msg" role="status"></p>');
+    note.querySelector('button').addEventListener('click', () => copyGuide(note.querySelector('.copy-msg')));
+    one('main').prepend(note);
+  }
   link.setAttribute('aria-expanded','false');
   link.onclick = event => {
     event.preventDefault();

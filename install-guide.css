@@ -1,0 +1,16 @@
+/* “放到桌面”指引与旧图标提示（2026-12-25） */
+#install-guide .ig-steps{list-style:none;counter-reset:ig;padding:0;margin:.7rem 0}
+#install-guide .ig-steps>li{counter-increment:ig;position:relative;margin:0;padding:.7rem 0 .7rem 2.9rem;min-height:2.2rem;border-top:1px solid #E8D3B6;line-height:1.6}
+#install-guide .ig-steps>li:first-child{border-top:0}
+#install-guide .ig-steps>li::before{content:counter(ig);position:absolute;left:0;top:.7rem;width:2.1rem;height:2.1rem;border-radius:50%;background:#B8430A;color:#fff;font-weight:700;display:grid;place-items:center}
+#install-guide .ig-steps b{display:block;font-size:1.1rem}
+#install-guide .ig-steps span{display:block;margin-top:.2rem}
+#install-guide .ig-steps small{display:block;margin-top:.2rem;font-size:.92rem;color:#65462D}
+.ig-icon{display:inline-block;width:1.75em;height:1.75em;padding:.22em;box-sizing:border-box;vertical-align:-.5em;border-radius:.4em;background:#fff;border:1px solid #D8C0A0;color:#0A5FCC}
+#install-guide .ig-done{font-weight:700}
+#install-guide [data-copy-guide],.old-icon-note button{min-height:48px;padding:.4rem 1rem;font-weight:700}
+.old-icon-note{position:relative;z-index:2;margin:.6rem 0;padding:1rem;border:2px solid #B8430A;border-radius:14px;background:#FFF5E7;color:#482B1E;line-height:1.65}
+.old-icon-note h2{margin:0 0 .3rem;font-size:1.25rem}
+.old-icon-note p,.old-icon-note ol{margin:.4rem 0}
+.old-icon-note ol{padding-inline-start:1.6rem}
+.old-icon-note .copy-msg:empty{display:none}
