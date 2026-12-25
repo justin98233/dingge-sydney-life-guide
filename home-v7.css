@@ -72,6 +72,13 @@ html.v7-sheet-open{overflow:hidden}
 .v7-sheet .finder-more-choices{margin-top:12px}
 .v7-sheet .finder-more-choices summary{font-size:1.05rem;font-weight:700;color:var(--v7-brown2)}
 
+/* 2026-12-25：选地点弹层自己滚动。末行留出手机底部工具栏的高度，松手后不再弹回被盖住；
+   高度按当前可见区域算，滑到头也不带动后面的页面。 */
+@media (max-width:680px){
+  .v7-sheet{max-height:88dvh;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
+    padding-bottom:112px;padding-bottom:max(112px,calc(88px + env(safe-area-inset-bottom,0px)))}
+}
+
 /* 有事打这里 */
 .v7-sos{margin:14px 0 12px;padding:14px;background:#fff;border:1px solid var(--v7-line);border-radius:18px;box-shadow:0 3px 0 var(--v7-edge);color:var(--v7-brown)}
 .v7-sos h2{margin:0 0 10px;font:800 1.35rem/1.3 "Songti SC","Songti TC","STSong",serif}

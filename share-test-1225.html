@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>叮哥｜微信转发测试</title>
+<style>body{margin:0;padding:20px 18px 140px;background:#fff5e7;color:#4b2c1c;font:18px/1.6 "PingFang SC",sans-serif}h1{font-size:26px;margin:0 0 8px}button{display:block;width:100%;min-height:64px;margin:14px 0;border:0;border-radius:14px;background:#275d43;color:#fff;font:700 21px "PingFang SC",sans-serif}#s{min-height:1.6em;font-weight:700;color:#a32420}</style></head>
+<body><h1>微信转发测试</h1><p>从 1 到 4 依次点。每次选「微信」，发给「文件传输助手」。四个都发完，截一张图。</p>
+<button data-k="1" disabled>1　只交链接</button><button data-k="2" disabled>2　标题＋链接</button><button data-k="3" disabled>3　现在网站的做法</button><button data-k="4" disabled>4　发图片（带二维码）</button><p id="s" role="status">正在准备…</p>
+<script>
+(async()=>{const s=document.querySelector('#s'),u=n=>'https://dingge-guide.pages.dev/bulletin-audio-20261225-17.html?t='+n,title='叮哥｜世界新闻联播 · 12月25日';
+let file;try{const r=await fetch('share-test-1225.png');if(!r.ok)throw 0;file=new File([await r.blob()],'dingge-news.png',{type:'image/png'});}catch{}
+const data={1:()=>({url:u(1)}),2:()=>({title,url:u(2)}),3:()=>({title,text:'悉尼、澳洲、中国和全球要闻。叮哥中文播报，点开收听。',url:u(3)}),4:()=>({files:[file]})};
+for(const b of document.querySelectorAll('button')){b.disabled=b.dataset.k==='4'&&!file;b.onclick=async()=>{const n=b.dataset.k;
+if(!navigator.share){s.textContent='这里不能分享，请用 Safari 打开。';return;}
+if(n==='4'&&!(navigator.canShare&&navigator.canShare(data[4]()))){s.textContent='这部手机不支持直接发图片。';return;}
+try{await navigator.share(data[n]());s.textContent='第 '+n+' 个已交给手机。';}catch(e){s.textContent=e.name==='AbortError'?'第 '+n+' 个取消了。':'第 '+n+' 个没打开：'+e.name;}}}
+s.textContent=file?'准备好了，从 1 开始。':'图片没载入，1 到 3 可以先试。';})();
+</script></body></html>

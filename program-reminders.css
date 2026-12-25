@@ -24,3 +24,5 @@ fieldset{padding:0;margin:1.1rem 0;border:0}legend{font-weight:750;margin-bottom
   html { scroll-padding-bottom: 112px; }
   html body { padding-bottom: 112px; padding-bottom: max(112px, calc(88px + env(safe-area-inset-bottom, 0px))); }
 }
+/* 2026-12-25：从底部升起的面板同样留空，末行不被手机工具栏盖住。 */
+@media (max-width:680px){dialog{padding-bottom:112px;padding-bottom:max(112px,calc(88px + env(safe-area-inset-bottom,0px)))}}

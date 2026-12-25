@@ -228,3 +228,5 @@ body[data-happy-single] .hero h1 { margin-top: .9rem; font-size: 1.5rem; }
 .dg-share-destinations { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
 .dg-share-destinations > * { justify-content:center; text-align:center; min-height:44px; }
 .dg-share-destinations #wechat-share { background:#17643e; color:#fff; border-color:#124d31; }
+/* 2026-12-25：节目单面板底部留空，末行不被手机工具栏盖住。 */
+@media (max-width:680px){.library-inner{padding-bottom:112px;padding-bottom:max(112px,calc(88px + env(safe-area-inset-bottom,0px)))}}
