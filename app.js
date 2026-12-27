@@ -221,9 +221,10 @@ function directory() {
         && matchesTask(card, query) && !matches.includes(card)) : [];
     const now = Date.now();
     const plainWords = normalize(query.text).split(' ').filter(Boolean);
+    const atPlace = (row, spot) => row.place === spot.dataset.place || (row.also || []).includes(spot.dataset.place);
     const local = featured.cards.filter(row => row.until > now && (query.key
-      ? (!place || row.place === place.dataset.place) && row.tasks.includes(query.key)
-      : (query.anyPlace || row.place === place?.dataset.place) && plainWords.every(word =>
+      ? (!place || atPlace(row, place)) && row.tasks.includes(query.key)
+      : (query.anyPlace || (place && atPlace(row, place))) && plainWords.every(word =>
         normalize([row.title,row.summary,row.address].join(' ')).includes(word))));
     const ranked = featured.order[(place?.dataset.place || '') + ':' + query.key] || [];
     const heading = one('#answer-heading');
@@ -267,7 +268,7 @@ function directory() {
       const link = document.createElement('a');
       link.href = row.url;
       link.dataset.noTranslate = '';
-      link.textContent = say('查看原网页','查看原網頁');
+      link.textContent = row.map ? say('看地图','看地圖') : say('查看原网页','查看原網頁');
       item.append(title,info);
       if (row.phone) {
         const call = document.createElement('a');
@@ -286,7 +287,8 @@ function directory() {
     }
     const rank = id => { const i = ranked.indexOf(id); return i < 0 ? Number.MAX_SAFE_INTEGER : i; };
     rows.sort((a,b) => Number(Boolean(a.nearby)) - Number(Boolean(b.nearby)) || rank(a.id) - rank(b.id) || Number(a.shared) - Number(b.shared));
-    one('#answer-list').replaceChildren(...rows.slice(0,5).map(row => row.item));
+    const shown = query.key === 'food' ? 10 : 5;
+    one('#answer-list').replaceChildren(...rows.slice(0,shown).map(row => row.item));
     let rest = one('#finder-extra');
     if (!rest) {
       rest = document.createElement('div');
@@ -294,12 +296,12 @@ function directory() {
       answer.append(rest);
     }
     rest.replaceChildren();
-    if (rows.length > 5) {
+    if (rows.length > shown) {
       const details = document.createElement('details');
       const summary = document.createElement('summary');
       summary.textContent = say('查看更多本站资料','查看更多本站資料');
       const list = document.createElement('ul');
-      list.append(...rows.slice(5).map(row => row.item));
+      list.append(...rows.slice(shown).map(row => row.item));
       details.append(summary,list);
       rest.append(details);
     }

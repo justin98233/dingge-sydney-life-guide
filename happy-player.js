@@ -340,6 +340,14 @@ for (const feature of main.querySelectorAll('.happy-time-video')) {
   shareCards.push(feature);
 }
 for (const card of shareCards) {
+  // On the full list, show forwarding only after this episode has been opened.
+  if (!document.body.dataset.happySingle) {
+    const shareButton = card.querySelector(".share-episode");
+    shareButton.hidden = true;
+    const reveal = event => { if (!shareButton.contains(event.target)) shareButton.hidden = false; };
+    card.addEventListener("click", reveal);
+    for (const media of card.querySelectorAll("audio,video")) media.addEventListener("play", reveal);
+  }
   card.querySelector(".share-episode").addEventListener("click", async () => {
     const url = new URL(`share-${card.id}${hk ? "-hk" : ""}.html`, 'https://dingge-guide.pages.dev/');
     shareLink.value = url.href;

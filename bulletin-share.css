@@ -39,10 +39,12 @@
 .news-more-brand img:first-child{width:3rem;height:3rem}
 .news-more-brand .news-wm{height:1.35rem;width:auto;max-width:62vw}
 .news-slogan{font-size:min(6.6vw,1.5rem);line-height:1.45;margin:.8rem 0 .3rem;white-space:nowrap}
+.news-more .news-go{margin-top:.8rem}
 .news-more-lead{margin:.2rem 0 .9rem;color:#77543B;font-size:.98rem}
-.news-listen a.news-go{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:14px;background:#F45B0A;color:#FFF9F0;font-weight:800;text-decoration:none;box-shadow:0 3px 0 #B8430A;font-size:1.1rem}
-.news-entries{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin-top:.8rem}
-.news-listen .news-entries a{display:flex;align-items:center;justify-content:center;gap:.15rem;min-height:50px;border:1px solid #E4C4A2;border-radius:12px;background:#FBEBD6;color:#6E3A1C;font-weight:700;text-decoration:none}
+.news-listen a.news-go{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:14px;background:#F45B0A;color:#FFF9F0;font-weight:800;text-decoration:none;box-shadow:0 5px 0 #B8430A,0 9px 16px #a33a0833;font-size:1.1rem}
+.news-entries{display:grid;grid-template-columns:1fr 1fr;gap:.8rem .7rem;margin-top:1.05rem}
+.news-listen .news-entries a{display:flex;align-items:center;justify-content:center;gap:.15rem;min-height:50px;border:1px solid #E4C4A2;border-radius:12px;background:linear-gradient(#FFF6EA,#F8E3C8);color:#6E3A1C;font-weight:700;text-decoration:none;box-shadow:0 4px 0 #D3A877,0 7px 12px #6e3a1c22}
+.news-listen :is(.news-go,.news-entries a):active{transform:translateY(3px)}
 .news-entries b{font-family:"Songti SC","Songti TC",serif;color:#F45B0A;font-size:1.15rem}
 .news-about{margin:.9rem 0 0;font-size:.95rem}
 

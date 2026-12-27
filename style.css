@@ -188,3 +188,7 @@ body:not(.home-v7) :is(main>.detail, main .directory .card, main[data-finder-det
   html { scroll-padding-bottom: 112px; }
   html body { padding-bottom: 112px; padding-bottom: max(112px, calc(88px + env(safe-area-inset-bottom, 0px))); }
 }
+
+/* 转发面板里已有“复制链接”，不再单放一个 */
+#direct-copy{display:none!important}
+.site-more{margin-top:.6rem}.site-more>summary{min-height:44px;display:inline-flex;align-items:center;cursor:pointer;text-decoration:underline}

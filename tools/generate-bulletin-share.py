@@ -13,7 +13,7 @@ assert re.fullmatch(r'\d{4}-\d{2}-\d{2}',date)
 key=date.replace('-','')
 assert re.fullmatch(r'\d{1,5}',num) and re.fullmatch(r'bulletin-'+key+r'(?:-voice\d+)?\.mp3',src) and (root/src).is_file()
 base='https://dingge-guide.pages.dev/'  # 2026-12-09 起对外网址
-style='bulletin-share.css?v=20261210b' 
+style='bulletin-share.css?v=20261228-entry' 
 js='bulletin-share.js?v=20261210b'
 
 SLOGAN=('帮你照顾老人，帮老人照顾自己。','幫你照顧老人，幫老人照顧自己。')
@@ -30,7 +30,7 @@ def more(hk,dest):
     about=t('about.html','about-hk.html'); ai=t('ai-tools.html','ai-tools-hk.html')
     wm=t('wm-title-sc-hm2.svg','wm-title-hk-hm2.svg')
     return f'''<section class="news-more"><div class="news-more-brand"><img src="brand-logo-hm.svg" width="64" height="64" alt=""><img class="news-wm" src="{wm}" alt="{t('叮哥长者生活指南','叮哥長者生活指南')}"></div>
-<p class="news-slogan">{t(*SLOGAN).replace("，","，<br>")}</p><p class="news-more-lead">{t('新闻听完了，生活里的事也来找一找。查本地活动、找生活服务，帮家人办事。免费，不用注册。','新聞聽完了，生活裏的事也來找一找。查本地活動、找生活服務，幫家人辦事。免費，不用註冊。')}</p>
+<p class="news-slogan">{t(*SLOGAN).replace("，","，<br>")}</p>
 <a class="news-go primary" href="{dest}">{t('打开叮哥长者生活指南','打開叮哥長者生活指南')}</a>
 <div class="news-entries"><a href="{t('bulletin-archive.html','bulletin-archive-hk.html')}"><b>{t('查看','查看')}</b>{t('往期','往期')}</a><a href="{dest}#search"><b>{t('搜','搜')}</b>{t('我想要的','我想要的')}</a><a href="{ai}"><b>{t('找','找')}</b>{t('AI办事','AI辦事')}</a><a href="{dest}#family"><b>{t('给','給')}</b>{t('家人办事','家人辦事')}</a></div>
 <p class="news-about"><a href="{about}">{t('第一次用？先看介绍','第一次用？先看介紹')}</a></p></section>'''

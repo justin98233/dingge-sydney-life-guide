@@ -1,0 +1,33 @@
+/* 2026-12-28：首页、开心时光共用的大按钮入口（照新闻页结尾那一块的样子，按钮都凸起） */
+.guide-entry{box-sizing:border-box;margin:1rem 0;padding:1.1rem 1rem 1.25rem;background:#FFFDF8;border:1px solid #E2D3C1;border-radius:18px;text-align:center}
+.guide-entry .ge-brand{display:flex;align-items:center;justify-content:center;gap:.6rem;text-decoration:none;margin:0 0 .5rem}
+.guide-entry .ge-brand img:first-child{width:3rem;height:3rem}
+.guide-entry .ge-brand .ge-wm{height:1.35rem;width:auto;max-width:62vw}
+.guide-entry .ge-slogan{margin:0 0 .85rem;font:800 min(5.1vw,1.7rem)/1.4 "Songti SC","Songti TC","Noto Serif SC",serif;color:#6E3A1C;white-space:nowrap}
+.guide-entry a.ge-go{box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:60px;padding:.4rem;border:0;border-radius:14px;background:#D94C06;color:#fff;font-weight:800;font-size:1.25rem;line-height:1.3;text-decoration:none;box-shadow:0 5px 0 #A33A08,0 9px 16px #a33a0833}
+.guide-entry .ge-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem .7rem;margin-top:1.05rem}
+.guide-entry .ge-grid a{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:.15rem;min-height:58px;padding:.3rem;border:1px solid #DDB88F;border-radius:14px;background:linear-gradient(#FFF6EA,#F8E3C8);color:#6E3A1C;font-weight:700;font-size:1.12rem;line-height:1.3;text-decoration:none;box-shadow:0 4px 0 #D3A877,0 7px 12px #6e3a1c22}
+.guide-entry .ge-grid b{font-family:"Songti SC","Songti TC",serif;color:#C23F05;font-size:1.25em}
+.guide-entry a:active{transform:translateY(3px)}
+.guide-entry a.ge-go:active{box-shadow:0 2px 0 #A33A08}
+.guide-entry .ge-grid a:active{box-shadow:0 1px 0 #D3A877}
+.guide-entry a:focus-visible{outline:3px solid #7a2b05;outline-offset:3px}
+body.home-v7 .guide-home>.guide-entry{display:none}
+body.home-v7 .guide-home[data-view=home]>.guide-entry{display:block;margin-top:0}
+
+/* 2026-12-28 简化（Justin 选九条全做） */
+/* 1 新闻入口只留“听这一期”和最上面的“查看往期” */
+body.home-v7 :is(#v7-topnews-listen,#v7-points-archive,#v7-new-listen){display:none!important}
+/* 3 “第一次用”只留一处 */
+@media (max-width:680px),(hover:none) and (pointer:coarse){body.home-v7 .guide-home>.dg-four-tools:not(#guide-tools){display:none!important}}
+/* 4 其余福利收起 */
+.ge-more{margin:14px 0}
+.ge-more>summary{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:.4rem;min-height:58px;padding:.4rem;border:1px solid #DDB88F;border-radius:14px;background:linear-gradient(#FFF6EA,#F8E3C8);color:#6E3A1C;font-weight:700;font-size:1.12rem;cursor:pointer;list-style:none;box-shadow:0 4px 0 #D3A877,0 7px 12px #6e3a1c22}
+.ge-more>summary::-webkit-details-marker{display:none}
+.ge-more>summary::after{content:"▾"}
+.ge-more[open]>summary::after{content:"▴"}
+.ge-more>summary:focus-visible{outline:3px solid #7a2b05;outline-offset:3px}
+/* 7 点开那一集，才出现“转发” */
+.v7-short-row:not(.is-opened) .v7-short-page{display:none}
+/* 9 顶上已有目录 */
+body.home-v7 :is(.dg-tools-jump,.v7-next){display:none!important}

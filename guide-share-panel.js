@@ -78,6 +78,21 @@
   // image attachment: recipients must be able to tap through to the content.
   const payload = () => ({title:current.title,text:current.description,url:current.url});
   const inWeChat = () => /MicroMessenger/i.test(navigator.userAgent);
+  // Desktop share menus never list WeChat. iPads report Macintosh but have touch.
+  const isDesktop = () => !/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1);
+  function openDesktopWeChat() {
+    const frame = document.createElement('iframe');
+    frame.hidden = true; frame.src = 'weixin://';
+    document.body.append(frame);
+    setTimeout(() => frame.remove(), 2000);
+  }
+  async function desktopWeChat() {
+    const copied = current.title + '\n' + current.url;
+    try { await navigator.clipboard.writeText(copied); }
+    catch { copyManually(l('请复制已选中的链接，再到微信里粘贴。','請複製已選取的連結，再到微信貼上。')); return; }
+    showText(l('已复制好，正在打开微信。选一位朋友，粘贴，再点发送。微信没打开，请自己点开它。','已複製好，正在開啟微信。選一位朋友，貼上，再點傳送。微信沒開啟，請自己點開它。'));
+    openDesktopWeChat();
+  }
   async function systemShare(kind) {
     if (typeof navigator.share !== 'function') return 'unsupported';
     showText(kind==='sms'
@@ -113,6 +128,7 @@
         else showText(l('请先点上面的卡片打开内容，再用微信右上角「···」转发。','請先點上面的卡片開啟內容，再用微信右上角「···」轉發。'));
         return;
       }
+      if (isDesktop()) { await desktopWeChat(); return; }
       if(await systemShare('wechat') !== 'unsupported') return;
       showText(l('没有打开微信分享。请复制链接，在微信里粘贴。','沒有開啟微信分享。請複製連結，在微信貼上。'));
     });

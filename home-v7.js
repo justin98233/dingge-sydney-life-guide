@@ -763,8 +763,15 @@
           if (link.dataset.tab === current) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
         }
       }
-      if (location.hash === '#family') { const family = $('#family'); if (family) family.open = true; }
       if (scroll) window.scrollTo(0, 0);
+      const target = location.hash === '#family' ? $('#family') : location.hash === '#search' ? $('details.other-search') : null;
+      if (target) {
+        target.open = true;
+        requestAnimationFrame(() => {
+          window.scrollBy({top: target.getBoundingClientRect().top - (tabs?.getBoundingClientRect().height || 0) - 12, behavior: 'instant'});
+          $('summary', target)?.focus({preventScroll: true});
+        });
+      }
     }
     function restoreScrollState() {
       const root = document.documentElement;
@@ -865,7 +872,7 @@
       whoBox.scrollIntoView({block: 'nearest', behavior: 'smooth'});
       track('领-我是谁', {谁: button.dataset.who});
     });
-    $('#v7-help-self').addEventListener('click', () => { $('#v7-ling-list-title').scrollIntoView({behavior: 'smooth', block: 'start'}); track('领-自己办'); });
+    $('#v7-help-self').addEventListener('click', () => { $('#ling-more').open = true; $('#v7-ling-list-title').scrollIntoView({behavior: 'smooth', block: 'start'}); track('领-自己办'); });
     const family = $('#v7-help-family');
     nativeShareWithFallback(family, () => ({
       title: document.title,
@@ -885,6 +892,7 @@
     player.addEventListener('error', () => { stopAll(); current = null; });
     watchViewMedia(player, () => { player.pause(); stopAll(); });
     for (const button of shorts) button.addEventListener('click', () => {
+      button.closest('.v7-short-row')?.classList.add('is-opened');
       if (document.hidden) return;
       if (current === button && !player.paused) { player.pause(); return; }
       stopAll();
