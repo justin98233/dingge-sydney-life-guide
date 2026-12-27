@@ -1,315 +1,315 @@
 {
-  "date": "2026-12-27",
-  "number": "19",
-  "audio": "bulletin-20261227-voice2.mp3",
+  "date": "2026-12-28",
+  "number": "20",
+  "audio": "bulletin-20261228-voice2.mp3",
   "sc": [
     [
       "悉尼",
-      "生活",
-      "风暴后已恢复7.8万用户供电，昨晚仍约3000户停电",
-      "Ausgrid 26日晚公布，本周风暴过后已为7.8万用户恢复供电，昨晚其供电网络内仍约3000户停电，覆盖悉尼、中部海岸、纽卡斯尔及 Hunter 部分地区。",
+      "出行",
+      "今日至30日，北部与南海岸铁路分段改巴士",
+      "Transport for NSW 提醒，28日至30日，Newcastle Interchange 与 Hornsby 之间、Dapto、Port Kembla 与 Sutherland 之间有替代巴士；Hornsby 至 Central 仍有 T9 列车。",
       [
         35,
-        29,
-        20,
-        15
-      ],
-      "2026-12-26",
-      "https://www.ausgrid.com.au/outages-and-issues/power-outage-update",
-      "这是26日晚的统计，不是此刻的停电人数。仍停电者可查官网地图或致电13 13 88；切勿接近断落电线。"
-    ],
-    [
-      "澳洲",
-      "消费",
-      "Bunnings 扩大资料泄露预防性通知，留意冒名诈骗",
-      "26日媒体报道，Bunnings 向更多客户发送预防性通知；公司表示尚不能确定其他客户是否受影响，并不代表每位收件人资料均已泄露。",
-      [
-        34,
-        29,
-        20,
-        15
-      ],
-      "2026-12-26",
-      "https://www.nine.com.au/travel/australia/bunnings-cyberattack-number-of-customers-impacted-by-hack-20261226-p61oux.html",
-      "12月9日及随后调查发现未经授权访问。不要点击可疑短信或提供账户资料，直接到 bunnings.com.au/data-breach 核对。"
-    ],
-    [
-      "澳洲",
-      "天气",
-      "北昆士兰热带低压预计今发展为气旋",
-      "澳洲气象局当地27日清晨5时17分更新预报，珊瑚海热带低压预计今天形成热带气旋，周一可能在 Cape Tribulation 以北登陆。",
-      [
-        32,
         28,
         20,
-        14
+        15
       ],
-      "2026-12-27",
-      "https://www.bom.gov.au/qld/forecasts/cairns-coast.shtml",
-      "预测路径及强度可能变化；赴北昆士兰者请查最新官方预警和交通安排，不把预报当作已经登陆。"
+      "2026-12-28",
+      "https://transportnsw.info/news/2026/plan-ahead-for-major-road-rail-work-across-sydney-this-summer",
+      "这是今天开始的新施工阶段，原公告早于今日，并非此前西区维修的重复信息。请用 Trip Planner 查询具体车次、换乘和无障碍安排。"
     ],
     [
-      "中国",
-      "政策",
-      "明年财政部署提出适当提高养老金",
-      "中国财政部25日公布2027年重点任务，包括适当提高城乡居民基础养老金和退休人员基本养老金，支持加快建立长期护理保险制度。",
+      "澳洲",
+      "福利",
+      "残障保险计划加强查骗，全年收到约1.9万条举报线索",
+      "27日 ABC 报道，政府今年收到约1.9万条涉嫌 NDIS 欺诈举报，其中约八成进入后续处理。残障倡导机构提醒，虚假收费可能侵占参加者需要的支持资金。这是残障保险，不是一般养老金。",
+      [
+        34,
+        28,
+        20,
+        15
+      ],
+      "2026-12-27",
+      "https://www.abc.net.au/listen/programs/abc-news-top-stories/latest-news-ndis-fraud-netanyahu-eisenkot-cyclone/107539098",
+      "这是残障保险 NDIS 而非普通养老金。若发现未提供服务却出现收费，可通过官网 https://www.ndis.gov.au/contact/reporting-fraud/how-report-fraud 查询举报途径；线索不等于犯罪已经证实。"
+    ],
+    [
+      "全球",
+      "健康",
+      "刚果民主共和国埃博拉确诊超过1.4万例",
+      "当地卫生部门27日公布，自5月疫情暴发以来，累计确诊14001例。世界卫生组织指出，东部地区冲突和不安全环境妨碍防控。",
       [
         33,
         27,
-        18,
-        12
-      ],
-      "2026-12-25",
-      "https://www.mof.gov.cn/zhengwuxinxi/tupianxinwen1/202612/t20261225_4007324.htm",
-      "会议明确政策方向，具体幅度、生效日期及个人适用情况仍需以随后正式文件为准。"
-    ],
-    [
-      "悉尼",
-      "活动",
-      "歌剧院跨年免费前广场门票已分配完毕",
-      "歌剧院官网显示，12月26日开放预订的跨年夜前广场免费票已全部分配。票不能转售，未订票不能进入该区域。",
-      [
-        30,
-        27,
         20,
-        12
+        10
       ],
-      "2026-12-26",
-      "https://www.sydneyoperahouse.com/experiences/new-years-eve-forecourt",
-      "可看官方跨年夜其他免费观赏点及无障碍地图 https://www.sydneynewyearseve.com/accessibility ，各点开放时间和容量不同。"
+      "2026-12-27",
+      "https://apnews.com/article/congo-ebola-outbreak-340a0d0c71874f7caeff21def06ea418",
+      "这一数字是当地累计报告，不是澳洲病例。此次病毒类型尚无获批的专用疫苗或特效疗法，试验仍在进行。世界卫生组织背景：https://www.who.int/emergencies/situations/ebola-outbreak---drc-2026"
     ],
     [
       "中国",
-      "出行",
-      "京冀首条跨省地铁22号线开通试运营",
-      "北京地铁22号线26日开通试运营，全长约78公里、20站。河北燕郊至北京红庙约37分钟。",
+      "经济",
+      "前11个月规模以上工业企业利润同比增长14.8%",
+      "国家统计局27日发布，1至11月规模以上工业企业利润同比增长14.8%；计算机、通信及其他电子设备制造业利润增至上年同期约两倍，汽车制造业下降28.5%。",
       [
-        28,
+        32,
+        27,
+        20,
+        10
+      ],
+      "2026-12-27",
+      "https://www.stats.gov.cn/sj/zxfb/202612/t20261227_1966160.html",
+      "行业表现明显分化，统计范围并非全国所有企业，也不能直接等同于居民收入增速。"
+    ],
+    [
+      "悉尼",
+      "生活",
+      "新州海滩加强鲨鱼监测，暴雨后浑水慎下水",
+      "27日 ABC 采访海洋生态专家及地方当局，海水变暖可能改变鲨鱼活动范围，悉尼港暴雨后尤其应谨慎；新州正在优化鲨鱼监测及警报。",
+      [
+        30,
+        26,
+        20,
+        13
+      ],
+      "2026-12-27",
+      "https://www.abc.net.au/news/2026-12-27/nsw-shark-attack-water-safety-warning-amid-el-nino-weather/107518628",
+      "专家并未确认鲨鱼总数增加。选择有救生员值守的海滩，在红黄旗之间结伴游泳，遵守现场警报。"
+    ],
+    [
+      "澳洲",
+      "健康",
+      "医疗服上增加图示，帮助沟通障碍患者表达需求",
+      "28日 ABC 报道，Adelaide University 团队正在试验 Talking Scrubs：把症状、感受和选择图示放在医护服装上，让说话有困难的患者用手指表达。",
+      [
+        29,
         28,
         20,
         11
       ],
-      "2026-12-26",
-      "https://www.beijing.gov.cn/gate/big5/www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202612/t20261226_5019322.html",
-      "河北段5座车站实行实名核验进站，提前绑定身份信息与乘车凭证。具体安排以交通部门通知为准。"
+      "2026-12-28",
+      "https://www.abc.net.au/news/2026-12-28/scrubs-help-patients-communicate-symptoms-medical-needs/107511204",
+      "试验已在部分阿德莱德诊所进行，计划扩大到妇女儿童医院；尚未证明可改善临床结果，也不代表全国医院已经采用。"
     ],
     [
-      "全球",
-      "国际",
-      "新西兰南岛山火已毁16座住宅",
-      "新西兰消防部门26日确认，坎特伯雷 West Melton 山火造成16座住宅被毁，火场约70%已围控，尚在评估返回住宅的安全条件。",
-      [
-        29,
-        27,
-        20,
-        10
-      ],
-      "2026-12-26",
-      "https://www.fireandemergency.nz/incidents-and-news/news-and-media/canterbury-fires-update-11/",
-      "实际受灾数字由此前的19座修订为16座。控制不等于扑灭；通行及返家安排以当地最新官方信息为准。"
-    ],
-    [
-      "全球",
-      "经济",
-      "日本内阁通过创纪录的2027财年预算草案",
-      "日本内阁25日批准约151.7万亿日元的下一财年预算草案，含扩大投资及食品消费税临时下调计划。",
+      "中国",
+      "出行",
+      "济南至滨州高铁开通，沿线六站",
+      "新华社26日报道，济滨高铁正式运营，正线145.3公里，设济南东、遥墙机场、济阳、商河、惠民、滨州六站。",
       [
         28,
         27,
         18,
-        10
-      ],
-      "2026-12-25",
-      "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/index.html",
-      "尚需提交国会审议，预算草案不是已经生效的税率变动。"
-    ],
-    [
-      "澳洲",
-      "出行",
-      "布里斯班 Story Bridge 今日起机动车双向封闭",
-      "市政府宣布12月27日凌晨1时至2027年1月18日凌晨5时，Story Bridge 双向暂停普通机动车通行，以进行路面和防水维护。",
-      [
-        26,
-        23,
-        20,
         13
       ],
-      "2026-12-23",
-      "https://www.brisbane.qld.gov.au/transport-and-parking/transport-projects/story-bridge-renewal",
-      "今天是实际施工开始日，不是全新公告；公交和附近道路也有改动，请查最新路线。"
+      "2026-12-26",
+      "https://www.xinhuanet.com/20261226/018ea43f018140febf21344f85c57cf7/c.html",
+      "济南机场设高铁站，为返乡访亲和转乘提供新选择；具体班次和票价以铁路12306为准。"
     ],
     [
-      "澳洲",
-      "环境",
-      "新州大型软塑料回收厂面临关闭风险",
-      "澳广27日报道，新州中北海岸一个大型软塑料回收厂目前仅以14%产能运营；业界指出收集与回收资金机制存在缺口。",
+      "全球",
+      "国际",
+      "加勒比共同体提出协助缓和美古紧张关系",
+      "27日美联社报道，加勒比共同体表示愿协助美国与古巴开展外交沟通，降低冲突风险。该组织有15个成员国，但内部立场并不完全一致。",
       [
-        25,
-        26,
+        29,
+        27,
         20,
-        10
+        8
       ],
       "2026-12-27",
-      "https://www.abc.net.au/news/2026-12-27/soft-plastics-recycling-centre-risk-closure-material-shortage/107497982",
-      "行业呼吁完善包装回收制度，厂方尚未宣布关闭；居民按本地市政规定处理塑料袋等软塑料，不推断本地收集点状态。"
+      "https://apnews.com/article/cuba-caricom-us-military-intervention-guyana-trininidad-276cb60ce690e4b05964f61d926bd9dd",
+      "这是提出调停意愿，不代表双方已接受或达成协议。"
+    ],
+    [
+      "悉尼",
+      "社区",
+      "Marrickville 青少年资源中心面临资金压力",
+      "28日 ABC 报道，1985年开始服务的 Midjuburi 青少年资源中心因经费不稳定，负责人称每日接待量由约85人减到约20人。",
+      [
+        27,
+        26,
+        20,
+        9
+      ],
+      "2026-12-28",
+      "https://www.abc.net.au/news/2026-12-28/insecure-funding-could-close-myrc-youth-hub-marrickville-sydney/107538120",
+      "中心提供食物、陪伴与文化活动等支持，目前只是面临关闭风险，并非已宣布停办。"
+    ],
+    [
+      "全球",
+      "国际",
+      "塞尔维亚总统选举初步计票：学生运动支持候选人大幅领先",
+      "塞尔维亚政府27日晚公布，已统计2456个投票站（共8307个）的票数，学生运动支持的候选人 Radomir Saičić 得票81.81%，大幅领先。",
+      [
+        27,
+        25,
+        20,
+        8
+      ],
+      "2026-12-27",
+      "https://www.srbija.gov.rs/vest/en/292578/saicic-wins-majority-of-votes-from-2456-polling-stations-processed.php",
+      "只统计部分投票站；候选人已宣布胜利，但尚非正式最终结果。美联社：https://apnews.com/article/f1614757a0eecef97e35f4d5d737ae8d"
     ]
   ],
   "hk": [
     [
       "悉尼",
-      "生活",
-      "風暴後已恢復7.8萬用戶供電，昨晚仍約3000戶停電",
-      "Ausgrid 26日晚公佈，本週風暴過後已為7.8萬用戶恢復供電，昨晚其供電網絡內仍約3000戶停電，覆蓋悉尼、中部海岸、紐卡斯爾及 Hunter 部分地區。",
+      "出行",
+      "今日至30日，北部與南海岸鐵路分段改巴士",
+      "Transport for NSW 提醒，28日至30日，Newcastle Interchange 與 Hornsby 之間、Dapto、Port Kembla 與 Sutherland 之間有替代巴士；Hornsby 至 Central 仍有 T9 列車。",
       [
         35,
-        29,
-        20,
-        15
-      ],
-      "2026-12-26",
-      "https://www.ausgrid.com.au/outages-and-issues/power-outage-update",
-      "這是26日晚的統計，不是此刻的停電人數。仍停電者可查官網地圖或致電13 13 88；切勿接近斷落電線。"
-    ],
-    [
-      "澳洲",
-      "消費",
-      "Bunnings 擴大資料洩露預防性通知，留意冒名詐騙",
-      "26日媒體報道，Bunnings 向更多客戶發送預防性通知；公司表示尚不能確定其他客戶是否受影響，並不代表每位收件人資料均已洩露。",
-      [
-        34,
-        29,
-        20,
-        15
-      ],
-      "2026-12-26",
-      "https://www.nine.com.au/travel/australia/bunnings-cyberattack-number-of-customers-impacted-by-hack-20261226-p61oux.html",
-      "12月9日及隨後調查發現未經授權訪問。不要點擊可疑短訊或提供賬戶資料，直接到 bunnings.com.au/data-breach 核對。"
-    ],
-    [
-      "澳洲",
-      "天氣",
-      "北昆士蘭熱帶低壓預計今發展為氣旋",
-      "澳洲氣象局當地27日清晨5時17分更新預報，珊瑚海熱帶低壓預計今天形成熱帶氣旋，星期一可能在 Cape Tribulation 以北登陸。",
-      [
-        32,
         28,
         20,
-        14
+        15
       ],
-      "2026-12-27",
-      "https://www.bom.gov.au/qld/forecasts/cairns-coast.shtml",
-      "預測路徑及強度可能變化；赴北昆士蘭者請查最新官方預警和交通安排，不把預報當作已經登陸。"
+      "2026-12-28",
+      "https://transportnsw.info/news/2026/plan-ahead-for-major-road-rail-work-across-sydney-this-summer",
+      "這是今天開始的新施工階段，原公告早於今日，並非此前西區維修的重複信息。請用 Trip Planner 查詢具體車次、換乘和無障礙安排。"
     ],
     [
-      "中國",
-      "政策",
-      "明年財政部署提出適當提高養老金",
-      "中國財政部25日公佈2027年重點任務，包括適當提高城鄉居民基礎養老金和退休人員基本養老金，支持加快建立長期護理保險制度。",
+      "澳洲",
+      "福利",
+      "殘障保險計劃加強查騙，全年收到約1.9萬條舉報線索",
+      "27日 ABC 報道，政府今年收到約1.9萬條涉嫌 NDIS 欺詐舉報，其中約八成進入後續處理。殘障倡導機構提醒，虛假收費可能侵佔參加者需要的支持資金。這是殘障保險，不是一般養老金。",
+      [
+        34,
+        28,
+        20,
+        15
+      ],
+      "2026-12-27",
+      "https://www.abc.net.au/listen/programs/abc-news-top-stories/latest-news-ndis-fraud-netanyahu-eisenkot-cyclone/107539098",
+      "這是殘障保險 NDIS 而非普通養老金。若發現未提供服務卻出現收費，可通過官網 https://www.ndis.gov.au/contact/reporting-fraud/how-report-fraud 查詢舉報途徑；線索不等於犯罪已經證實。"
+    ],
+    [
+      "全球",
+      "健康",
+      "剛果民主共和國埃博拉確診超過1.4萬例",
+      "當地衞生部門27日公佈，自5月疫情暴發以來，累計確診14001例。世界衞生組織指出，東部地區衝突和不安全環境妨礙防控。",
       [
         33,
         27,
-        18,
-        12
-      ],
-      "2026-12-25",
-      "https://www.mof.gov.cn/zhengwuxinxi/tupianxinwen1/202612/t20261225_4007324.htm",
-      "會議明確政策方向，具體幅度、生效日期及個人適用情況仍需以隨後正式文件為準。"
-    ],
-    [
-      "悉尼",
-      "活動",
-      "歌劇院跨年免費前廣場門票已分配完畢",
-      "歌劇院官網顯示，12月26日開放預訂的跨年夜前廣場免費票已全部分配。票不能轉售，未訂票不能進入該區域。",
-      [
-        30,
-        27,
         20,
-        12
+        10
       ],
-      "2026-12-26",
-      "https://www.sydneyoperahouse.com/experiences/new-years-eve-forecourt",
-      "可看官方跨年夜其他免費觀賞點及無障礙地圖 https://www.sydneynewyearseve.com/accessibility ，各點開放時間和容量不同。"
+      "2026-12-27",
+      "https://apnews.com/article/congo-ebola-outbreak-340a0d0c71874f7caeff21def06ea418",
+      "這一數字是當地累計報告，不是澳洲病例。此次病毒類型尚無獲批的專用疫苗或特效療法，試驗仍在進行。世界衞生組織背景：https://www.who.int/emergencies/situations/ebola-outbreak---drc-2026"
     ],
     [
       "中國",
-      "出行",
-      "京冀首條跨省地鐵22號線開通試運營",
-      "北京地鐵22號線26日開通試運營，全長約78公里、20站。河北燕郊至北京紅廟約37分鐘。",
+      "經濟",
+      "前11個月規模以上工業企業利潤同比增長14.8%",
+      "國家統計局27日發佈，1至11月規模以上工業企業利潤同比增長14.8%；計算機、通信及其他電子設備製造業利潤增至上年同期約兩倍，汽車製造業下降28.5%。",
       [
-        28,
+        32,
+        27,
+        20,
+        10
+      ],
+      "2026-12-27",
+      "https://www.stats.gov.cn/sj/zxfb/202612/t20261227_1966160.html",
+      "行業表現明顯分化，統計範圍並非全國所有企業，也不能直接等同於居民收入增速。"
+    ],
+    [
+      "悉尼",
+      "生活",
+      "新州海灘加強鯊魚監測，暴雨後渾水慎下水",
+      "27日 ABC 採訪海洋生態專家及地方當局，海水變暖可能改變鯊魚活動範圍，悉尼港暴雨後尤其應謹慎；新州正在優化鯊魚監測及警報。",
+      [
+        30,
+        26,
+        20,
+        13
+      ],
+      "2026-12-27",
+      "https://www.abc.net.au/news/2026-12-27/nsw-shark-attack-water-safety-warning-amid-el-nino-weather/107518628",
+      "專家並未確認鯊魚總數增加。選擇有救生員值守的海灘，在紅黃旗之間結伴遊泳，遵守現場警報。"
+    ],
+    [
+      "澳洲",
+      "健康",
+      "醫療服上增加圖示，幫助溝通障礙患者表達需求",
+      "28日 ABC 報道，Adelaide University 團隊正在試驗 Talking Scrubs：把症狀、感受和選擇圖示放在醫護服裝上，讓説話有困難的患者用手指表達。",
+      [
+        29,
         28,
         20,
         11
       ],
-      "2026-12-26",
-      "https://www.beijing.gov.cn/gate/big5/www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202612/t20261226_5019322.html",
-      "河北段5座車站實行實名核驗進站，提前綁定身份資訊與乘車憑證。具體安排以交通部門通知為準。"
+      "2026-12-28",
+      "https://www.abc.net.au/news/2026-12-28/scrubs-help-patients-communicate-symptoms-medical-needs/107511204",
+      "試驗已在部分阿德萊德診所進行，計劃擴大到婦女兒童醫院；尚未證明可改善臨牀結果，也不代表全國醫院已經採用。"
     ],
     [
-      "全球",
-      "國際",
-      "新西蘭南島山火已毀16座住宅",
-      "新西蘭消防部門26日確認，坎特伯雷 West Melton 山火造成16座住宅被毀，火場約70%已圍控，尚在評估返回住宅的安全條件。",
-      [
-        29,
-        27,
-        20,
-        10
-      ],
-      "2026-12-26",
-      "https://www.fireandemergency.nz/incidents-and-news/news-and-media/canterbury-fires-update-11/",
-      "實際受災數字由此前的19座修訂為16座。控制不等於撲滅；通行及返家安排以當地最新官方資訊為準。"
-    ],
-    [
-      "全球",
-      "經濟",
-      "日本內閣通過創紀錄的2027財年預算草案",
-      "日本內閣25日批准約151.7萬億日元的下一財年預算草案，含擴大投資及食品消費稅臨時下調計劃。",
+      "中國",
+      "出行",
+      "濟南至濱州高鐵開通，沿線六站",
+      "新華社26日報道，濟濱高鐵正式運營，正線145.3公里，設濟南東、遙牆機場、濟陽、商河、惠民、濱州六站。",
       [
         28,
         27,
         18,
-        10
-      ],
-      "2026-12-25",
-      "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/index.html",
-      "尚需提交國會審議，預算草案不是已經生效的稅率變動。"
-    ],
-    [
-      "澳洲",
-      "出行",
-      "布里斯班 Story Bridge 今日起機動車雙向封閉",
-      "市政府宣佈12月27日凌晨1時至2027年1月18日凌晨5時，Story Bridge 雙向暫停普通機動車通行，以進行路面和防水維護。",
-      [
-        26,
-        23,
-        20,
         13
       ],
-      "2026-12-23",
-      "https://www.brisbane.qld.gov.au/transport-and-parking/transport-projects/story-bridge-renewal",
-      "今天是實際施工開始日，不是全新公告；公交和附近道路也有改動，請查最新路線。"
+      "2026-12-26",
+      "https://www.xinhuanet.com/20261226/018ea43f018140febf21344f85c57cf7/c.html",
+      "濟南機場設高鐵站，為返鄉訪親和轉乘提供新選擇；具體班次和票價以鐵路12306為準。"
     ],
     [
-      "澳洲",
-      "環境",
-      "新州大型軟塑膠回收廠面臨關閉風險",
-      "澳廣27日報道，新州中北海岸一個大型軟塑膠回收廠目前僅以14%產能運營；業界指出收集與回收資金機制存在缺口。",
+      "全球",
+      "國際",
+      "加勒比共同體提出協助緩和美古緊張關係",
+      "27日美聯社報道，加勒比共同體表示願協助美國與古巴開展外交溝通，降低衝突風險。該組織有15個成員國，但內部立場並不完全一致。",
       [
-        25,
-        26,
+        29,
+        27,
         20,
-        10
+        8
       ],
       "2026-12-27",
-      "https://www.abc.net.au/news/2026-12-27/soft-plastics-recycling-centre-risk-closure-material-shortage/107497982",
-      "行業呼籲完善包裝回收制度，廠方尚未宣佈關閉；居民按本地市政規定處理塑膠袋等軟塑膠，不推斷本地收集點狀態。"
+      "https://apnews.com/article/cuba-caricom-us-military-intervention-guyana-trininidad-276cb60ce690e4b05964f61d926bd9dd",
+      "這是提出調停意願，不代表雙方已接受或達成協議。"
+    ],
+    [
+      "悉尼",
+      "社區",
+      "Marrickville 青少年資源中心面臨資金壓力",
+      "28日 ABC 報道，1985年開始服務的 Midjuburi 青少年資源中心因經費不穩定，負責人稱每日接待量由約85人減到約20人。",
+      [
+        27,
+        26,
+        20,
+        9
+      ],
+      "2026-12-28",
+      "https://www.abc.net.au/news/2026-12-28/insecure-funding-could-close-myrc-youth-hub-marrickville-sydney/107538120",
+      "中心提供食物、陪伴與文化活動等支持，目前只是面臨關閉風險，並非已宣佈停辦。"
+    ],
+    [
+      "全球",
+      "國際",
+      "塞爾維亞總統選舉初步計票：學生運動支持候選人大幅領先",
+      "塞爾維亞政府27日晚公佈，已統計2456個投票站（共8307個）的票數，學生運動支持的候選人 Radomir Saičić 得票81.81%，大幅領先。",
+      [
+        27,
+        25,
+        20,
+        8
+      ],
+      "2026-12-27",
+      "https://www.srbija.gov.rs/vest/en/292578/saicic-wins-majority-of-votes-from-2456-polling-stations-processed.php",
+      "只統計部分投票站；候選人已宣佈勝利，但尚非正式最終結果。美聯社：https://apnews.com/article/f1614757a0eecef97e35f4d5d737ae8d"
     ]
   ],
-  "share": "bulletin-audio-20261227-19.html",
-  "homeBrief": "home-brief-20261227-19.mp3",
+  "share": "bulletin-audio-20261228-20.html",
+  "homeBrief": "home-brief-20261228-20.mp3",
   "homeGreeting": {
-    "sc": "周日给自己留一点安静的时间，做一件喜欢的事。",
-    "hk": "周日給自己留一點安靜的時間，做一件喜歡的事。"
+    "sc": "新的一周，给自己留点喜欢的时间，出门慢慢走。",
+    "hk": "新的一週，給自己留點喜歡的時間，出門慢慢走。"
   }
 }
