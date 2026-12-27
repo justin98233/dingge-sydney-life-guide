@@ -1,0 +1,32 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//叮哥長者生活指南//悉尼長者生活指南//ZH
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-TIMEZONE:Australia/Sydney
+BEGIN:VEVENT
+UID:paper-quilling-west-ryde-20270208@dingge-sydney-life-guide
+DTSTAMP:20261227T150534Z
+DTSTART:20270208T230000Z
+DTEND:20270209T010000Z
+SUMMARY:新年衍紙掛件手工（West Ryde，普通話、粵語）
+LOCATION:West Ryde Library\, 2 Graf Avenue\, West Ryde NSW 2114
+DESCRIPTION:用彩紙卷出花朵，做一個新年掛件，適合初學
+ 者。出發前請先打電話向主辦方確認時間，主辦方可能
+ 臨時改期或取消。詳情和電話見：https://dingge-guide.pages.d
+ ev/guide-paper-quilling-west-ryde-hk.html
+URL:https://dingge-guide.pages.dev/guide-paper-quilling-west-ryde-hk.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:新年衍紙掛件手工（West Ryde，普通話、粵語）
+ （明天）
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:新年衍紙掛件手工（West Ryde，普通話、粵語）
+ （1 小時後開始）
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

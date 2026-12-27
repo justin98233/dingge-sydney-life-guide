@@ -1,0 +1,31 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//叮哥長者生活指南//悉尼長者生活指南//ZH
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-TIMEZONE:Australia/Sydney
+BEGIN:VEVENT
+UID:fan-painting-ryde-20270211@dingge-sydney-life-guide
+DTSTAMP:20261227T150534Z
+DTSTART:20270211T030000Z
+DTEND:20270211T050000Z
+SUMMARY:新年團扇繪畫（Ryde 圖書館，普通話）
+LOCATION:Ryde Library\, 1 Pope Street\, Ryde NSW 2112
+DESCRIPTION:先聽扇子的歷史，再親手畫一把團扇，適合初
+ 學者。出發前請先打電話向主辦方確認時間，主辦方可
+ 能臨時改期或取消。詳情和電話見：https://dingge-guide.page
+ s.dev/guide-fan-painting-ryde-hk.html
+URL:https://dingge-guide.pages.dev/guide-fan-painting-ryde-hk.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:新年團扇繪畫（Ryde 圖書館，普通話）（明天）
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:新年團扇繪畫（Ryde 圖書館，普通話）（1 小時
+ 後開始）
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

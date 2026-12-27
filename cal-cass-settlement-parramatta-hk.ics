@@ -5,10 +5,130 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-TIMEZONE:Australia/Sydney
 BEGIN:VEVENT
-UID:cass-settlement-parramatta-20261214@dingge-sydney-life-guide
-DTSTAMP:20261212T093621Z
-DTSTART:20261214T220000Z
-DTEND:20261215T060000Z
+UID:cass-settlement-parramatta-20270111@dingge-sydney-life-guide
+DTSTAMP:20261227T150534Z
+DTSTART:20270111T220000Z
+DTEND:20270112T060000Z
+SUMMARY:CASS 定居服務（普通話）到館
+LOCATION:Parramatta Library\, 5 Parramatta Square\, Parramatta NSW
+DESCRIPTION:CASS 社工在 Parramatta 圖書館，用中文協助辦理定
+ 居相關事務。出發前請先打電話向主辦方確認時間，主
+ 辦方可能臨時改期或取消。詳情和電話見：https://dingge-g
+ uide.pages.dev/guide-cass-settlement-parramatta-hk.html
+URL:https://dingge-guide.pages.dev/guide-cass-settlement-parramatta-hk.htm
+ l
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASS 定居服務（普通話）到館（明天）
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASS 定居服務（普通話）到館（1 小時後開始）
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cass-settlement-parramatta-20270118@dingge-sydney-life-guide
+DTSTAMP:20261227T150534Z
+DTSTART:20270118T220000Z
+DTEND:20270119T060000Z
+SUMMARY:CASS 定居服務（普通話）到館
+LOCATION:Parramatta Library\, 5 Parramatta Square\, Parramatta NSW
+DESCRIPTION:CASS 社工在 Parramatta 圖書館，用中文協助辦理定
+ 居相關事務。出發前請先打電話向主辦方確認時間，主
+ 辦方可能臨時改期或取消。詳情和電話見：https://dingge-g
+ uide.pages.dev/guide-cass-settlement-parramatta-hk.html
+URL:https://dingge-guide.pages.dev/guide-cass-settlement-parramatta-hk.htm
+ l
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASS 定居服務（普通話）到館（明天）
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASS 定居服務（普通話）到館（1 小時後開始）
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cass-settlement-parramatta-20270201@dingge-sydney-life-guide
+DTSTAMP:20261227T150534Z
+DTSTART:20270201T220000Z
+DTEND:20270202T060000Z
+SUMMARY:CASS 定居服務（普通話）到館
+LOCATION:Parramatta Library\, 5 Parramatta Square\, Parramatta NSW
+DESCRIPTION:CASS 社工在 Parramatta 圖書館，用中文協助辦理定
+ 居相關事務。出發前請先打電話向主辦方確認時間，主
+ 辦方可能臨時改期或取消。詳情和電話見：https://dingge-g
+ uide.pages.dev/guide-cass-settlement-parramatta-hk.html
+URL:https://dingge-guide.pages.dev/guide-cass-settlement-parramatta-hk.htm
+ l
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASS 定居服務（普通話）到館（明天）
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASS 定居服務（普通話）到館（1 小時後開始）
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cass-settlement-parramatta-20270208@dingge-sydney-life-guide
+DTSTAMP:20261227T150534Z
+DTSTART:20270208T220000Z
+DTEND:20270209T060000Z
+SUMMARY:CASS 定居服務（普通話）到館
+LOCATION:Parramatta Library\, 5 Parramatta Square\, Parramatta NSW
+DESCRIPTION:CASS 社工在 Parramatta 圖書館，用中文協助辦理定
+ 居相關事務。出發前請先打電話向主辦方確認時間，主
+ 辦方可能臨時改期或取消。詳情和電話見：https://dingge-g
+ uide.pages.dev/guide-cass-settlement-parramatta-hk.html
+URL:https://dingge-guide.pages.dev/guide-cass-settlement-parramatta-hk.htm
+ l
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASS 定居服務（普通話）到館（明天）
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASS 定居服務（普通話）到館（1 小時後開始）
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cass-settlement-parramatta-20270215@dingge-sydney-life-guide
+DTSTAMP:20261227T150534Z
+DTSTART:20270215T220000Z
+DTEND:20270216T060000Z
+SUMMARY:CASS 定居服務（普通話）到館
+LOCATION:Parramatta Library\, 5 Parramatta Square\, Parramatta NSW
+DESCRIPTION:CASS 社工在 Parramatta 圖書館，用中文協助辦理定
+ 居相關事務。出發前請先打電話向主辦方確認時間，主
+ 辦方可能臨時改期或取消。詳情和電話見：https://dingge-g
+ uide.pages.dev/guide-cass-settlement-parramatta-hk.html
+URL:https://dingge-guide.pages.dev/guide-cass-settlement-parramatta-hk.htm
+ l
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASS 定居服務（普通話）到館（明天）
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CASS 定居服務（普通話）到館（1 小時後開始）
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:cass-settlement-parramatta-20270222@dingge-sydney-life-guide
+DTSTAMP:20261227T150534Z
+DTSTART:20270222T220000Z
+DTEND:20270223T060000Z
 SUMMARY:CASS 定居服務（普通話）到館
 LOCATION:Parramatta Library\, 5 Parramatta Square\, Parramatta NSW
 DESCRIPTION:CASS 社工在 Parramatta 圖書館，用中文協助辦理定

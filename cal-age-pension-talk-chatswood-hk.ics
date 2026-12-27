@@ -1,0 +1,33 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//叮哥長者生活指南//悉尼長者生活指南//ZH
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-TIMEZONE:Australia/Sydney
+BEGIN:VEVENT
+UID:age-pension-talk-chatswood-20270201@dingge-sydney-life-guide
+DTSTAMP:20261227T150534Z
+DTSTART:20270201T230000Z
+DTEND:20270202T003000Z
+SUMMARY:養老金講座（車士活圖書館，語言未註明）
+LOCATION:Chatswood Library\, 409 Victoria Avenue\, Chatswood NSW 2067
+DESCRIPTION:Services Australia 講養老金的居住要求、收入和資
+ 產審查、優惠卡和税。出發前請先打電話向主辦方確認
+ 時間，主辦方可能臨時改期或取消。詳情和電話見：http
+ s://dingge-guide.pages.dev/guide-age-pension-talk-chatswood-hk.html
+URL:https://dingge-guide.pages.dev/guide-age-pension-talk-chatswood-hk.htm
+ l
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:養老金講座（車士活圖書館，語言未註明）（
+ 明天）
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:養老金講座（車士活圖書館，語言未註明）（1 
+ 小時後開始）
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

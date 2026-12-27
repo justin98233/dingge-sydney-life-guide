@@ -1,0 +1,31 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//叮哥長者生活指南//悉尼長者生活指南//ZH
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-TIMEZONE:Australia/Sydney
+BEGIN:VEVENT
+UID:tea-ceremony-ryde-20270212@dingge-sydney-life-guide
+DTSTAMP:20261227T150534Z
+DTSTART:20270212T000000Z
+DTEND:20270212T020000Z
+SUMMARY:中國茶藝欣賞（Ryde 圖書館，普通話）
+LOCATION:Ryde Library\, 1 Pope Street\, Ryde NSW 2112
+DESCRIPTION:看茶藝表演，再品嚐幾種中國茶。出發前請先
+ 打電話向主辦方確認時間，主辦方可能臨時改期或取消
+ 。詳情和電話見：https://dingge-guide.pages.dev/guide-tea-ceremony
+ -ryde-hk.html
+URL:https://dingge-guide.pages.dev/guide-tea-ceremony-ryde-hk.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:中國茶藝欣賞（Ryde 圖書館，普通話）（明天）
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:中國茶藝欣賞（Ryde 圖書館，普通話）（1 小時
+ 後開始）
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

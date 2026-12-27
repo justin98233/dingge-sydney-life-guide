@@ -1,0 +1,30 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//叮哥長者生活指南//悉尼長者生活指南//ZH
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-TIMEZONE:Australia/Sydney
+BEGIN:VEVENT
+UID:lunar-new-year-hurstville-20270213@dingge-sydney-life-guide
+DTSTAMP:20261227T150534Z
+DTSTART:20270213T000000Z
+DTEND:20270213T100000Z
+SUMMARY:好市圍農曆新年節
+LOCATION:Hurstville Plaza and Forest Road\, Hurstville NSW 2220
+DESCRIPTION:市議會辦的新年慶祝，有舞台表演、巡遊和烹
+ 飪示範。出發前請先打電話向主辦方確認時間，主辦方
+ 可能臨時改期或取消。詳情和電話見：https://dingge-guide.p
+ ages.dev/guide-lunar-new-year-hurstville-hk.html
+URL:https://dingge-guide.pages.dev/guide-lunar-new-year-hurstville-hk.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:好市圍農曆新年節（明天）
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:好市圍農曆新年節（1 小時後開始）
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

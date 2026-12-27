@@ -1,0 +1,32 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//叮哥長者生活指南//悉尼長者生活指南//ZH
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-TIMEZONE:Australia/Sydney
+BEGIN:VEVENT
+UID:heat-relief-movies-hurstville-20270124@dingge-sydney-life-guide
+DTSTAMP:20261227T150534Z
+DTSTART:20270124T000000Z
+DTEND:20270124T040000Z
+SUMMARY:免費避暑電影（好市圍 Civic Theatre）
+LOCATION:Civic Theatre\, 16 MacMahon Street\, Hurstville NSW 2220
+DESCRIPTION:天熱的時候，帶孫輩到有冷氣的劇院看兩部電
+ 影。出發前請先打電話向主辦方確認時間，主辦方可能
+ 臨時改期或取消。詳情和電話見：https://dingge-guide.pages.d
+ ev/guide-heat-relief-movies-hurstville-hk.html
+URL:https://dingge-guide.pages.dev/guide-heat-relief-movies-hurstville-hk.
+ html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:免費避暑電影（好市圍 Civic Theatre）（明天）
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:免費避暑電影（好市圍 Civic Theatre）（1 小時後
+ 開始）
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

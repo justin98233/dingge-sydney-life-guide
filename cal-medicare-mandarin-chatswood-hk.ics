@@ -1,0 +1,32 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//叮哥長者生活指南//悉尼長者生活指南//ZH
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-TIMEZONE:Australia/Sydney
+BEGIN:VEVENT
+UID:medicare-mandarin-chatswood-20270218@dingge-sydney-life-guide
+DTSTAMP:20261227T150534Z
+DTSTART:20270218T013000Z
+DTEND:20270218T033000Z
+SUMMARY:瞭解 Medicare 講座（普通話傳譯）
+LOCATION:Chatswood Library\, 409 Victoria Avenue\, Chatswood NSW 2067
+DESCRIPTION:Services Australia 講 Medicare 付什麼、不付什麼，以
+ 及怎樣保護自己的資料。出發前請先打電話向主辦方確
+ 認時間，主辦方可能臨時改期或取消。詳情和電話見：h
+ ttps://dingge-guide.pages.dev/guide-medicare-mandarin-chatswood-hk.html
+URL:https://dingge-guide.pages.dev/guide-medicare-mandarin-chatswood-hk.ht
+ ml
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:瞭解 Medicare 講座（普通話傳譯）（明天）
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:瞭解 Medicare 講座（普通話傳譯）（1 小時後開
+ 始）
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

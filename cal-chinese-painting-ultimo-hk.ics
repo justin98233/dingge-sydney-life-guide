@@ -1,0 +1,103 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//叮哥長者生活指南//悉尼長者生活指南//ZH
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-TIMEZONE:Australia/Sydney
+BEGIN:VEVENT
+UID:chinese-painting-ultimo-20270203@dingge-sydney-life-guide
+DTSTAMP:20261227T150534Z
+DTSTART:20270203T230000Z
+DTEND:20270204T023000Z
+SUMMARY:國畫班（Ultimo，普通話）
+LOCATION:Ultimo Community Centre\, 40 William Henry Street\, Ultimo NSW 20
+ 07
+DESCRIPTION:有經驗的老師用普通話教國畫，先講解示範，
+ 再動手畫。出發前請先打電話向主辦方確認時間，主辦
+ 方可能臨時改期或取消。詳情和電話見：https://dingge-guid
+ e.pages.dev/guide-chinese-painting-ultimo-hk.html
+URL:https://dingge-guide.pages.dev/guide-chinese-painting-ultimo-hk.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:國畫班（Ultimo，普通話）（明天）
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:國畫班（Ultimo，普通話）（1 小時後開始）
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chinese-painting-ultimo-20270210@dingge-sydney-life-guide
+DTSTAMP:20261227T150534Z
+DTSTART:20270210T230000Z
+DTEND:20270211T023000Z
+SUMMARY:國畫班（Ultimo，普通話）
+LOCATION:Ultimo Community Centre\, 40 William Henry Street\, Ultimo NSW 20
+ 07
+DESCRIPTION:有經驗的老師用普通話教國畫，先講解示範，
+ 再動手畫。出發前請先打電話向主辦方確認時間，主辦
+ 方可能臨時改期或取消。詳情和電話見：https://dingge-guid
+ e.pages.dev/guide-chinese-painting-ultimo-hk.html
+URL:https://dingge-guide.pages.dev/guide-chinese-painting-ultimo-hk.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:國畫班（Ultimo，普通話）（明天）
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:國畫班（Ultimo，普通話）（1 小時後開始）
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chinese-painting-ultimo-20270217@dingge-sydney-life-guide
+DTSTAMP:20261227T150534Z
+DTSTART:20270217T230000Z
+DTEND:20270218T023000Z
+SUMMARY:國畫班（Ultimo，普通話）
+LOCATION:Ultimo Community Centre\, 40 William Henry Street\, Ultimo NSW 20
+ 07
+DESCRIPTION:有經驗的老師用普通話教國畫，先講解示範，
+ 再動手畫。出發前請先打電話向主辦方確認時間，主辦
+ 方可能臨時改期或取消。詳情和電話見：https://dingge-guid
+ e.pages.dev/guide-chinese-painting-ultimo-hk.html
+URL:https://dingge-guide.pages.dev/guide-chinese-painting-ultimo-hk.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:國畫班（Ultimo，普通話）（明天）
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:國畫班（Ultimo，普通話）（1 小時後開始）
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:chinese-painting-ultimo-20270224@dingge-sydney-life-guide
+DTSTAMP:20261227T150534Z
+DTSTART:20270224T230000Z
+DTEND:20270225T023000Z
+SUMMARY:國畫班（Ultimo，普通話）
+LOCATION:Ultimo Community Centre\, 40 William Henry Street\, Ultimo NSW 20
+ 07
+DESCRIPTION:有經驗的老師用普通話教國畫，先講解示範，
+ 再動手畫。出發前請先打電話向主辦方確認時間，主辦
+ 方可能臨時改期或取消。詳情和電話見：https://dingge-guid
+ e.pages.dev/guide-chinese-painting-ultimo-hk.html
+URL:https://dingge-guide.pages.dev/guide-chinese-painting-ultimo-hk.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:國畫班（Ultimo，普通話）（明天）
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:國畫班（Ultimo，普通話）（1 小時後開始）
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

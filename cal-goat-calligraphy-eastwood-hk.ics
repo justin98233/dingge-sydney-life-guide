@@ -1,0 +1,33 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//叮哥長者生活指南//悉尼長者生活指南//ZH
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-TIMEZONE:Australia/Sydney
+BEGIN:VEVENT
+UID:goat-calligraphy-eastwood-20270202@dingge-sydney-life-guide
+DTSTAMP:20261227T150534Z
+DTSTART:20270202T030000Z
+DTEND:20270202T050000Z
+SUMMARY:羊年書法畫畫（伊士活圖書館，粵語）
+LOCATION:Eastwood Library\, Corner Hillview Road and West Parade\, Eastwoo
+ d NSW 2122
+DESCRIPTION:跟書畫老師學寫毛筆字、畫羊年圖案，做好帶
+ 回家。出發前請先打電話向主辦方確認時間，主辦方可
+ 能臨時改期或取消。詳情和電話見：https://dingge-guide.page
+ s.dev/guide-goat-calligraphy-eastwood-hk.html
+URL:https://dingge-guide.pages.dev/guide-goat-calligraphy-eastwood-hk.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:羊年書法畫畫（伊士活圖書館，粵語）（明天
+ ）
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:羊年書法畫畫（伊士活圖書館，粵語）（1 小時
+ 後開始）
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

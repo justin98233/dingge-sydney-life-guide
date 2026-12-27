@@ -1,0 +1,33 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//叮哥長者生活指南//悉尼長者生活指南//ZH
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-TIMEZONE:Australia/Sydney
+BEGIN:VEVENT
+UID:flower-lantern-eastwood-20270212@dingge-sydney-life-guide
+DTSTAMP:20261227T150534Z
+DTSTART:20270212T230000Z
+DTEND:20270213T010000Z
+SUMMARY:中國花燈製作（伊士活圖書館，粵語）
+LOCATION:Eastwood Library\, Corner Hillview Road and West Parade\, Eastwoo
+ d NSW 2122
+DESCRIPTION:跟老師做一盞新年花燈帶回家。出發前請先打
+ 電話向主辦方確認時間，主辦方可能臨時改期或取消。
+ 詳情和電話見：https://dingge-guide.pages.dev/guide-flower-lantern-
+ eastwood-hk.html
+URL:https://dingge-guide.pages.dev/guide-flower-lantern-eastwood-hk.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:中國花燈製作（伊士活圖書館，粵語）（明天
+ ）
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:中國花燈製作（伊士活圖書館，粵語）（1 小時
+ 後開始）
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

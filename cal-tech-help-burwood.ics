@@ -1,0 +1,142 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//叮哥长者生活指南//悉尼长者生活指南//ZH
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-TIMEZONE:Australia/Sydney
+BEGIN:VEVENT
+UID:tech-help-burwood-20270121@dingge-sydney-life-guide
+DTSTAMP:20261227T150534Z
+DTSTART:20270121T230000Z
+DTEND:20270122T043000Z
+SUMMARY:手机、电脑一对一协助（宝活图书馆，语言未注明
+ ）
+LOCATION:Burwood Library and Community Hub\, 2 Conder Street\, Burwood NSW
+  2134
+DESCRIPTION:图书馆职员一对一教你用手机、平板或电脑，
+ 每次 30 分钟。出发前请先打电话向主办方确认时间，主
+ 办方可能临时改期或取消。详情和电话见：https://dingge-g
+ uide.pages.dev/guide-tech-help-burwood.html
+URL:https://dingge-guide.pages.dev/guide-tech-help-burwood.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:手机、电脑一对一协助（宝活图书馆，语言未
+ 注明）（明天）
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:手机、电脑一对一协助（宝活图书馆，语言未
+ 注明）（1 小时后开始）
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tech-help-burwood-20270204@dingge-sydney-life-guide
+DTSTAMP:20261227T150534Z
+DTSTART:20270204T230000Z
+DTEND:20270205T043000Z
+SUMMARY:手机、电脑一对一协助（宝活图书馆，语言未注明
+ ）
+LOCATION:Burwood Library and Community Hub\, 2 Conder Street\, Burwood NSW
+  2134
+DESCRIPTION:图书馆职员一对一教你用手机、平板或电脑，
+ 每次 30 分钟。出发前请先打电话向主办方确认时间，主
+ 办方可能临时改期或取消。详情和电话见：https://dingge-g
+ uide.pages.dev/guide-tech-help-burwood.html
+URL:https://dingge-guide.pages.dev/guide-tech-help-burwood.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:手机、电脑一对一协助（宝活图书馆，语言未
+ 注明）（明天）
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:手机、电脑一对一协助（宝活图书馆，语言未
+ 注明）（1 小时后开始）
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tech-help-burwood-20270218@dingge-sydney-life-guide
+DTSTAMP:20261227T150534Z
+DTSTART:20270218T230000Z
+DTEND:20270219T043000Z
+SUMMARY:手机、电脑一对一协助（宝活图书馆，语言未注明
+ ）
+LOCATION:Burwood Library and Community Hub\, 2 Conder Street\, Burwood NSW
+  2134
+DESCRIPTION:图书馆职员一对一教你用手机、平板或电脑，
+ 每次 30 分钟。出发前请先打电话向主办方确认时间，主
+ 办方可能临时改期或取消。详情和电话见：https://dingge-g
+ uide.pages.dev/guide-tech-help-burwood.html
+URL:https://dingge-guide.pages.dev/guide-tech-help-burwood.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:手机、电脑一对一协助（宝活图书馆，语言未
+ 注明）（明天）
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:手机、电脑一对一协助（宝活图书馆，语言未
+ 注明）（1 小时后开始）
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tech-help-burwood-20270304@dingge-sydney-life-guide
+DTSTAMP:20261227T150534Z
+DTSTART:20270304T230000Z
+DTEND:20270305T043000Z
+SUMMARY:手机、电脑一对一协助（宝活图书馆，语言未注明
+ ）
+LOCATION:Burwood Library and Community Hub\, 2 Conder Street\, Burwood NSW
+  2134
+DESCRIPTION:图书馆职员一对一教你用手机、平板或电脑，
+ 每次 30 分钟。出发前请先打电话向主办方确认时间，主
+ 办方可能临时改期或取消。详情和电话见：https://dingge-g
+ uide.pages.dev/guide-tech-help-burwood.html
+URL:https://dingge-guide.pages.dev/guide-tech-help-burwood.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:手机、电脑一对一协助（宝活图书馆，语言未
+ 注明）（明天）
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:手机、电脑一对一协助（宝活图书馆，语言未
+ 注明）（1 小时后开始）
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tech-help-burwood-20270318@dingge-sydney-life-guide
+DTSTAMP:20261227T150534Z
+DTSTART:20270318T230000Z
+DTEND:20270319T043000Z
+SUMMARY:手机、电脑一对一协助（宝活图书馆，语言未注明
+ ）
+LOCATION:Burwood Library and Community Hub\, 2 Conder Street\, Burwood NSW
+  2134
+DESCRIPTION:图书馆职员一对一教你用手机、平板或电脑，
+ 每次 30 分钟。出发前请先打电话向主办方确认时间，主
+ 办方可能临时改期或取消。详情和电话见：https://dingge-g
+ uide.pages.dev/guide-tech-help-burwood.html
+URL:https://dingge-guide.pages.dev/guide-tech-help-burwood.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:手机、电脑一对一协助（宝活图书馆，语言未
+ 注明）（明天）
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:手机、电脑一对一协助（宝活图书馆，语言未
+ 注明）（1 小时后开始）
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
