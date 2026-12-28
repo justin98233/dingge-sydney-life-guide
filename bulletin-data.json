@@ -1,315 +1,316 @@
 {
-  "date": "2026-12-28",
-  "number": "20",
-  "audio": "bulletin-20261228-voice2.mp3",
+  "date": "2026-12-29",
+  "number": "21",
+  "audio": "bulletin-20261229-voice2.mp3",
   "sc": [
     [
       "悉尼",
       "出行",
-      "今日至30日，北部与南海岸铁路分段改巴士",
-      "Transport for NSW 提醒，28日至30日，Newcastle Interchange 与 Hornsby 之间、Dapto、Port Kembla 与 Sutherland 之间有替代巴士；Hornsby 至 Central 仍有 T9 列车。",
+      "29日晚上9:20起内西线部分改巴士，9:40市中心环线停运",
+      "Transport for NSW 提醒，29日晚9:20至30日凌晨1:30，Strathfield 至 Central 的 T2、T3 各站停火车改巴士，快车仍开；晚9:40起市中心环线及 Central 至 Wynyard 停运。",
       [
         35,
         28,
         20,
         15
       ],
-      "2026-12-28",
-      "https://transportnsw.info/news/2026/plan-ahead-for-major-road-rail-work-across-sydney-this-summer",
-      "这是今天开始的新施工阶段，原公告早于今日，并非此前西区维修的重复信息。请用 Trip Planner 查询具体车次、换乘和无障碍安排。"
+      "2026-12-29",
+      "https://transportnsw.info/events/2026/12/nbl-sydney-double-header#train",
+      "同一时段 T1 西线变更时刻并加停 Burwood、Homebush、Flemington。市区可改乘 T4、Metro、轻轨或巴士；请用 Trip Planner 确认去程与回程。"
     ],
     [
       "澳洲",
-      "福利",
-      "残障保险计划加强查骗，全年收到约1.9万条举报线索",
-      "27日 ABC 报道，政府今年收到约1.9万条涉嫌 NDIS 欺诈举报，其中约八成进入后续处理。残障倡导机构提醒，虚假收费可能侵占参加者需要的支持资金。这是残障保险，不是一般养老金。",
+      "安全",
+      "暑假订房防诈骗，突然要求转账先核实",
+      "27日 ABC 报道，一户墨尔本家庭在 Booking.com 遇到假房源，向对方转账后损失逾7000澳元，后来接受平台退款。",
       [
         34,
-        28,
-        20,
+        27,
+        17,
         15
       ],
       "2026-12-27",
-      "https://www.abc.net.au/listen/programs/abc-news-top-stories/latest-news-ndis-fraud-netanyahu-eisenkot-cyclone/107539098",
-      "这是残障保险 NDIS 而非普通养老金。若发现未提供服务却出现收费，可通过官网 https://www.ndis.gov.au/contact/reporting-fraud/how-report-fraud 查询举报途径；线索不等于犯罪已经证实。"
+      "https://www.abc.net.au/news/2026-12-27/booking-com-under-fire-travel-scams-warning/107428556",
+      "截至10月，反诈骗中心今年收到478条提及该平台的举报，并非所有用户遇险。Smartraveller 提醒独立核对异常付款请求，不点陌生链接；如怀疑被骗，及时联系银行和 Scamwatch。"
     ],
     [
-      "全球",
-      "健康",
-      "刚果民主共和国埃博拉确诊超过1.4万例",
-      "当地卫生部门27日公布，自5月疫情暴发以来，累计确诊14001例。世界卫生组织指出，东部地区冲突和不安全环境妨碍防控。",
+      "澳洲",
+      "医疗",
+      "元旦起 Medicare 安全网门槛调高",
+      "卫生部门公布2027年1月1日起，原有 Medicare 安全网门槛由594.40澳元调至617.50澳元；扩展安全网优惠人群调至894.70澳元，其他人调至2804.30澳元。",
       [
-        33,
-        27,
-        20,
-        10
+        35,
+        25,
+        17,
+        15
       ],
-      "2026-12-27",
-      "https://apnews.com/article/congo-ebola-outbreak-340a0d0c71874f7caeff21def06ea418",
-      "这一数字是当地累计报告，不是澳洲病例。此次病毒类型尚无获批的专用疫苗或特效疗法，试验仍在进行。世界卫生组织背景：https://www.who.int/emergencies/situations/ebola-outbreak---drc-2026"
-    ],
-    [
-      "中国",
-      "经济",
-      "前11个月规模以上工业企业利润同比增长14.8%",
-      "国家统计局27日发布，1至11月规模以上工业企业利润同比增长14.8%；计算机、通信及其他电子设备制造业利润增至上年同期约两倍，汽车制造业下降28.5%。",
-      [
-        32,
-        27,
-        20,
-        10
-      ],
-      "2026-12-27",
-      "https://www.stats.gov.cn/sj/zxfb/202612/t20261227_1966160.html",
-      "行业表现明显分化，统计范围并非全国所有企业，也不能直接等同于居民收入增速。"
+      "2026-11-06",
+      "https://www.health.gov.au/topics/medicare/about/safety-nets?language=aus-Y1",
+      "这是门槛随物价变化，不是普遍提高报销额。安全网按自然年计算，只适用于符合条件的院外 MBS 服务，并受限额影响；家庭登记后可合计费用。非 PBS 药费安全网。"
     ],
     [
       "悉尼",
       "生活",
-      "新州海滩加强鲨鱼监测，暴雨后浑水慎下水",
-      "27日 ABC 采访海洋生态专家及地方当局，海水变暖可能改变鲨鱼活动范围，悉尼港暴雨后尤其应谨慎；新州正在优化鲨鱼监测及警报。",
+      "David Jones 两家悉尼门店28日结束营业",
+      "28日 ABC 报道，Warringah Mall 和 Macarthur Square 的 David Jones 当天结束营业。Warringah Mall 店服务当地六十多年。",
       [
-        30,
-        26,
+        32,
+        24,
         20,
-        13
-      ],
-      "2026-12-27",
-      "https://www.abc.net.au/news/2026-12-27/nsw-shark-attack-water-safety-warning-amid-el-nino-weather/107518628",
-      "专家并未确认鲨鱼总数增加。选择有救生员值守的海滩，在红黄旗之间结伴游泳，遵守现场警报。"
-    ],
-    [
-      "澳洲",
-      "健康",
-      "医疗服上增加图示，帮助沟通障碍患者表达需求",
-      "28日 ABC 报道，Adelaide University 团队正在试验 Talking Scrubs：把症状、感受和选择图示放在医护服装上，让说话有困难的患者用手指表达。",
-      [
-        29,
-        28,
-        20,
-        11
+        14
       ],
       "2026-12-28",
-      "https://www.abc.net.au/news/2026-12-28/scrubs-help-patients-communicate-symptoms-medical-needs/107511204",
-      "试验已在部分阿德莱德诊所进行，计划扩大到妇女儿童医院；尚未证明可改善临床结果，也不代表全国医院已经采用。"
+      "https://www.abc.net.au/news/2026-12-28/david-jones-closes-stores-for-the-last-time/107540098",
+      "接管方仍寻找买家，计划关闭的其他门店不一定已关闭。出门购物前查官方门店营业情况。"
     ],
     [
       "中国",
       "出行",
-      "济南至滨州高铁开通，沿线六站",
-      "新华社26日报道，济滨高铁正式运营，正线145.3公里，设济南东、遥墙机场、济阳、商河、惠民、滨州六站。",
-      [
-        28,
-        27,
-        18,
-        13
-      ],
-      "2026-12-26",
-      "https://www.xinhuanet.com/20261226/018ea43f018140febf21344f85c57cf7/c.html",
-      "济南机场设高铁站，为返乡访亲和转乘提供新选择；具体班次和票价以铁路12306为准。"
-    ],
-    [
-      "全球",
-      "国际",
-      "加勒比共同体提出协助缓和美古紧张关系",
-      "27日美联社报道，加勒比共同体表示愿协助美国与古巴开展外交沟通，降低冲突风险。该组织有15个成员国，但内部立场并不完全一致。",
+      "京沪高铁首开四列一站直达，最快4小时8分",
+      "新华社28日报道，全国铁路启用新运行图，北京南与上海虹桥之间首次开行两对不经停列车，最快4小时8分。",
       [
         29,
-        27,
-        20,
-        8
-      ],
-      "2026-12-27",
-      "https://apnews.com/article/cuba-caricom-us-military-intervention-guyana-trininidad-276cb60ce690e4b05964f61d926bd9dd",
-      "这是提出调停意愿，不代表双方已接受或达成协议。"
-    ],
-    [
-      "悉尼",
-      "社区",
-      "Marrickville 青少年资源中心面临资金压力",
-      "28日 ABC 报道，1985年开始服务的 Midjuburi 青少年资源中心因经费不稳定，负责人称每日接待量由约85人减到约20人。",
-      [
-        27,
         26,
         20,
-        9
+        13
       ],
       "2026-12-28",
-      "https://www.abc.net.au/news/2026-12-28/insecure-funding-could-close-myrc-youth-hub-marrickville-sydney/107538120",
-      "中心提供食物、陪伴与文化活动等支持，目前只是面临关闭风险，并非已宣布停办。"
+      "https://www.xinhuanet.com/politics/20261228/5011d20270874b3ab06bcf89626f5f79/c.html",
+      "返乡或探亲可在铁路12306查询新车次、余票与车站。并非每班车都达到最快时间。"
+    ],
+    [
+      "中国",
+      "生活",
+      "年货食品安全开展“你点我检”活动",
+      "中国市场监管总局28日宣布，在元旦、春节前部署面向公众的食品安全抽检意见征集，重点包括粮油、肉蛋奶、节令食品及保健食品。",
+      [
+        28,
+        25,
+        20,
+        13
+      ],
+      "2026-12-28",
+      "https://www.samr.gov.cn/xw/sj/art/2026/art_750c1aa1c079403ab0e4ff298ccc7f75.html",
+      "各地会通过政务平台、官方新媒体和市场问卷收集公众关心的品种、场所和项目；具体渠道看当地公告，不等于每个指定产品都能即时抽检。"
     ],
     [
       "全球",
       "国际",
-      "塞尔维亚总统选举初步计票：学生运动支持候选人大幅领先",
-      "塞尔维亚政府27日晚公布，已统计2456个投票站（共8307个）的票数，学生运动支持的候选人 Radomir Saičić 得票81.81%，大幅领先。",
+      "乌克兰首都再次停电，节日停火仍面临考验",
+      "美联社28日报道，乌克兰政府表示首都 Kyiv 再次出现停电。美国推动的后续节日停火安排仍在计划中。",
       [
-        27,
+        32,
         25,
         20,
         8
       ],
+      "2026-12-28",
+      "https://apnews.com/article/russia-ukraine-war-attacks-truce-3b830643ac825f3c5fafdb6bae79fd01",
+      "新年及东正教圣诞节期间计划暂停战事，但各方仍相互指责，计划不代表停火已落实。"
+    ],
+    [
+      "中国",
+      "出行",
+      "内地六类人才往来港澳签注扩大至全国",
+      "中国出入境管理局28日公告，当日起，内地符合条件的杰出、科研、文教、卫健、法律等六类人才可申请往来港澳人才签注。",
+      [
+        28,
+        25,
+        20,
+        10
+      ],
+      "2026-12-28",
+      "https://www.nia.gov.cn/n897453/c1833368/content.html",
+      "按类别可申请5年、3年或1年多次签注，每次停留不超过30天。需有关认定或证明，不面向所有旅客，也不是澳洲护照入境规定；可查12367。"
+    ],
+    [
+      "澳洲",
+      "生活",
+      "节后家庭债务压力大，免费财务咨询可求助",
+      "28日 ABC 采访 National Debt Helpline 协调员，她表示今年第三季度接到超过4.4万通电话，比去年同期多15%。",
+      [
+        28,
+        22,
+        20,
+        12
+      ],
+      "2026-12-28",
+      "https://www.abc.net.au/news/2026-12-28/how-to-tackle-your-post-christmas-debt-hangover/107531006",
+      "该热线提供免费、保密、独立的财务辅导，不销售贷款。需要帮助可查 https://ndh.org.au/ 或拨1800 007 007，假期时段请查官网。"
+    ],
+    [
+      "全球",
+      "文化",
+      "德国新年前夕，送杏仁糖小猪传递祝福",
+      "美联社27日报道，德国北部吕贝克的糖果店正制作迎接2027年的杏仁糖小猪，一些人会给亲友互赠，表达新年祝愿。",
+      [
+        19,
+        24,
+        19,
+        11
+      ],
       "2026-12-27",
-      "https://www.srbija.gov.rs/vest/en/292578/saicic-wins-majority-of-votes-from-2456-polling-stations-processed.php",
-      "只统计部分投票站；候选人已宣布胜利，但尚非正式最终结果。美联社：https://apnews.com/article/f1614757a0eecef97e35f4d5d737ae8d"
+      "https://apnews.com/article/germany-new-year-marzipan-pigs-luebeck-8528191ce2dbfc27fbb35d2d66e31cc3",
+      "不少人把小猪当节日装饰。这是一种传统习俗，不代表人人都参与。"
     ]
   ],
   "hk": [
     [
       "悉尼",
       "出行",
-      "今日至30日，北部與南海岸鐵路分段改巴士",
-      "Transport for NSW 提醒，28日至30日，Newcastle Interchange 與 Hornsby 之間、Dapto、Port Kembla 與 Sutherland 之間有替代巴士；Hornsby 至 Central 仍有 T9 列車。",
+      "29日晚上9:20起內西線部分改巴士，9:40市中心環線停運",
+      "Transport for NSW 提醒，29日晚9:20至30日凌晨1:30，Strathfield 至 Central 的 T2、T3 各站停火車改巴士，快車仍開；晚9:40起市中心環線及 Central 至 Wynyard 停運。",
       [
         35,
         28,
         20,
         15
       ],
-      "2026-12-28",
-      "https://transportnsw.info/news/2026/plan-ahead-for-major-road-rail-work-across-sydney-this-summer",
-      "這是今天開始的新施工階段，原公告早於今日，並非此前西區維修的重複信息。請用 Trip Planner 查詢具體車次、換乘和無障礙安排。"
+      "2026-12-29",
+      "https://transportnsw.info/events/2026/12/nbl-sydney-double-header#train",
+      "同一時段 T1 西線變更時刻並加停 Burwood、Homebush、Flemington。市區可改乘 T4、Metro、輕軌或巴士；請用 Trip Planner 確認去程與回程。"
     ],
     [
       "澳洲",
-      "福利",
-      "殘障保險計劃加強查騙，全年收到約1.9萬條舉報線索",
-      "27日 ABC 報道，政府今年收到約1.9萬條涉嫌 NDIS 欺詐舉報，其中約八成進入後續處理。殘障倡導機構提醒，虛假收費可能侵佔參加者需要的支持資金。這是殘障保險，不是一般養老金。",
+      "安全",
+      "暑假訂房防詐騙，突然要求轉賬先核實",
+      "27日 ABC 報道，一户墨爾本家庭在 Booking.com 遇到假房源，向對方轉賬後損失逾7000澳元，後來接受平台退款。",
       [
         34,
-        28,
-        20,
+        27,
+        17,
         15
       ],
       "2026-12-27",
-      "https://www.abc.net.au/listen/programs/abc-news-top-stories/latest-news-ndis-fraud-netanyahu-eisenkot-cyclone/107539098",
-      "這是殘障保險 NDIS 而非普通養老金。若發現未提供服務卻出現收費，可通過官網 https://www.ndis.gov.au/contact/reporting-fraud/how-report-fraud 查詢舉報途徑；線索不等於犯罪已經證實。"
+      "https://www.abc.net.au/news/2026-12-27/booking-com-under-fire-travel-scams-warning/107428556",
+      "截至10月，反詐騙中心今年收到478條提及該平台的舉報，並非所有用户遇險。Smartraveller 提醒獨立核對異常付款請求，不點陌生鏈接；如懷疑被騙，及時聯繫銀行和 Scamwatch。"
     ],
     [
-      "全球",
-      "健康",
-      "剛果民主共和國埃博拉確診超過1.4萬例",
-      "當地衞生部門27日公佈，自5月疫情暴發以來，累計確診14001例。世界衞生組織指出，東部地區衝突和不安全環境妨礙防控。",
+      "澳洲",
+      "醫療",
+      "元旦起 Medicare 安全網門檻調高",
+      "衞生部門公佈2027年1月1日起，原有 Medicare 安全網門檻由594.40澳元調至617.50澳元；擴展安全網優惠人羣調至894.70澳元，其他人調至2804.30澳元。",
       [
-        33,
-        27,
-        20,
-        10
+        35,
+        25,
+        17,
+        15
       ],
-      "2026-12-27",
-      "https://apnews.com/article/congo-ebola-outbreak-340a0d0c71874f7caeff21def06ea418",
-      "這一數字是當地累計報告，不是澳洲病例。此次病毒類型尚無獲批的專用疫苗或特效療法，試驗仍在進行。世界衞生組織背景：https://www.who.int/emergencies/situations/ebola-outbreak---drc-2026"
-    ],
-    [
-      "中國",
-      "經濟",
-      "前11個月規模以上工業企業利潤同比增長14.8%",
-      "國家統計局27日發佈，1至11月規模以上工業企業利潤同比增長14.8%；計算機、通信及其他電子設備製造業利潤增至上年同期約兩倍，汽車製造業下降28.5%。",
-      [
-        32,
-        27,
-        20,
-        10
-      ],
-      "2026-12-27",
-      "https://www.stats.gov.cn/sj/zxfb/202612/t20261227_1966160.html",
-      "行業表現明顯分化，統計範圍並非全國所有企業，也不能直接等同於居民收入增速。"
+      "2026-11-06",
+      "https://www.health.gov.au/topics/medicare/about/safety-nets?language=aus-Y1",
+      "這是門檻隨物價變化，不是普遍提高報銷額。安全網按自然年計算，只適用於符合條件的院外 MBS 服務，並受限額影響；家庭登記後可合計費用。非 PBS 藥費安全網。"
     ],
     [
       "悉尼",
       "生活",
-      "新州海灘加強鯊魚監測，暴雨後渾水慎下水",
-      "27日 ABC 採訪海洋生態專家及地方當局，海水變暖可能改變鯊魚活動範圍，悉尼港暴雨後尤其應謹慎；新州正在優化鯊魚監測及警報。",
+      "David Jones 兩家悉尼門店28日結束營業",
+      "28日 ABC 報道，Warringah Mall 和 Macarthur Square 的 David Jones 當天結束營業。Warringah Mall 店服務當地六十多年。",
       [
-        30,
-        26,
+        32,
+        24,
         20,
-        13
-      ],
-      "2026-12-27",
-      "https://www.abc.net.au/news/2026-12-27/nsw-shark-attack-water-safety-warning-amid-el-nino-weather/107518628",
-      "專家並未確認鯊魚總數增加。選擇有救生員值守的海灘，在紅黃旗之間結伴遊泳，遵守現場警報。"
-    ],
-    [
-      "澳洲",
-      "健康",
-      "醫療服上增加圖示，幫助溝通障礙患者表達需求",
-      "28日 ABC 報道，Adelaide University 團隊正在試驗 Talking Scrubs：把症狀、感受和選擇圖示放在醫護服裝上，讓説話有困難的患者用手指表達。",
-      [
-        29,
-        28,
-        20,
-        11
+        14
       ],
       "2026-12-28",
-      "https://www.abc.net.au/news/2026-12-28/scrubs-help-patients-communicate-symptoms-medical-needs/107511204",
-      "試驗已在部分阿德萊德診所進行，計劃擴大到婦女兒童醫院；尚未證明可改善臨牀結果，也不代表全國醫院已經採用。"
+      "https://www.abc.net.au/news/2026-12-28/david-jones-closes-stores-for-the-last-time/107540098",
+      "接管方仍尋找買家，計劃關閉的其他門店不一定已關閉。出門購物前查官方門店營業情況。"
     ],
     [
       "中國",
       "出行",
-      "濟南至濱州高鐵開通，沿線六站",
-      "新華社26日報道，濟濱高鐵正式運營，正線145.3公里，設濟南東、遙牆機場、濟陽、商河、惠民、濱州六站。",
-      [
-        28,
-        27,
-        18,
-        13
-      ],
-      "2026-12-26",
-      "https://www.xinhuanet.com/20261226/018ea43f018140febf21344f85c57cf7/c.html",
-      "濟南機場設高鐵站，為返鄉訪親和轉乘提供新選擇；具體班次和票價以鐵路12306為準。"
-    ],
-    [
-      "全球",
-      "國際",
-      "加勒比共同體提出協助緩和美古緊張關係",
-      "27日美聯社報道，加勒比共同體表示願協助美國與古巴開展外交溝通，降低衝突風險。該組織有15個成員國，但內部立場並不完全一致。",
+      "京滬高鐵首開四列一站直達，最快4小時8分",
+      "新華社28日報道，全國鐵路啓用新運行圖，北京南與上海虹橋之間首次開行兩對不經停列車，最快4小時8分。",
       [
         29,
-        27,
-        20,
-        8
-      ],
-      "2026-12-27",
-      "https://apnews.com/article/cuba-caricom-us-military-intervention-guyana-trininidad-276cb60ce690e4b05964f61d926bd9dd",
-      "這是提出調停意願，不代表雙方已接受或達成協議。"
-    ],
-    [
-      "悉尼",
-      "社區",
-      "Marrickville 青少年資源中心面臨資金壓力",
-      "28日 ABC 報道，1985年開始服務的 Midjuburi 青少年資源中心因經費不穩定，負責人稱每日接待量由約85人減到約20人。",
-      [
-        27,
         26,
         20,
-        9
+        13
       ],
       "2026-12-28",
-      "https://www.abc.net.au/news/2026-12-28/insecure-funding-could-close-myrc-youth-hub-marrickville-sydney/107538120",
-      "中心提供食物、陪伴與文化活動等支持，目前只是面臨關閉風險，並非已宣佈停辦。"
+      "https://www.xinhuanet.com/politics/20261228/5011d20270874b3ab06bcf89626f5f79/c.html",
+      "返鄉或探親可在鐵路12306查詢新車次、餘票與車站。並非每班車都達到最快時間。"
+    ],
+    [
+      "中國",
+      "生活",
+      "年貨食品安全開展“你點我檢”活動",
+      "中國市場監管總局28日宣佈，在元旦、春節前部署面向公眾的食品安全抽檢意見徵集，重點包括糧油、肉蛋奶、節令食品及保健食品。",
+      [
+        28,
+        25,
+        20,
+        13
+      ],
+      "2026-12-28",
+      "https://www.samr.gov.cn/xw/sj/art/2026/art_750c1aa1c079403ab0e4ff298ccc7f75.html",
+      "各地會通過政務平台、官方新媒體和市場問卷收集公眾關心的品種、場所和項目；具體渠道看當地公告，不等於每個指定產品都能即時抽檢。"
     ],
     [
       "全球",
       "國際",
-      "塞爾維亞總統選舉初步計票：學生運動支持候選人大幅領先",
-      "塞爾維亞政府27日晚公佈，已統計2456個投票站（共8307個）的票數，學生運動支持的候選人 Radomir Saičić 得票81.81%，大幅領先。",
+      "烏克蘭首都再次停電，節日停火仍面臨考驗",
+      "美聯社28日報道，烏克蘭政府表示首都 Kyiv 再次出現停電。美國推動的後續節日停火安排仍在計劃中。",
       [
-        27,
+        32,
         25,
         20,
         8
       ],
+      "2026-12-28",
+      "https://apnews.com/article/russia-ukraine-war-attacks-truce-3b830643ac825f3c5fafdb6bae79fd01",
+      "新年及東正教聖誕節期間計劃暫停戰事，但各方仍相互指責，計劃不代表停火已落實。"
+    ],
+    [
+      "中國",
+      "出行",
+      "內地六類人才往來港澳簽註擴大至全國",
+      "中國出入境管理局28日公告，當日起，內地符合條件的傑出、科研、文教、衞健、法律等六類人才可申請往來港澳人才簽註。",
+      [
+        28,
+        25,
+        20,
+        10
+      ],
+      "2026-12-28",
+      "https://www.nia.gov.cn/n897453/c1833368/content.html",
+      "按類別可申請5年、3年或1年多次簽註，每次停留不超過30天。需有關認定或證明，不面向所有旅客，也不是澳洲護照入境規定；可查12367。"
+    ],
+    [
+      "澳洲",
+      "生活",
+      "節後家庭債務壓力大，免費財務諮詢可求助",
+      "28日 ABC 採訪 National Debt Helpline 協調員，她表示今年第三季度接到超過4.4萬通電話，比去年同期多15%。",
+      [
+        28,
+        22,
+        20,
+        12
+      ],
+      "2026-12-28",
+      "https://www.abc.net.au/news/2026-12-28/how-to-tackle-your-post-christmas-debt-hangover/107531006",
+      "該熱線提供免費、保密、獨立的財務輔導，不銷售貸款。需要幫助可查 https://ndh.org.au/ 或撥1800 007 007，假期時段請查官網。"
+    ],
+    [
+      "全球",
+      "文化",
+      "德國新年前夕，送杏仁糖小豬傳遞祝福",
+      "美聯社27日報道，德國北部呂貝克的糖果店正製作迎接2027年的杏仁糖小豬，一些人會給親友互贈，表達新年祝願。",
+      [
+        19,
+        24,
+        19,
+        11
+      ],
       "2026-12-27",
-      "https://www.srbija.gov.rs/vest/en/292578/saicic-wins-majority-of-votes-from-2456-polling-stations-processed.php",
-      "只統計部分投票站；候選人已宣佈勝利，但尚非正式最終結果。美聯社：https://apnews.com/article/f1614757a0eecef97e35f4d5d737ae8d"
+      "https://apnews.com/article/germany-new-year-marzipan-pigs-luebeck-8528191ce2dbfc27fbb35d2d66e31cc3",
+      "不少人把小豬當節日裝飾。這是一種傳統習俗，不代表人人都參與。"
     ]
   ],
-  "share": "bulletin-audio-20261228-20.html",
-  "homeBrief": "home-brief-20261228-20.mp3",
+  "share": "bulletin-audio-20261229-21.html",
+  "homeBrief": "home-brief-20261229-21.mp3",
   "homeGreeting": {
-    "sc": "新的一周，给自己留点喜欢的时间，出门慢慢走。",
-    "hk": "新的一週，給自己留點喜歡的時間，出門慢慢走。"
-  }
+    "sc": "新年快到了，给自己留点轻松的时间。",
+    "hk": "新年快到了，給自己留點輕鬆的時間。"
+  },
+  "publishedAt": "2026-12-29T09:34:01+11:00"
 }
