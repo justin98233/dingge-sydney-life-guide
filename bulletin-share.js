@@ -63,8 +63,10 @@
     status.textContent=t('无法打开系统分享，可复制本期链接。','無法開啟系統分享，可複製本期連結。');
   });
 })();
-/* 2026-12-28 收听页播放器：大圆按钮＋会动的进度条。脚本或样式没到位时，保留浏览器自带的播放条。 */
+/* 2026-12-28 收听页播放器：大圆按钮＋会动的进度条。脚本或样式没到位时，保留浏览器自带的播放条。
+   Safari 会先运行脚本、样式后到，所以没到位就等样式和整页载入后再试（2026-12-28）。 */
 (() => {
+  function build(){
   const audio=document.querySelector('body.news-listen main>audio[controls]');
   if(!audio)return;
   const hk=document.documentElement.lang==='zh-Hant', t=(s,h)=>hk?h:s;
@@ -120,4 +122,8 @@
   const caption=document.querySelector('.news-caption');
   if(caption)caption.hidden=true;
   draw();
+  }
+  build();
+  document.querySelector('link[href*="bulletin-share.css"]')?.addEventListener('load',build);
+  window.addEventListener('load',build);
 })();

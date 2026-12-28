@@ -739,6 +739,10 @@ function setupHomeInstall(link) {
   if (new URL(location.href).searchParams.get('install') === '1') {
     reveal();
     if (device() !== 'wechat') clearInstallFlag();
+    const show = () => setTimeout(() => {
+      if (!panel.hidden) panel.scrollIntoView({block:'start',behavior:'instant'});
+    }, 120);
+    if (document.readyState === 'complete') show(); else window.addEventListener('load', show, {once:true});
   }
 }
 if (one('#home-install')) setupHomeInstall(one('#home-install'));
