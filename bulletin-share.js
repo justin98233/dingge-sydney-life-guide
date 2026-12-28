@@ -63,3 +63,61 @@
     status.textContent=t('无法打开系统分享，可复制本期链接。','無法開啟系統分享，可複製本期連結。');
   });
 })();
+/* 2026-12-28 收听页播放器：大圆按钮＋会动的进度条。脚本或样式没到位时，保留浏览器自带的播放条。 */
+(() => {
+  const audio=document.querySelector('body.news-listen main>audio[controls]');
+  if(!audio)return;
+  const hk=document.documentElement.lang==='zh-Hant', t=(s,h)=>hk?h:s;
+  const box=document.createElement('div');
+  box.className='np';
+  const bars=Array.from({length:32},(_,i)=>{
+    const h=Math.round(34+30*Math.abs(Math.sin(i*1.7))+34*Math.abs(Math.sin(i*.63+1)));
+    return `<i style="--h:${h}%;--d:${-(i*137%900)}ms"></i>`;
+  }).join('');
+  box.innerHTML=`<button type="button" class="np-play"><b aria-hidden="true"></b></button><div class="np-side"><p class="np-say"></p><div class="np-track"><div class="np-bars" aria-hidden="true">${bars}</div><span class="np-dot" aria-hidden="true"></span><input type="range" min="0" max="1000" value="0" step="1" disabled aria-label="${t('播放进度，可以拖动','播放進度，可以拖動')}"></div><p class="np-time"><span>0:00</span><span></span></p></div>`;
+  audio.before(box);
+  if(!getComputedStyle(box).getPropertyValue('--np-ready')){box.remove();return;}
+  const $=q=>box.querySelector(q), button=$('.np-play'), say=$('.np-say'), range=$('input');
+  const [past,total]=box.querySelectorAll('.np-time span'), list=[...box.querySelectorAll('.np-bars i')];
+  const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+  let failed=false, starting=false;
+  function draw(){
+    const length=Number.isFinite(audio.duration)?audio.duration:0, part=length?Math.min(1,audio.currentTime/length):0;
+    const on=!audio.paused&&!audio.ended;
+    box.classList.toggle('is-on',on);
+    box.style.setProperty('--p',part);
+    list.forEach((bar,i)=>bar.classList.toggle('past',(i+.5)/list.length<=part));
+    range.disabled=!length;
+    range.value=Math.round(part*1000);
+    range.setAttribute('aria-valuetext',clock(audio.currentTime)+' / '+clock(length));
+    past.textContent=clock(audio.currentTime);
+    total.textContent=length?clock(length):'';
+    button.setAttribute('aria-label',on?t('停一停','停一停'):t('播放新闻','播放新聞'));
+    const words=failed?t('没放出来，再点一次','沒放出來，再點一次')
+      :starting?t('马上就来……','馬上就來……')
+      :on?t('正在播，点一下停','正在播，點一下停')
+      :audio.ended?t('播完了，再听一遍','播完了，再聽一遍')
+      :audio.currentTime>0?t('点一下，接着听','點一下，接著聽')
+      :t('点这里，听新闻','點這裡，聽新聞');
+    if(say.textContent!==words)say.textContent=words;
+  }
+  button.addEventListener('click',()=>{
+    if(!audio.paused&&!audio.ended){audio.pause();return;}
+    if(failed||audio.error)audio.load();
+    failed=false;starting=true;draw();
+    audio.play().catch(error=>{starting=false;failed=error?.name!=='AbortError';draw();});
+  });
+  range.addEventListener('input',()=>{
+    if(!Number.isFinite(audio.duration))return;
+    audio.currentTime=range.value/1000*audio.duration;draw();
+  });
+  for(const type of ['play','pause','ended','timeupdate','seeked','loadedmetadata','durationchange'])audio.addEventListener(type,()=>{if(type==='pause')starting=false;draw();});
+  audio.addEventListener('playing',()=>{starting=false;failed=false;draw();});
+  audio.addEventListener('waiting',()=>{starting=true;draw();});
+  audio.removeAttribute('controls');
+  audio.hidden=true;
+  audio.preload='metadata';
+  const caption=document.querySelector('.news-caption');
+  if(caption)caption.hidden=true;
+  draw();
+})();

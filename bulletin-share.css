@@ -84,3 +84,31 @@ body.news-listen main{
   html { scroll-padding-bottom: 112px; }
   html body { padding-bottom: 112px; padding-bottom: max(112px, calc(88px + env(safe-area-inset-bottom, 0px))); }
 }
+
+/* 2026-12-28 收听页播放器：大圆按钮＋会动的进度条 */
+.np{--np-ready:1;--p:0;display:flex;align-items:center;gap:clamp(12px,4vw,20px);margin:.6rem 0 1.3rem;padding:1.05rem clamp(12px,4vw,20px);border:1px solid #E8BE93;border-radius:22px;background:radial-gradient(circle at 12% 0,#FFFaf1 0,#FFE9CF 70%,#FBD9B2 100%);box-shadow:inset 0 1px #fff,0 6px 16px #6e3a1c26}
+.news-listen :is(audio,.news-caption)[hidden]{display:none}
+.np-play{position:relative;flex:none;display:grid;place-items:center;width:78px;height:78px;padding:0;border:4px solid #FFF6E8;border-radius:50%;background:radial-gradient(circle at 34% 26%,#FFA05A 0,#F45B0A 52%,#CF4303 100%);box-shadow:0 5px 0 #A83A05,0 10px 18px #a33a0850;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.np-play:active{transform:translateY(3px);box-shadow:0 2px 0 #A83A05,0 5px 10px #a33a0850}
+.np-play:focus-visible{outline:3px solid #7a2b05;outline-offset:4px}
+.np-play b{width:30px;height:34px;margin-left:7px;background:#fff;clip-path:polygon(0 6%,0 94%,9% 98%,96% 54%,96% 46%,9% 2%);filter:drop-shadow(0 2px 1px #8a2f0055)}
+.is-on .np-play b{margin:0;width:28px;height:30px;clip-path:polygon(0 0,36% 0,36% 100%,0 100%,0 0,64% 0,100% 0,100% 100%,64% 100%,64% 0)}
+.np-play::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:3px solid #F45B0A;opacity:0;pointer-events:none}
+.np-side{flex:1;min-width:0}
+.news-listen .np p{margin:0}
+.np-say{color:#7A3206;font-weight:800;font-size:clamp(1rem,4.3vw,1.2rem);line-height:1.35}
+.np-track{position:relative;height:48px;margin:.2rem 0 .1rem}
+.np-bars{display:flex;align-items:center;gap:2px;height:100%}
+.np-bars i{flex:1;height:var(--h);min-height:6px;border-radius:4px;background:#E5B98E;transition:background .25s}
+.np-bars i.past{background:linear-gradient(#FF8A3C,#D24A05)}
+.np-dot{position:absolute;top:50%;left:calc(var(--p)*100%);width:18px;height:18px;margin:-9px 0 0 -9px;border:3px solid #fff;border-radius:50%;background:#D24A05;box-shadow:0 2px 6px #6e3a1c80}
+.np-track input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.np-track input:disabled{cursor:default}
+.np-track:has(input:focus-visible){outline:3px solid #7a2b05;outline-offset:3px;border-radius:8px}
+.np-time{display:flex;justify-content:space-between;color:#6B4328;font-size:1rem;font-weight:700;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:no-preference){
+ .np:not(.is-on) .np-play::after{animation:npRing 2.2s ease-out infinite}
+ .np.is-on .np-bars i{animation:npBar .9s ease-in-out var(--d) infinite alternate}
+}
+@keyframes npRing{0%{transform:scale(1);opacity:.65}70%,100%{transform:scale(1.32);opacity:0}}
+@keyframes npBar{from{transform:scaleY(.45)}to{transform:scaleY(1.12)}}

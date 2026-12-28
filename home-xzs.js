@@ -35,11 +35,11 @@
   const box = $('#xzs-temp'), roll = $('#xzs-roll');
   function drawTemp() {
     const text = fw && $('.v7-flip-text', fw) ? $('.v7-flip-text', fw).textContent : '';
-    const m = text.match(/(\d+)\s*[–-]\s*(\d+)°\s*([^。]+)/);
+    const m = text.match(/(\d+)\s*[–-]\s*(\d+)°\s*([^。]+)。?(.*)/);
     if (!m || !box || !roll || box.dataset.done) return;
     box.dataset.done = '1';
-    $('#xzs-temp-title').textContent = '悉尼 今天 ' + m[3].trim();
-    $('#xzs-temp-sub').textContent = '最低 ' + m[1] + '°';
+    $('#xzs-temp-title').textContent = '悉尼今天' + m[3].trim();
+    $('#xzs-temp-sub').textContent = '最低 ' + m[1] + '°' + (m[4] ? '。' + m[4].trim() : '');
     roll.setAttribute('aria-label', m[2] + ' 度');
     roll.replaceChildren();
     [...m[2]].forEach((d, i) => {

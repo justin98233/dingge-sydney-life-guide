@@ -13,8 +13,8 @@ assert re.fullmatch(r'\d{4}-\d{2}-\d{2}',date)
 key=date.replace('-','')
 assert re.fullmatch(r'\d{1,5}',num) and re.fullmatch(r'bulletin-'+key+r'(?:-voice\d+)?\.mp3',src) and (root/src).is_file()
 base='https://dingge-guide.pages.dev/'  # 2026-12-09 起对外网址
-style='bulletin-share.css?v=20261228-entry' 
-js='bulletin-share.js?v=20261210b'
+style='bulletin-share.css?v=20261228-tidy' 
+js='bulletin-share.js?v=20261228-tidy'
 
 SLOGAN=('帮你照顾老人，帮老人照顾自己。','幫你照顧老人，幫老人照顧自己。')
 def stories(hk,dest):

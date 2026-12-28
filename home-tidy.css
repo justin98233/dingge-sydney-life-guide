@@ -1,0 +1,56 @@
+/* 2026-12-28 首页下午调整 */
+body.home-v7 :is(#v7-warm,#xzs-pane-weather,[data-points-play]){display:none!important}
+body.home-v7 #v7-topnews-listen:not([hidden]){display:inline-flex!important}
+/* 问候旁边的收听按钮 */
+.dg-listen{display:inline-flex;align-items:center;gap:.55rem;min-height:50px;margin:.35rem 0 .2rem;padding:.3rem 1.1rem .3rem .45rem;border:0;border-radius:999px;background:linear-gradient(#EE6A1C,#D24A05);box-shadow:0 4px 0 #9C3606,0 7px 12px #6e3a1c33;color:#fff;font:700 1.12rem/1.2 inherit;font-family:inherit;cursor:pointer}
+.dg-listen i{display:grid;place-items:center;flex:none;width:2.3rem;height:2.3rem;border-radius:50%;background:#fff}
+.dg-listen i::before{content:"";margin-left:.18rem;border-left:.82rem solid #D24A05;border-block:.52rem solid transparent}
+.dg-listen[aria-pressed=true] i::before{margin:0;width:.8rem;height:.9rem;border:0;border-inline:.27rem solid #D24A05}
+.dg-listen #welcome-status{color:#fff!important;font:inherit!important;letter-spacing:0!important}
+.dg-listen:active{transform:translateY(3px);box-shadow:0 1px 0 #9C3606}
+.dg-listen:focus-visible{outline:3px solid #7a2b05;outline-offset:3px}
+/* 天气：说明字放大 */
+body.home-v7 .xzs-temp{margin:.9rem 0 .7rem}
+body.home-v7 .xzs-temp-meta{flex:1;gap:.15rem;min-width:0}
+@media (max-width:680px){body.home-v7 .xzs-temp{gap:8px}body.home-v7 .xzs-roll{margin-right:-1.5rem}body.home-v7 .xzs-sun{width:36px;height:36px}}
+body.home-v7 .xzs-temp-meta b{font-size:1.4rem;line-height:1.3}
+body.home-v7 .xzs-temp-meta span{font-size:1.12rem;line-height:1.45;color:#5A4632}
+/* 四个小按钮：不再套大框 */
+body.home-v7 .guide-home>.guide-entry.ge-quick{padding:0;margin:0 0 1.2rem;background:none;border:0}
+body.home-v7 .ge-quick .ge-grid{margin-top:0}
+/* 叮哥宣传区 */
+body.home-v7 .guide-home>.guide-entry.dg-promo{position:relative;overflow:hidden;margin:0 0 1.3rem;padding:1.7rem .6rem 1.6rem;border:0;border-radius:20px;background:radial-gradient(circle at 50% 0,#FF8A3C 0,#F45B0A 46%,#D04403 100%);color:#fff;box-shadow:0 8px 18px #6e3a1c38}
+.dg-promo .dp-logo{display:block;width:5.6rem;height:5.6rem;margin:0 auto .7rem;border-radius:1.35rem;border:3px solid #FFF3E2;box-shadow:0 6px 14px #7a2b0570}
+.dg-promo h2{margin:0;color:#fff;font:800 1.7rem/1.35 "Songti SC","Songti TC","Noto Serif SC",serif;letter-spacing:.04em}
+.dg-promo .dp-what{margin:.35rem 0 1.15rem;color:#FFF3E2;white-space:nowrap;font-size:min(4.6vw,1.2rem);line-height:1.5}
+.dg-promo .dp-slogan{position:relative;display:flex;justify-content:center;margin:0 -.6rem;padding:.75rem 0;background:#FFF6E6;color:#A93A04;font:800 min(5.35vw,2rem)/1.35 "Songti SC","Songti TC","Noto Serif SC",serif;white-space:nowrap;overflow:hidden}
+.dg-promo .dp-slogan::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,#ffffffd9 50%,transparent 65%);transform:translateX(-110%)}
+/* 只在“还没滑到”时藏起来；万一动画被关掉，口号照样显示 */
+@media (prefers-reduced-motion:no-preference){
+ body.home-v7 .guide-home>.dg-promo.dp-ready:not(.dp-in) .dp-slogan{clip-path:inset(0 100% 0 0)}
+ body.home-v7 .guide-home>.dg-promo.dp-in .dp-slogan.dp-slogan{animation:dpBar .38s cubic-bezier(.2,.9,.3,1) both!important}
+ body.home-v7 .guide-home>.dg-promo.dp-in .dp-slogan.dp-slogan span:first-child{animation:dpL .6s .26s cubic-bezier(.16,1.25,.4,1) both!important}
+ body.home-v7 .guide-home>.dg-promo.dp-in .dp-slogan.dp-slogan span:last-child{animation:dpR .6s .62s cubic-bezier(.16,1.25,.4,1) both!important}
+ body.home-v7 .guide-home>.dg-promo.dp-in .dp-slogan.dp-slogan::after{animation:dpShine 1s 1.35s ease-out both!important}
+ body.home-v7 .guide-home>.dg-promo.dp-in .dp-logo.dp-logo{animation:dpPop .55s cubic-bezier(.2,1.5,.4,1) both!important}
+}
+@keyframes dpBar{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes dpL{from{transform:translateX(-110%)}to{transform:none}}
+@keyframes dpR{from{transform:translateX(110%)}to{transform:none}}
+@keyframes dpShine{to{transform:translateX(110%)}}
+@keyframes dpPop{from{transform:scale(.72)}to{transform:none}}
+/* 页底：转发、放到桌面、更新日期 */
+body.home-v7 #guide-tools .intro-key{display:none!important}
+body.home-v7 .guide-home .dg-footer-utilities{display:flex!important;flex-wrap:wrap;justify-content:center;gap:.8rem;width:100%}
+body.home-v7 .guide-home .dg-four-tools .family-actions .dg-footer-utilities>#share-home.dg-home-share{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;gap:.4rem;width:auto;min-width:132px;min-height:48px;margin:0 0 3px;padding:5px 16px!important;border:1px solid #b45e24!important;border-radius:12px!important;background:linear-gradient(180deg,#fff5dd,#fbd4a4 53%,#efae66)!important;box-shadow:0 3px 0 #b5692d,0 5px 8px #623f252b!important;color:#6b3014!important;white-space:nowrap;cursor:pointer}
+body.home-v7 .guide-home .dg-four-tools .family-actions .dg-footer-utilities>#share-home.dg-home-share>span{display:inline;white-space:nowrap}
+body.home-v7 .guide-home .dg-four-tools .family-actions .dg-footer-utilities>#share-home.dg-home-share:active{transform:translateY(2px);box-shadow:0 1px 0 #b5692d!important}
+body.home-v7 .guide-home:not([data-view=home]) #share-home{display:none!important}
+body.home-v7 .guide-home>.dg-mobile-scroll-end{display:none}
+body.home-v7 .guide-home[data-view=home]>.dg-mobile-scroll-end{display:block;margin:1rem 0 0;padding:.9rem 0 0;border-top:1px solid #d6be96;text-align:center;color:#5F4A2E;font-size:1.05rem!important}
+body.home-v7 .xzs-temp-meta :is(b,span){text-wrap:balance}
+/* 要点：上面小字“世界新闻联播”，下面大字“12月28日要点” */
+body.home-v7 #v7-topnews .v7-topnews-head{display:block}
+.dg-points-kicker{display:block;color:#A33A08;font-size:1rem;font-weight:700;letter-spacing:.06em;line-height:1.4}
+body.home-v7 #v7-topnews #v7-topnews-title{font-size:1.45rem;line-height:1.3}
+body.home-v7 #v7-topnews-edition[hidden]{display:none}

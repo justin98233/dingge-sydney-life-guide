@@ -15,7 +15,7 @@
   function reset() {
     button.setAttribute('aria-pressed', 'false');
     button.setAttribute('aria-label', say('播放叮哥的话', '播放叮哥的話'));
-    status.textContent = say('点头像，听我说几句', '點頭像，聽我說幾句');
+    status.textContent = say('听叮哥说两句', '聽叮哥說兩句');
   }
   button.addEventListener('click', () => {
     clearTimeout(greetingTimer);

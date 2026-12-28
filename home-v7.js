@@ -199,6 +199,11 @@
       const publishedAt = typeof data.publishedAt === 'string' && data.publishedAt.startsWith(data.date + 'T') && Number.isFinite(Date.parse(data.publishedAt))
         ? data.publishedAt : data.date;
       publishedHomeIssue = {date: data.date, publishedAt, href, audio: audioFile};
+      const updated = $('#dg-updated');
+      if (updated && data.date > updated.dataset.date) {
+        updated.dataset.date = data.date;
+        updated.textContent = '最近更新：' + data.date.split('-').map(Number).map((n, i) => n + '年月日'[i]).join('');
+      }
       const rows = (hk ? data.hk : data.sc);
       if (!Array.isArray(rows)) return;
       const selected = rows.slice(0, 2);
@@ -248,9 +253,9 @@
         refreshCompactUpdates();
         listEl.hidden = !today;
         if (row) row.classList.toggle('dg-fresh-issue', today);
-        statusEl.textContent = today
-          ? Number(month) + '月' + Number(day) + '日 · 第 ' + data.number + ' 期'
-          : say('今日尚未更新', '今日尚未更新');
+        $('#v7-topnews-title').textContent = today ? Number(month) + '月' + Number(day) + '日' + say('要点', '要點') : say('今日要点', '今日要點');
+        statusEl.hidden = today;
+        statusEl.textContent = today ? '' : say('今日尚未更新', '今日尚未更新');
         const lastDate = Number(month) + '月' + Number(day) + '日';
         const olderText = say('查看最近一期（', '查看最近一期（') + lastDate + '）';
         readLink.href = today ? href : archive;
@@ -359,7 +364,7 @@
   const avatar = $('#welcome-play');
   const avatarStatus = $('#welcome-status');
   if (avatar && avatarStatus && now) {
-    const idleText = say('叮哥跟您聊两句', '叮哥跟您聊兩句');
+    const idleText = say('听叮哥说两句', '聽叮哥說兩句');
     const player = new Audio();      // 整段只用一个播放器：手机上点一下之后，后面几段才能接着播
     let list = [];
     let step = 0;
@@ -373,6 +378,7 @@
     const clip = key => 'daily/' + key + '.mp3?v=' + (key.startsWith('warm-') ? 'c2-warm1' : 'me1');   // 2026-12-12 换成 Justin 自己的声音；再换声音时改这个版本号，手机才会重新下载
     function ui(on) {
       avatar.setAttribute('aria-pressed', on ? 'true' : 'false');
+      $('#dg-listen')?.setAttribute('aria-pressed', on ? 'true' : 'false');
       avatar.setAttribute('aria-label', on ? say('停止播放叮哥的话', '停止播放叮哥的話') : say('播放叮哥的话', '播放叮哥的話'));
       avatarStatus.textContent = on ? say('再点一下停止', '再點一下停止') : idleText;
     }
@@ -395,7 +401,7 @@
     player.addEventListener('ended', () => { if (running) playNext(token); });
     player.addEventListener('error', () => failAndFallback(token));
     document.addEventListener('click', event => {
-      if (document.hidden || !event.target.closest('#welcome-play')) return;
+      if (document.hidden || !event.target.closest('#welcome-play,#dg-listen')) return;
       event.stopImmediatePropagation();
       event.preventDefault();
       if (running) { stop(); return; }
@@ -696,7 +702,7 @@
           footerIntro.style.display = 'none';
         }
         syncToolsPosition = () => {
-          const shouldMove = mobile.matches && main.dataset.view === 'home';
+          const shouldMove = false; // 2026-12-28：放到桌面固定在页底
           if (moved === shouldMove) { refreshCompactUpdates(); return; }
           moved = shouldMove;
           if (shouldMove) {
@@ -1021,4 +1027,14 @@
     if (/^tel:/i.test(href)) track('打电话', {号码: href.slice(4)});
     else if (/google\.[a-z.]+\/maps|maps\.apple\.com|\/maps\//i.test(href)) track('怎么去');
   });
+
+  /* 宣传区：滑到时口号横着打出来；离开再回来会重放 */
+  const promo = $('.dg-promo');
+  if (promo && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    promo.classList.add('dp-ready');
+    new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio >= .55) promo.classList.add('dp-in');
+      else if (!entry.isIntersecting) promo.classList.remove('dp-in');
+    }, {threshold: [0, .55]}).observe(promo);
+  }
 })();
