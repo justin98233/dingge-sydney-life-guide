@@ -74,6 +74,16 @@
   let status;
   let field;
   function showText(s){status.textContent=s;}
+  function showSteps(head, steps){
+    const title=document.createElement('strong'); title.textContent=head;
+    const list=document.createElement('span'); list.className='dg-rich-steps';
+    steps.forEach((step,i)=>{
+      const row=document.createElement('span'), no=document.createElement('b');
+      no.textContent=i+1; row.append(no,step); list.append(row);
+    });
+    status.replaceChildren(title,list);
+    status.scrollIntoView({block:'nearest'});
+  }
   // Use the previously approved title, summary and URL payload, not an
   // image attachment: recipients must be able to tap through to the content.
   const payload = () => ({title:current.title,text:current.description,url:current.url});
@@ -90,7 +100,11 @@
     const copied = current.title + '\n' + current.url;
     try { await navigator.clipboard.writeText(copied); }
     catch { copyManually(l('请复制已选中的链接，再到微信里粘贴。','請複製已選取的連結，再到微信貼上。')); return; }
-    showText(l('已复制好，正在打开微信。选一位朋友，粘贴，再点发送。微信没打开，请自己点开它。','已複製好，正在開啟微信。選一位朋友，貼上，再點傳送。微信沒開啟，請自己點開它。'));
+    showSteps(l('已复制好，还差三步：','已複製好，還差三步：'), [
+      l('网页上方弹出小框，点「打开」。','網頁上方彈出小框，點「開啟」。'),
+      l('没看到微信窗口？点一下电脑下方的微信图标。','沒看到微信視窗？點一下電腦下方的微信圖示。'),
+      l('选一位朋友，粘贴，再点发送。','選一位朋友，貼上，再點傳送。')
+    ]);
     openDesktopWeChat();
   }
   async function systemShare(kind) {
