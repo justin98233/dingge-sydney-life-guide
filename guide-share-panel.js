@@ -86,9 +86,12 @@
   }
   // Use the previously approved title, summary and URL payload, not an
   // image attachment: recipients must be able to tap through to the content.
-  const payload = () => ({title:current.title,text:current.description,url:current.url});
+  // Apple's share sheet lists WeChat only when it receives a URL and nothing
+  // else (checked on macOS 2026-12-28). Title and cover come from the page itself.
+  const isApple = () => /iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent);
+  const payload = () => isApple() ? {url:current.url} : {title:current.title,text:current.description,url:current.url};
   const inWeChat = () => /MicroMessenger/i.test(navigator.userAgent);
-  // Desktop share menus never list WeChat. iPads report Macintosh but have touch.
+  // iPads report Macintosh but have touch.
   const isDesktop = () => !/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1);
   function openDesktopWeChat() {
     const frame = document.createElement('iframe');
@@ -155,6 +158,16 @@
       if(outcome==='unsupported') location.href=sms.href;
     });
   }
+  // One tap opens the device's own share sheet. The panel is only a fallback.
+  const canShareDirectly = () => typeof navigator.share === 'function' && !inWeChat() && (isApple() || !isDesktop());
+  let sharing = false;
+  async function shareDirectly() {
+    if (sharing) return;
+    sharing = true;
+    try { await navigator.share(payload()); }
+    catch(e) { if (e?.name !== 'AbortError' && e?.name !== 'InvalidStateError') openPanel(); }
+    finally { sharing = false; }
+  }
   document.addEventListener('click',e=>{
     const control=e.target.closest?.(buttons);
     if(!control || control.disabled)return;
@@ -172,12 +185,16 @@
     } catch {}
     current=candidate;
     const prev=control.parentElement.querySelector('[data-dg-share-wait]');if(prev)prev.remove();
+    if (canShareDirectly()) shareDirectly();
+    else openPanel();
+  },true);
+  function openPanel() {
     if(!dialog)create();
     field.hidden=true; field.value=''; showText('');
     img.hidden=false;img.src=current.art;
     hid.textContent=current.title;desc.textContent=current.description;card.href=current.url;
-    const apple=/iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent);
-    sms.href='sms:'+(apple?'&':'?')+'body='+encodeURIComponent(current.url);
+    sms.href='sms:'+(isApple()?'&':'?')+'body='+encodeURIComponent(current.url);
     if(!dialog.open)dialog.showModal();
-  },true);
+    if (inWeChat() && currentHere(current.url)) showText(l('请点微信右上角「···」→「发送给朋友」。','請點微信右上角「···」→「傳送給朋友」。'));
+  }
 })();
