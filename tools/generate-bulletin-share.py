@@ -31,7 +31,6 @@ def more(hk,dest):
     wm=t('wm-title-sc-hm2.svg','wm-title-hk-hm2.svg')
     return f'''<section class="news-more"><div class="news-more-brand"><img src="brand-logo-hm.svg" width="64" height="64" alt=""><img class="news-wm" src="{wm}" alt="{t('叮哥长者生活指南','叮哥長者生活指南')}"></div>
 <p class="news-slogan">{t(*SLOGAN).replace("，","，<br>")}</p>
-<a class="news-go primary" href="{dest}">{t('打开叮哥长者生活指南','打開叮哥長者生活指南')}</a>
 <div class="news-entries"><a href="{t('bulletin-archive.html','bulletin-archive-hk.html')}"><b>{t('查看','查看')}</b>{t('往期','往期')}</a><a href="{dest}#search"><b>{t('搜','搜')}</b>{t('我想要的','我想要的')}</a><a href="{ai}"><b>{t('找','找')}</b>{t('AI办事','AI辦事')}</a><a href="{dest}#family"><b>{t('给','給')}</b>{t('家人办事','家人辦事')}</a></div>
 <p class="news-about"><a href="{about}">{t('第一次用？先看介绍','第一次用？先看介紹')}</a></p></section>'''
 from runpy import run_path as _run

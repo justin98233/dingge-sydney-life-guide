@@ -93,6 +93,17 @@
   const inWeChat = () => /MicroMessenger/i.test(navigator.userAgent);
   // iPads report Macintosh but have touch.
   const isDesktop = () => !/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1);
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch {}
+    const area = document.createElement('textarea');
+    area.value = text; area.readOnly = true; area.style.cssText = 'position:fixed;top:0;opacity:0';
+    (dialog?.open ? dialog : document.body).append(area);
+    area.select();
+    let done = false;
+    try { done = document.execCommand('copy'); } catch {}
+    area.remove();
+    return done;
+  }
   function openDesktopWeChat() {
     const frame = document.createElement('iframe');
     frame.hidden = true; frame.src = 'weixin://';
@@ -101,8 +112,7 @@
   }
   async function desktopWeChat() {
     const copied = current.title + '\n' + current.url;
-    try { await navigator.clipboard.writeText(copied); }
-    catch { copyManually(l('请复制已选中的链接，再到微信里粘贴。','請複製已選取的連結，再到微信貼上。')); return; }
+    if (!await copyText(copied)) { copyManually(l('请复制已选中的链接，再到微信里粘贴。','請複製已選取的連結，再到微信貼上。')); return; }
     showSteps(l('已复制好，还差三步：','已複製好，還差三步：'), [
       l('网页上方弹出小框，点「打开」。','網頁上方彈出小框，點「開啟」。'),
       l('没看到微信窗口？点一下电脑下方的微信图标。','沒看到微信視窗？點一下電腦下方的微信圖示。'),
@@ -136,8 +146,8 @@
     sms=dialog.querySelector('[data-dg-action="sms"]'); status=dialog.querySelector('[role=status]'); field=dialog.querySelector('input');
     img.addEventListener('error',()=>{ if(img.getAttribute('src')!==icon) img.src=icon; else img.hidden=true; });
     dialog.querySelector('[data-dg-action="copy"]').addEventListener('click',async()=>{
-      try{await navigator.clipboard.writeText(current.url);showText(l('链接已复制。','連結已複製。'));}
-      catch{copyManually(l('请复制已选中的链接。','請複製已選取的連結。'));}
+      if(await copyText(current.url)) showText(l('链接已复制。','連結已複製。'));
+      else copyManually(l('请复制已选中的链接。','請複製已選取的連結。'));
     });
     dialog.querySelector('[data-dg-action="wechat"]').addEventListener('click',async()=>{
       if(inWeChat()){
@@ -195,6 +205,15 @@
     hid.textContent=current.title;desc.textContent=current.description;card.href=current.url;
     sms.href='sms:'+(isApple()?'&':'?')+'body='+encodeURIComponent(current.url);
     if(!dialog.open)dialog.showModal();
+    if (isDesktop() && !inWeChat()) {
+      const opened = current, copyButton = dialog.querySelector('[data-dg-action="copy"]');
+      copyText(opened.title + '\n' + opened.url).then(done => {
+        if (current !== opened || !dialog.open) return;
+        copyButton.hidden = done;
+        if (done) showText(l('已经复制好了。打开微信，选朋友，粘贴就行。','已經複製好了。打開微信，選朋友，貼上就行。'));
+        else copyManually(l('请按 Command+C（或 Ctrl+C）复制，再到微信里粘贴。','請按 Command+C（或 Ctrl+C）複製，再到微信貼上。'));
+      });
+    }
     if (inWeChat() && currentHere(current.url)) showText(l('请点微信右上角「···」→「发送给朋友」。','請點微信右上角「···」→「傳送給朋友」。'));
   }
 })();

@@ -1,7 +1,35 @@
-/* 名字下面的“点这里回到主页”（2026-12-25） */
+/* 名字下面的“返回主页”“返回上一页”，和页面最底下的小字（2026-12-28） */
 .brand-text{display:block;min-width:0;line-height:1.3}
-.home-hint{display:block;margin-top:.1rem;font:600 .92rem/1.35 "PingFang SC","PingFang HK","Microsoft YaHei","Microsoft JhengHei",sans-serif;letter-spacing:0;color:#A33C08;text-decoration:underline;text-underline-offset:.18em}
+.home-hint,.dg-back{font:600 var(--hint,.92rem)/1.35 "PingFang SC","PingFang HK","Microsoft YaHei","Microsoft JhengHei",sans-serif;letter-spacing:0;white-space:nowrap;color:#A33C08;text-decoration:underline;text-underline-offset:.18em}
+.home-hint{display:block;margin-top:.1rem}
+.dg-brandbox{--logo:2.5rem;position:relative;display:flex;min-width:0;padding-right:.2rem}
+.dg-brandbox:has(.news-brand){--logo:68px}
+.dg-brandbox:has(.happy-time-brand){--logo:40px}
+/* 点得着：字小，但上下左右多留一圈 */
+.dg-brandbox>.dg-back{position:absolute;bottom:0;left:calc(var(--logo) + var(--hint,.92rem)*4 + 4px);margin:0;padding:.55rem .5rem 0 .6rem;color:#A33C08}
+.dg-back:focus-visible,.dg-foot-nav a:focus-visible{outline:3px solid #7a2b05;outline-offset:2px;border-radius:4px}
+.dg-foot-nav{display:flex;justify-content:center;gap:1.6rem;margin:1rem 0 .3rem!important}
+.dg-foot-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 .4rem;font-size:1rem;color:#8A3B0C;text-decoration:underline;text-underline-offset:.18em}
 /* 首页：停在首页时不显示，切到找、领、听、享才显示 */
-body.home-v7>header .home-hint{display:none}
+body.home-v7>header .dg-brandbox{--logo:0px;flex:1}
+body.home-v7>header :is(.home-hint,.dg-back){display:none}
 body.home-v7:has(.guide-home[data-view]:not([data-view=home]))>header .brand{flex-direction:column;align-items:flex-start!important;gap:0}
-body.home-v7:has(.guide-home[data-view]:not([data-view=home]))>header .home-hint{display:block}
+body.home-v7:has(.guide-home[data-view]:not([data-view=home]))>header :is(.home-hint,.dg-back){display:block}
+body.home-v7 .guide-home[data-view=home]>.dg-foot-nav{display:none}
+.dg-brandbox>:is(.news-brand,.happy-time-brand,.brand){align-items:flex-end}
+/* 手机：首页切到四个板块时，顶上让出一点位置给两个返回 */
+@media(max-width:480px){
+ body.home-v7:has(.guide-home[data-view]:not([data-view=home]))>header{gap:7px}
+ body.home-v7:has(.guide-home[data-view]:not([data-view=home]))>header .brand-logo{width:48px!important;height:48px!important}
+ .large .dg-brandbox{--hint:.8rem}
+ .large .dg-brandbox>.dg-back{padding-left:.3rem;padding-right:0}
+ .large body.home-v7:has(.guide-home[data-view]:not([data-view=home]))>header .brand-logo{width:40px!important;height:40px!important}
+ .large body.home-v7:has(.guide-home[data-view]:not([data-view=home]))>header .options{flex-direction:column;flex-wrap:nowrap;gap:2px!important}
+ .large body.home-v7:has(.guide-home[data-view]:not([data-view=home]))>header .options :is(a,button){min-height:38px!important;height:38px!important;padding:0 6px!important;font-size:.9rem!important}
+}
+@media(max-width:372px){
+ .dg-brandbox{--hint:.8rem}
+ .dg-brandbox>.dg-back{padding-left:.4rem;padding-right:.1rem}
+ body.home-v7:has(.guide-home[data-view]:not([data-view=home]))>header .brand-logo{width:40px!important;height:40px!important}
+ body.home-v7:has(.guide-home[data-view]:not([data-view=home]))>header .options :is(a,button){padding:0 4px!important;font-size:.92rem!important}
+}

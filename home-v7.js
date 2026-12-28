@@ -782,6 +782,12 @@
           if (link.dataset.tab === current) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
         }
       }
+      const art = $('#dg-view-art');
+      if (art) {
+        const pic = {'#events':'events','#benefits':'benefits','#health':'health','#care':'care','#travel':'travel'}[location.hash];
+        art.hidden = !pic;
+        if (pic) art.src = 'art-' + pic + '.svg';
+      }
       if (scroll) window.scrollTo(0, 0);
       const target = location.hash === '#family' ? $('#family') : location.hash === '#search' ? $('details.other-search') : null;
       if (target) {
@@ -800,6 +806,11 @@
         closeAbandonedPlaceSheet();
       }
     }
+    // 页底“搜／家人”：地址没变时（收起后再点一次）也要重新打开
+    main.addEventListener('click', event => {
+      const link = event.target.closest('.dg-end a[href="#search"],.dg-end a[href="#family"]');
+      if (link && link.getAttribute('href') === location.hash) { event.preventDefault(); applyView(false); }
+    });
     window.addEventListener('hashchange', () => { applyView(true); restoreScrollState(); });
     window.addEventListener('pageshow', event => { if (event.persisted) applyView(false); restoreScrollState(); });
     applyView(false);

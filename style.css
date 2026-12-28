@@ -192,3 +192,14 @@ body:not(.home-v7) :is(main>.detail, main .directory .card, main[data-finder-det
 /* 转发面板里已有“复制链接”，不再单放一个 */
 #direct-copy{display:none!important}
 .site-more{margin-top:.6rem}.site-more>summary{min-height:44px;display:inline-flex;align-items:center;cursor:pointer;text-decoration:underline}
+
+/* 2026-12-28 活动详情页：一个主按钮，下面四个小按钮，提醒设置点了才展开 */
+.event-quick-actions.is-short{padding:0;border:0;background:none}
+.event-quick-actions.is-short h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+.event-quick-actions.is-short .actions{display:grid;grid-template-columns:1fr 1fr;gap:.7rem .6rem}
+.event-quick-actions.is-short .actions>:not([hidden]){box-sizing:border-box;width:100%;min-height:52px;margin:0;padding:.3rem .4rem;border:1px solid #b45e24;border-radius:12px;background:linear-gradient(180deg,#fff5dd,#fbd4a4 53%,#efae66);box-shadow:0 3px 0 #b5692d,0 5px 8px #623f252b;color:#6b3014;font:inherit;font-weight:700;text-align:center;text-decoration:none;cursor:pointer}
+.event-quick-actions.is-short .actions>:active{transform:translateY(2px);box-shadow:0 1px 0 #b5692d}
+.event-quick-actions.is-short .actions>:focus-visible{outline:3px solid #7a2b05;outline-offset:3px}
+.event-quick-actions.is-short .actions>.event-book-primary{grid-column:1/-1;min-height:58px;border-color:#A33A08;background:linear-gradient(#EE6A1C,#D24A05);box-shadow:0 4px 0 #9C3606,0 7px 12px #6e3a1c33;color:#fff;font-size:1.2rem;font-weight:800}
+.event-quick-actions.is-short .actions>.event-no-booking{grid-column:1/-1;border:0;background:#eff4ec;box-shadow:none;color:#194c3e;cursor:auto}
+.notification-panel.is-folded{display:none}

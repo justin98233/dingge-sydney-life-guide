@@ -511,15 +511,19 @@ function entry(detail) {
     detail.insertBefore(row, tools);
     status.classList.add('event-quick-status');
     row.append(status);
-    const external = Array.from(detail.querySelectorAll('section .actions a[href^="https://"]'));
-    for (const link of external) link.dataset.noTranslate = '';
-    const official = external.find(link => /原文|主[办辦]方|官方|[网網][站页頁]/.test(link.textContent) &&
-      !['forms.gle','docs.google.com'].includes(link.hostname) && !link.hostname.endsWith('.translate.goog')) || officialBooking;
-    if (official) {
-      const original = bookingLinks.includes(official) ? go('', official.href) : official;
-      original.textContent = say('查看主办方原文', '查看主辦方原文');
-      original.dataset.noTranslate = '';
-      actions.append(original);
+    for (const link of detail.querySelectorAll('section .actions a[href^="https://"]')) link.dataset.noTranslate = '';
+    row.classList.add('is-short');
+    const shareButton = one('#share'), calendar = one('#addcal');
+    if (shareButton) actions.insertBefore(shareButton, reminderLink || button);
+    if (calendar) actions.insertBefore(calendar, reminderLink || button);
+    // 上面已有报名按钮，下面同一个链接不再列第二遍
+    if (book) for (const link of bookingLinks) if (link.href === book.href) link.remove();
+    if (eventReminder && reminderLink) {
+      const unfold = () => eventReminder.classList.remove('is-folded');
+      if (location.hash !== '#activity-notifications') eventReminder.classList.add('is-folded');
+      reminderLink.textContent = say('活动提醒我','活動提醒我');
+      reminderLink.addEventListener('click', unfold);
+      window.addEventListener('hashchange', () => { if (location.hash === '#activity-notifications') unfold(); });
     }
     watchDeadlines(() => {
       const slots = Array.from(detail.querySelectorAll('.slot'));

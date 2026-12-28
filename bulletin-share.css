@@ -112,3 +112,7 @@ body.news-listen main{
 }
 @keyframes npRing{0%{transform:scale(1);opacity:.65}70%,100%{transform:scale(1.32);opacity:0}}
 @keyframes npBar{from{transform:scaleY(.45)}to{transform:scaleY(1.12)}}
+
+/* 2026-12-28 新闻页结尾按钮，与首页“放到桌面”同一个样子 */
+.news-listen .news-entries a{border-color:#b45e24;background:linear-gradient(180deg,#fff5dd,#fbd4a4 53%,#efae66);color:#6b3014;box-shadow:0 3px 0 #b5692d,0 5px 8px #623f252b}
+.news-listen .news-entries b{color:#B23703}

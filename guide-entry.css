@@ -31,3 +31,10 @@ body.home-v7 :is(#v7-topnews-listen,#v7-points-archive,#v7-new-listen){display:n
 .v7-short-row:not(.is-opened) .v7-short-page{display:none}
 /* 9 顶上已有目录 */
 body.home-v7 :is(.dg-tools-jump,.v7-next){display:none!important}
+
+/* 2026-12-28 */
+/* 凸起按钮统一成“放到桌面”的样子 */
+.guide-entry .ge-grid a,.ge-more>summary{border-color:#b45e24;border-radius:12px;background:linear-gradient(180deg,#fff5dd,#fbd4a4 53%,#efae66);color:#6b3014;box-shadow:0 3px 0 #b5692d,0 5px 8px #623f252b}
+.guide-entry .ge-grid a b{color:#B23703}
+.guide-entry .ge-grid a:active{box-shadow:0 1px 0 #b5692d}
+.guide-entry .ge-slogan{font-size:min(6.6vw,1.7rem);line-height:1.45}
