@@ -8,7 +8,7 @@ import re
 import sys
 from pathlib import Path
 
-VERSION = "20261228-back"
+VERSION = "20261228-four2"
 TAGS = f'<link rel="stylesheet" href="home-hint.css?v={VERSION}"><script defer src="page-back.js?v={VERSION}"></script>'
 NAME = r"(叮哥长者生活指南|叮哥長者生活指南)"
 HEADER_BRAND = re.compile(r'(<header>\s*<a class="brand[^"]*"[^>]*>(?:<b class="mark"[^>]*>叮</b>|<img[^>]*>))' + NAME + r"</a>")
