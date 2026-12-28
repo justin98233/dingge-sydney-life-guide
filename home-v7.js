@@ -221,7 +221,25 @@
       const statusEl = $('#v7-topnews-edition');
       const readLink = $('#v7-topnews-listen');
       const row = $('#v7-new-listen');
-      const door = $('.v7-door[data-home-news-play]');
+      const door = $('.v7-door[data-news-door]');
+      let runtime = '';
+      if (door && audioFile) {
+        const meta = new Audio();
+        meta.preload = 'metadata';
+        meta.addEventListener('loadedmetadata', () => {
+          if (!Number.isFinite(meta.duration) || publishedHomeIssue?.href !== href) return;
+          const seconds = Math.round(meta.duration);
+          runtime = ' · ' + Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2,'0');
+          updateDoor();
+        }, {once:true});
+        meta.src = audioFile;
+      }
+      function updateDoor() {
+        if (!door) return;
+        door.href = href;
+        const fresh = sydneyNow()?.iso === data.date;
+        $('.v7-door-cap',door).textContent = (fresh && audioFile ? say('听','聽') : fresh ? '' : Number(month)+'月'+Number(day)+'日 · ') + '第'+data.number+'期' + (fresh ? runtime : '');
+      }
       listEl.replaceChildren(...items);
       function markEditionDate() {
         const current = sydneyNow();
@@ -241,12 +259,7 @@
         readLink.hidden = today;
         $('#v7-points-archive').hidden = !today;
         pointsPlay.hidden = !(today && audioFile);
-        if (mobileInput() && door) {
-          door.href = href;
-          $('.v7-door-cap', door).textContent = today && audioFile
-            ? say('点一下，听今天的新闻','點一下，聽今天的新聞')
-            : today ? say('查看今日新闻','查看今日新聞') : say('今日尚未更新 · ','今日尚未更新 · ') + olderText;
-        }
+        updateDoor();
         if (row) {
           if (!mobileInput()) {
             const label = say('今天的新鲜事，点进去看一下','今天的新鮮事，點進去看一下');
