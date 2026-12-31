@@ -171,66 +171,12 @@
   // One tap opens the device's own share sheet. The panel is only a fallback.
   const canShareDirectly = () => typeof navigator.share === 'function' && !inWeChat() && (isApple() || !isDesktop());
   let sharing = false;
-  const desktopCovers = new Map();
-  const sharesDesktopCover = control => isDesktop() && isApple() &&
-    control.matches('#share-home,[data-news-send],#v7-news-share') &&
-    typeof navigator.canShare === 'function' &&
-    navigator.canShare({files:[new File([], 'dingge-cover.png', {type:'image/png'})]});
-
-  function desktopCover(entry) {
-    if (desktopCovers.has(entry.art)) return desktopCovers.get(entry.art);
-    const coverURL = new URL(entry.art);
-    const sitePath = location.origin === 'https://justin98233.github.io' ? '/dingge-sydney-life-guide' : '';
-    const sameSiteCover = new URL(sitePath + coverURL.pathname + coverURL.search, location.origin);
-    const loading = fetch(sameSiteCover).then(async response => {
-      if (!response.ok) throw new Error('Cover unavailable');
-      const blob = await response.blob();
-      if (blob.type !== 'image/png' || !blob.size) throw new Error('Cover is not PNG');
-      return new File([blob], 'dingge-cover.png', {type:'image/png'});
-    }).catch(() => { desktopCovers.delete(entry.art); return null; });
-    desktopCovers.set(entry.art, loading);
-    return loading;
-  }
-
-  // Preload the cover so opening the share sheet can use the original click.
-  const desktopFiles = new Map();
-  for (const control of document.querySelectorAll('#share-home,[data-news-send]')) {
-    if (!sharesDesktopCover(control)) continue;
-    const entry = data(control);
-    if (entry) desktopCover(entry).then(file => { if (file) desktopFiles.set(entry.art,file); });
-  }
-  async function shareDirectly(control) {
+  async function shareDirectly() {
     if (sharing) return;
     sharing = true;
-    try {
-      if (!sharesDesktopCover(control)) { await navigator.share(payload()); return; }
-      const entry = current;
-      const files = [desktopFiles.get(entry.art) || await desktopCover(entry)].filter(Boolean);
-      if (!files.length || !navigator.canShare({files})) {
-        showDesktopShareNotice(control,l('图片暂时无法转发，请稍后再试。','圖片暫時無法轉發，請稍後再試。'));
-        return;
-      }
-      if (navigator.userActivation && !navigator.userActivation.isActive) {
-        desktopFiles.set(entry.art, files[0]);
-        showDesktopShareNotice(control,l('图片已准备好，请再点一次转发。','圖片已準備好，請再點一次轉發。'));
-        return;
-      }
-      await navigator.share({files});
-    }
-    catch(e) {
-      if (e?.name === 'AbortError' || e?.name === 'InvalidStateError') return;
-      if (sharesDesktopCover(control)) {
-        showDesktopShareNotice(control,l('系统未能打开图片分享，请稍后再试。','系統未能開啟圖片分享，請稍後再試。'));
-      } else openPanel();
-    }
+    try { await navigator.share(payload()); }
+    catch(e) { if (e?.name !== 'AbortError' && e?.name !== 'InvalidStateError') openPanel(); }
     finally { sharing = false; }
-  }
-  function showDesktopShareNotice(control,message) {
-    const hint = document.createElement('span');
-    hint.dataset.dgShareWait = '';
-    hint.setAttribute('role','status');
-    hint.textContent = message;
-    control.after(hint);
   }
   document.addEventListener('click',e=>{
     const control=e.target.closest?.(buttons);
@@ -249,7 +195,7 @@
     } catch {}
     current=candidate;
     const prev=control.parentElement.querySelector('[data-dg-share-wait]');if(prev)prev.remove();
-    if (canShareDirectly()) shareDirectly(control);
+    if (canShareDirectly()) shareDirectly();
     else openPanel();
   },true);
   function openPanel() {
